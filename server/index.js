@@ -45,8 +45,8 @@ const pool = new Pool({
 
 pool.on("error", error => console.error("PostgreSQL pool error:", error));
 
-const COOKIE = "credzora_admin_session";
-const CUSTOMER_COOKIE = "credzora_customer_session";
+const COOKIE = "supermoney_admin_session";
+const CUSTOMER_COOKIE = "supermoney_customer_session";
 const SESSION_MS = 8 * 60 * 60 * 1000;
 const CUSTOMER_SESSION_MS = 7 * 24 * 60 * 60 * 1000;
 
