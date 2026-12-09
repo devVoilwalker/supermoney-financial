@@ -1,0 +1,4491 @@
+
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap');
+
+:root {
+  font-family: "DM Sans", Arial, sans-serif;
+  color: #352a2d;
+  background: #f8f5ef;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  scroll-behavior: smooth;
+  --wine: #542536;
+  --wine-dark: #351824;
+  --wine-light: #754354;
+  --gold: #bd9b62;
+  --cream: #f8f5ef;
+  --paper: #fffdf9;
+  --ink: #352a2d;
+  --muted: #74696b;
+  --line: #e8dfd8;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  background: var(--cream);
+  color: var(--ink);
+  font-family: "DM Sans", Arial, sans-serif;
+  font-size: 14px;
+}
+
+button, input, select, textarea {
+  font: inherit;
+}
+
+button, a {
+  -webkit-tap-highlight-color: transparent;
+}
+
+a {
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+.aven-page {
+  background: var(--cream);
+  color: var(--ink);
+  overflow: clip;
+}
+
+.aven-page h1,
+.aven-page h2,
+.aven-page h3,
+.aven-page p {
+  overflow-wrap: break-word;
+}
+
+.aven-page a {
+  text-decoration: none;
+}
+
+/* ANNOUNCEMENT */
+
+.aven-announcement {
+  min-height: 36px;
+  padding: 8px 5.5%;
+  background: var(--wine-dark);
+  color: #f8f0e8;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  font-size: 9px;
+  letter-spacing: 1.5px;
+  font-weight: 700;
+}
+
+.aven-announcement span:nth-child(2) {
+  color: #ddcfc8;
+  font-weight: 400;
+  letter-spacing: .5px;
+}
+
+.aven-announcement a {
+  color: #e4c994;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+
+/* HEADER */
+
+.aven-header {
+  position: relative;
+  z-index: 50;
+  background: var(--paper);
+  border-bottom: 1px solid var(--line);
+}
+
+.aven-header-inner {
+  max-width: 1500px;
+  min-height: 88px;
+  margin: auto;
+  padding: 0 5.5%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 30px;
+}
+
+.aven-header .brand-logo {
+  display: block;
+  width: 205px;
+  max-height: 70px;
+  height: auto;
+  object-fit: contain;
+}
+
+.aven-nav {
+  display: flex;
+  align-items: center;
+  gap: 23px;
+}
+
+.aven-nav > a,
+.aven-nav-login {
+  font-size: 11px;
+  font-weight: 600;
+  color: #59494d;
+  transition: color .2s;
+}
+
+.aven-nav > a:hover,
+.aven-nav-login:hover {
+  color: var(--gold);
+}
+
+.aven-nav-login {
+  border: 0;
+  padding: 0;
+  background: none;
+}
+
+.aven-nav-account {
+  border: 1px solid var(--line);
+  padding: 11px 15px;
+  color: var(--wine) !important;
+}
+
+.aven-nav-apply {
+  background: var(--wine);
+  color: white !important;
+  padding: 14px 19px;
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  transition: background .2s;
+}
+
+.aven-nav-apply:hover {
+  background: var(--wine-dark);
+}
+
+.aven-menu-toggle {
+  display: none;
+  background: transparent;
+  border: 0;
+  color: var(--wine);
+}
+
+/* OPENING SCROLL STAGE */
+
+.aven-opening {
+  --exit-progress: 0;
+  position: relative;
+  height: 155vh;
+  background: var(--cream);
+}
+
+.aven-opening-card {
+  height: 100svh;
+  min-height: 650px;
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  padding: 34px 5.5% 20px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  color: white;
+  background:
+    radial-gradient(ellipse at 76% 48%, rgba(140, 86, 93, .34), transparent 38%),
+    linear-gradient(120deg, #351824 0%, #542536 55%, #68404b 100%);
+  overflow: hidden;
+  transform: translate3d(0, calc(var(--exit-progress) * -105%), 0);
+  opacity: calc(1 - var(--exit-progress));
+  will-change: transform, opacity;
+}
+
+.aven-opening-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    linear-gradient(rgba(255,255,255,.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,.035) 1px, transparent 1px);
+  background-size: 65px 65px;
+  mask-image: linear-gradient(to right, transparent, black);
+}
+
+.aven-opening-card::after {
+  content: "";
+  position: absolute;
+  width: 700px;
+  height: 700px;
+  border: 1px solid rgba(222, 190, 139, .15);
+  border-radius: 50%;
+  right: -240px;
+  top: -270px;
+  box-shadow:
+    0 0 0 50px rgba(222,190,139,.025),
+    0 0 0 100px rgba(222,190,139,.025);
+  pointer-events: none;
+}
+
+.aven-opening-top,
+.aven-opening-bottom {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  font-size: 9px;
+  letter-spacing: 2px;
+  font-weight: 700;
+}
+
+.aven-opening-top {
+  padding-bottom: 20px;
+  border-bottom: 1px solid rgba(255,255,255,.2);
+}
+
+.aven-opening-edition {
+  color: #d4c0b8;
+  font-weight: 400;
+  letter-spacing: 1px;
+}
+
+.aven-opening-content {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: 1450px;
+  margin: auto;
+  display: grid;
+  grid-template-columns: 1.05fr .95fr;
+  align-items: center;
+  gap: 55px;
+  flex: 1;
+}
+
+.aven-opening-copy {
+  padding: 20px 0;
+}
+
+.aven-overline {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  font-size: 9px;
+  letter-spacing: 2px;
+  font-weight: 700;
+  color: var(--wine);
+}
+
+.aven-overline > span {
+  width: 27px;
+  height: 1px;
+  background: var(--gold);
+}
+
+.aven-opening .aven-overline {
+  color: #e9d6c5;
+}
+
+.aven-opening h1 {
+  margin: 30px 0 24px;
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: clamp(58px, 7vw, 100px);
+  line-height: 1.04;
+  letter-spacing: -3px;
+  font-weight: 400;
+  color: #fffaf4;
+}
+
+.aven-opening h1 em {
+  color: #d9bd87;
+  font-weight: 400;
+}
+
+.aven-opening-copy > p {
+  max-width: 510px;
+  color: #e1d3d0;
+  font-size: 14px;
+  line-height: 2;
+}
+
+.aven-opening-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  margin-top: 35px;
+}
+
+.aven-opening-login,
+.aven-opening-signup,
+.aven-opening-apply {
+  min-height: 49px;
+  padding: 0 18px;
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  gap: 15px;
+  font-size: 11px;
+  font-weight: 700;
+  transition: transform .2s, background .2s;
+}
+
+.aven-opening-login:hover,
+.aven-opening-signup:hover,
+.aven-opening-apply:hover {
+  transform: translateY(-3px);
+}
+
+.aven-opening-login {
+  color: white;
+  border: 1px solid rgba(255,255,255,.4);
+}
+
+.aven-opening-signup {
+  background: #e6d5bb;
+  color: var(--wine-dark);
+}
+
+.aven-opening-apply {
+  background: var(--gold);
+  color: var(--wine-dark);
+}
+
+.aven-opening-trust {
+  margin-top: 43px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #d6c5c2;
+  font-size: 10px;
+}
+
+.aven-opening-trust svg {
+  color: #d9bd87;
+}
+
+/* OPENING ART */
+
+.aven-opening-art {
+  width: 100%;
+  max-width: 590px;
+  margin-left: auto;
+  padding: 23px;
+  background: rgba(255, 250, 244, .08);
+  border: 1px solid rgba(255,255,255,.2);
+  backdrop-filter: blur(10px);
+}
+
+.aven-art-topline,
+.aven-art-bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  font-size: 8px;
+  letter-spacing: 1.6px;
+  color: #e8d6c9;
+}
+
+.aven-art-main {
+  height: 365px;
+  margin: 20px 0;
+  position: relative;
+  overflow: hidden;
+  background:
+    linear-gradient(145deg, rgba(255,255,255,.10), transparent),
+    #65414b;
+}
+
+.aven-art-ring {
+  position: absolute;
+  border: 1px solid rgba(224,194,147,.45);
+  border-radius: 50%;
+  aspect-ratio: 1;
+}
+
+.ring-one {
+  width: 440px;
+  right: -50px;
+  top: -50px;
+}
+
+.ring-two {
+  width: 330px;
+  right: 5px;
+  top: 5px;
+}
+
+.ring-three {
+  width: 220px;
+  right: 60px;
+  top: 60px;
+  border-color: rgba(255,255,255,.3);
+}
+
+.aven-art-orbit-line {
+  position: absolute;
+  height: 520px;
+  width: 1px;
+  background: linear-gradient(transparent, #d6b77d, transparent);
+  left: 35%;
+  top: -70px;
+  transform: rotate(35deg);
+}
+
+.aven-art-emblem {
+  position: absolute;
+  width: 135px;
+  height: 135px;
+  right: 24%;
+  top: 75px;
+  border: 1px solid #d5b77f;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: rgba(255,255,255,.08);
+  color: #f4e8d5;
+}
+
+.aven-art-emblem span {
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: 85px;
+  font-weight: 400;
+}
+
+.aven-art-emblem i {
+  position: absolute;
+  width: 68px;
+  height: 2px;
+  bottom: 24px;
+  background: #d9bd87;
+  transform: rotate(-35deg);
+}
+
+.aven-art-gold-dot {
+  position: absolute;
+  right: 19%;
+  top: 55px;
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: #d9bd87;
+  box-shadow: 0 0 30px #d9bd87;
+}
+
+.aven-art-caption {
+  position: absolute;
+  bottom: 24px;
+  left: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.aven-art-caption span {
+  font-size: 8px;
+  letter-spacing: 1.8px;
+  color: #e4cba4;
+}
+
+.aven-art-caption strong {
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: 27px;
+  font-weight: 400;
+  color: white;
+}
+
+.aven-art-bottom svg {
+  color: #e4c994;
+}
+
+.aven-opening-bottom {
+  padding-top: 19px;
+  border-top: 1px solid rgba(255,255,255,.2);
+  color: #e3d3ce;
+}
+
+.aven-opening-bottom span:last-child {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: #e4c994;
+}
+
+.aven-opening-index {
+  position: absolute;
+  z-index: 2;
+  right: 18px;
+  top: 45%;
+  writing-mode: vertical-rl;
+  font-size: 8px;
+  letter-spacing: 2px;
+  color: #ddc9bf;
+}
+
+/* INTRO */
+
+.aven-intro {
+  position: relative;
+  z-index: 8;
+  max-width: 1450px;
+  margin: -55vh auto 0;
+  padding: 130px 8% 110px;
+  background: var(--cream);
+  display: grid;
+  grid-template-columns: .7fr 1.3fr;
+  gap: 60px;
+}
+
+.aven-section-index {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  color: var(--wine);
+  font-size: 9px;
+  letter-spacing: 1.7px;
+  font-weight: 700;
+}
+
+.aven-section-index span:first-child {
+  color: var(--gold);
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: 20px;
+  font-weight: 400;
+}
+
+.aven-intro h2,
+.aven-journey h2,
+.aven-calculator-heading h2,
+.aven-values h2,
+.aven-faq h2,
+.aven-final-cta h2 {
+  margin: 0;
+  color: var(--wine-dark);
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: clamp(36px, 4vw, 55px);
+  line-height: 1.2;
+  font-weight: 400;
+  letter-spacing: -1px;
+}
+
+.aven-intro h2 em,
+.aven-journey h2 em,
+.aven-calculator-heading h2 em,
+.aven-values h2 em,
+.aven-faq h2 em,
+.aven-final-cta h2 em {
+  color: var(--gold);
+  font-weight: 400;
+}
+
+.aven-intro-bottom {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 30px;
+  margin-top: 35px;
+}
+
+.aven-intro-bottom p {
+  max-width: 550px;
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 2;
+}
+
+.aven-circle-link {
+  width: 60px;
+  height: 60px;
+  min-width: 60px;
+  border: 1px solid var(--gold);
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  color: var(--wine);
+}
+
+/* STATEMENT */
+
+.aven-statement {
+  padding: 90px 8%;
+  background: #eee6df;
+  text-align: center;
+}
+
+.aven-statement-mark {
+  color: var(--gold);
+  font-family: Georgia, serif;
+  font-size: 75px;
+  line-height: .8;
+}
+
+.aven-statement p {
+  max-width: 850px;
+  margin: 22px auto;
+  color: var(--wine-dark);
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: clamp(30px, 4vw, 48px);
+  line-height: 1.3;
+}
+
+.aven-statement p em {
+  color: var(--gold);
+}
+
+.aven-statement > span {
+  color: var(--muted);
+  font-size: 9px;
+  letter-spacing: 2px;
+}
+
+/* JOURNEY */
+
+.aven-journey {
+  max-width: 1450px;
+  margin: auto;
+  padding: 120px 8%;
+}
+
+.aven-journey-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  gap: 40px;
+  margin-bottom: 60px;
+}
+
+.aven-journey-heading > div {
+  display: flex;
+  flex-direction: column;
+  gap: 25px;
+}
+
+.aven-journey-heading > p {
+  max-width: 320px;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.9;
+}
+
+.aven-journey-list {
+  border-top: 1px solid var(--line);
+}
+
+.aven-journey-item {
+  display: grid;
+  grid-template-columns: 55px 70px 1fr 190px;
+  align-items: center;
+  gap: 25px;
+  padding: 30px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.aven-journey-number {
+  color: var(--gold);
+  font-family: Georgia, serif;
+  font-size: 25px;
+}
+
+.aven-journey-icon {
+  width: 55px;
+  height: 55px;
+  border: 1px solid #e2d2c6;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  color: var(--wine);
+}
+
+.aven-journey-copy h3 {
+  margin: 0 0 8px;
+  color: var(--wine);
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: 23px;
+  font-weight: 400;
+}
+
+.aven-journey-copy p {
+  max-width: 550px;
+  margin: 0;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.9;
+}
+
+.aven-journey-end {
+  color: #9b8c85;
+  font-size: 8px;
+  letter-spacing: 1.3px;
+  text-align: right;
+}
+
+/* CALCULATOR */
+
+.aven-calculator-section {
+  padding: 110px 8%;
+  background: #eee6df;
+}
+
+.aven-calculator-heading {
+  max-width: 1200px;
+  margin: 0 auto 45px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: end;
+  gap: 22px;
+}
+
+.aven-calculator-heading .aven-section-index {
+  grid-column: 1 / -1;
+}
+
+.aven-calculator-heading > p {
+  max-width: 340px;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.9;
+}
+
+.aven-calculator-wrap {
+  max-width: 1200px;
+  margin: auto;
+  padding: 35px;
+  background: var(--paper);
+  border: 1px solid #e6dbd2;
+}
+
+.aven-calculator-wrap .calculator,
+.aven-calculator-wrap .loan-calculator {
+  max-width: 100%;
+}
+
+.aven-calculator-disclaimer {
+  max-width: 1200px;
+  margin: 20px auto 0;
+  color: var(--muted);
+  font-size: 10px;
+  line-height: 1.8;
+}
+
+/* VALUES */
+
+.aven-values {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 90px;
+  padding: 110px 9%;
+  background: var(--wine-dark);
+  color: white;
+}
+
+.aven-overline-light {
+  color: #e8d8c7;
+}
+
+.aven-values h2 {
+  color: white;
+  margin-top: 25px;
+}
+
+.aven-values-left > p {
+  max-width: 400px;
+  color: #d3c0c1;
+  font-size: 13px;
+  line-height: 1.9;
+  margin: 25px 0 30px;
+}
+
+.aven-button-light {
+  display: inline-flex;
+  align-items: center;
+  gap: 20px;
+  padding: 16px 20px;
+  background: #e9d9bc;
+  color: var(--wine-dark);
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.aven-values-right {
+  border-top: 1px solid rgba(255,255,255,.2);
+}
+
+.aven-value {
+  display: grid;
+  grid-template-columns: 45px 1fr;
+  gap: 20px;
+  padding: 24px 0;
+  border-bottom: 1px solid rgba(255,255,255,.2);
+}
+
+.aven-value > span {
+  color: #d9bd87;
+  font-family: Georgia, serif;
+  font-size: 19px;
+}
+
+.aven-value h3 {
+  margin: 0 0 8px;
+  color: white;
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: 21px;
+  font-weight: 400;
+}
+
+.aven-value p {
+  margin: 0;
+  color: #d3c0c1;
+  font-size: 11px;
+  line-height: 1.8;
+}
+
+/* FAQ */
+
+.aven-faq {
+  max-width: 1450px;
+  margin: auto;
+  padding: 120px 8%;
+  display: grid;
+  grid-template-columns: .75fr 1.25fr;
+  gap: 90px;
+}
+
+.aven-faq-heading > p {
+  max-width: 290px;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.9;
+  margin-top: 25px;
+}
+
+.aven-faq-list {
+  border-top: 1px solid var(--line);
+}
+
+.aven-faq-item {
+  border-bottom: 1px solid var(--line);
+}
+
+.aven-faq-item > button {
+  width: 100%;
+  padding: 24px 0;
+  display: grid;
+  grid-template-columns: 40px 1fr 30px;
+  align-items: center;
+  gap: 15px;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  text-align: left;
+}
+
+.aven-faq-number {
+  color: var(--gold);
+  font-family: Georgia, serif;
+  font-size: 16px;
+}
+
+.aven-faq-question {
+  color: var(--wine-dark);
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: 18px;
+}
+
+.aven-faq-toggle {
+  color: var(--gold);
+  font-size: 25px;
+  text-align: right;
+}
+
+.aven-faq-answer {
+  margin: -4px 45px 24px 55px;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.9;
+}
+
+/* FINAL CTA */
+
+.aven-final-cta {
+  position: relative;
+  overflow: hidden;
+  padding: 110px 8%;
+  background: #eee5de;
+  text-align: center;
+}
+
+.aven-final-content {
+  position: relative;
+  z-index: 1;
+}
+
+.aven-final-content > span {
+  color: var(--wine);
+  font-size: 9px;
+  letter-spacing: 2px;
+  font-weight: 700;
+}
+
+.aven-final-cta h2 {
+  margin-top: 24px;
+  font-size: clamp(42px, 5vw, 65px);
+}
+
+.aven-final-content > p {
+  max-width: 460px;
+  margin: 22px auto 30px;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.9;
+}
+
+.aven-final-decoration {
+  position: absolute;
+  right: 5%;
+  top: -120px;
+  color: rgba(84,37,54,.045);
+  font-family: Georgia, serif;
+  font-size: 450px;
+  line-height: 1;
+}
+
+/* FOOTER */
+
+.aven-footer {
+  padding: 70px 8% 0;
+  background: #2e1c23;
+  color: #eee3df;
+}
+
+.aven-footer-main {
+  max-width: 1400px;
+  margin: auto;
+  padding-bottom: 60px;
+  display: grid;
+  grid-template-columns: 1.7fr 1fr 1fr 1fr;
+  gap: 50px;
+}
+
+.aven-footer .brand-logo {
+  width: 205px;
+  height: auto;
+  max-height: 75px;
+  object-fit: contain;
+  background: var(--cream);
+  padding: 6px;
+}
+
+.aven-footer-brand p {
+  max-width: 260px;
+  margin-top: 22px;
+  color: #c9b9ba;
+  font-size: 12px;
+  line-height: 1.9;
+}
+
+.aven-footer-column {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 15px;
+}
+
+.aven-footer-column > span {
+  margin-bottom: 8px;
+  color: #d9bd87;
+  font-size: 9px;
+  letter-spacing: 1.8px;
+}
+
+.aven-footer-column a,
+.aven-footer-column button {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: #d6c8c9;
+  font-size: 11px;
+  cursor: pointer;
+}
+
+.aven-footer-column a:hover,
+.aven-footer-column button:hover {
+  color: #e4c68e;
+}
+
+.aven-footer-disclosure {
+  max-width: 1400px;
+  margin: auto;
+  padding: 24px 0;
+  border-top: 1px solid rgba(255,255,255,.15);
+  color: #b5a5a7;
+  font-size: 10px;
+  line-height: 1.9;
+}
+
+.aven-footer-bottom {
+  max-width: 1400px;
+  min-height: 65px;
+  margin: auto;
+  border-top: 1px solid rgba(255,255,255,.15);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  color: #b5a5a7;
+  font-size: 9px;
+  letter-spacing: .7px;
+}
+
+.aven-footer-bottom a {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  color: #e4c994;
+}
+
+/* MOBILE */
+
+@media (max-width: 1050px) {
+  .aven-nav {
+    gap: 13px;
+  }
+
+  .aven-opening-content {
+    gap: 30px;
+  }
+
+  .aven-opening h1 {
+    font-size: clamp(55px, 7vw, 78px);
+  }
+
+  .aven-values {
+    gap: 55px;
+  }
+}
+
+@media (max-width: 760px) {
+  .aven-announcement {
+    justify-content: center;
+    text-align: center;
+  }
+
+  .aven-announcement span:nth-child(2),
+  .aven-announcement a {
+    display: none;
+  }
+
+  .aven-header-inner {
+    min-height: 74px;
+    padding: 0 20px;
+  }
+
+  .aven-header .brand-logo {
+    width: 175px;
+  }
+
+  .aven-menu-toggle {
+    display: block;
+  }
+
+  .aven-nav {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    padding: 25px;
+    background: var(--paper);
+    border-top: 1px solid var(--line);
+    box-shadow: 0 15px 25px rgba(45,25,30,.1);
+    flex-direction: column;
+    align-items: stretch;
+    gap: 20px;
+  }
+
+  .aven-nav.aven-nav-open {
+    display: flex;
+  }
+
+  .aven-nav > a,
+  .aven-nav-login {
+    font-size: 13px;
+    text-align: left;
+  }
+
+  .aven-nav-account,
+  .aven-nav-apply {
+    text-align: center !important;
+    justify-content: center;
+  }
+
+  .aven-opening {
+    height: 145vh;
+  }
+
+  .aven-opening-card {
+    min-height: 600px;
+    padding: 24px 21px 18px;
+  }
+
+  .aven-opening-top {
+    font-size: 8px;
+    letter-spacing: 1px;
+  }
+
+  .aven-opening-edition {
+    display: none;
+  }
+
+  .aven-opening-content {
+    grid-template-columns: 1fr;
+    gap: 25px;
+    padding: 20px 0;
+  }
+
+  .aven-opening h1 {
+    margin: 20px 0;
+    font-size: clamp(47px, 12vw, 70px);
+    letter-spacing: -2px;
+  }
+
+  .aven-opening-copy > p {
+    font-size: 12px;
+    line-height: 1.8;
+  }
+
+  .aven-opening-actions {
+    margin-top: 23px;
+    gap: 8px;
+  }
+
+  .aven-opening-login,
+  .aven-opening-signup,
+  .aven-opening-apply {
+    min-height: 43px;
+    padding: 0 12px;
+    gap: 7px;
+    font-size: 10px;
+  }
+
+  .aven-opening-trust {
+    margin-top: 20px;
+    font-size: 9px;
+  }
+
+  .aven-opening-art {
+    max-width: 420px;
+    padding: 13px;
+    margin: 0 auto;
+  }
+
+  .aven-art-main {
+    height: 190px;
+    margin: 12px 0;
+  }
+
+  .aven-art-ring.ring-one {
+    width: 250px;
+  }
+
+  .aven-art-ring.ring-two {
+    width: 190px;
+  }
+
+  .aven-art-ring.ring-three {
+    width: 130px;
+  }
+
+  .aven-art-emblem {
+    width: 85px;
+    height: 85px;
+    top: 38px;
+  }
+
+  .aven-art-emblem span {
+    font-size: 55px;
+  }
+
+  .aven-art-emblem i {
+    width: 40px;
+    bottom: 15px;
+  }
+
+  .aven-art-caption {
+    left: 13px;
+    bottom: 12px;
+    gap: 5px;
+  }
+
+  .aven-art-caption strong {
+    font-size: 18px;
+  }
+
+  .aven-art-caption span {
+    font-size: 6px;
+  }
+
+  .aven-art-topline,
+  .aven-art-bottom {
+    font-size: 7px;
+  }
+
+  .aven-opening-bottom {
+    font-size: 7px;
+    letter-spacing: .8px;
+    padding-top: 13px;
+  }
+
+  .aven-opening-bottom span:nth-child(2) {
+    display: none;
+  }
+
+  .aven-opening-index {
+    display: none;
+  }
+
+  .aven-intro {
+    margin-top: -45vh;
+    padding: 80px 24px;
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+
+  .aven-intro h2 {
+    font-size: 37px;
+  }
+
+  .aven-intro-bottom {
+    align-items: center;
+  }
+
+  .aven-intro-bottom p {
+    font-size: 12px;
+  }
+
+  .aven-statement {
+    padding: 70px 24px;
+  }
+
+  .aven-journey {
+    padding: 80px 24px;
+  }
+
+  .aven-journey-heading {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 15px;
+    margin-bottom: 35px;
+  }
+
+  .aven-journey-heading > div {
+    gap: 20px;
+  }
+
+  .aven-journey h2,
+  .aven-calculator-heading h2,
+  .aven-values h2,
+  .aven-faq h2 {
+    font-size: 37px;
+  }
+
+  .aven-journey-item {
+    grid-template-columns: 35px 45px 1fr;
+    gap: 12px;
+    padding: 22px 0;
+  }
+
+  .aven-journey-icon {
+    width: 42px;
+    height: 42px;
+  }
+
+  .aven-journey-copy h3 {
+    font-size: 19px;
+  }
+
+  .aven-journey-copy p {
+    font-size: 10px;
+  }
+
+  .aven-journey-end {
+    display: none;
+  }
+
+  .aven-calculator-section {
+    padding: 75px 20px;
+  }
+
+  .aven-calculator-heading {
+    grid-template-columns: 1fr;
+    gap: 17px;
+  }
+
+  .aven-calculator-heading .aven-section-index {
+    grid-column: auto;
+  }
+
+  .aven-calculator-wrap {
+    padding: 15px;
+  }
+
+  .aven-values {
+    grid-template-columns: 1fr;
+    padding: 75px 24px;
+    gap: 45px;
+  }
+
+  .aven-faq {
+    padding: 80px 24px;
+    grid-template-columns: 1fr;
+    gap: 35px;
+  }
+
+  .aven-faq-item > button {
+    grid-template-columns: 28px 1fr 25px;
+    gap: 10px;
+  }
+
+  .aven-faq-question {
+    font-size: 15px;
+  }
+
+  .aven-faq-answer {
+    margin-left: 38px;
+    margin-right: 15px;
+  }
+
+  .aven-final-cta {
+    padding: 80px 22px;
+  }
+
+  .aven-final-cta h2 {
+    font-size: 42px;
+  }
+
+  .aven-final-decoration {
+    font-size: 270px;
+    top: -40px;
+    right: -30px;
+  }
+
+  .aven-footer {
+    padding: 55px 24px 0;
+  }
+
+  .aven-footer-main {
+    grid-template-columns: 1fr 1fr;
+    gap: 38px 20px;
+  }
+
+  .aven-footer-brand {
+    grid-column: 1 / -1;
+  }
+
+  .aven-footer-bottom {
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    padding: 20px 0;
+    gap: 12px;
+  }
+}
+
+@media (max-width: 390px) {
+  .aven-opening-actions {
+    gap: 6px;
+  }
+
+  .aven-opening-login,
+  .aven-opening-signup,
+  .aven-opening-apply {
+    padding: 0 9px;
+    font-size: 9px;
+  }
+
+  .aven-opening h1 {
+    font-size: 46px;
+  }
+}
+
+/* ACCESSIBILITY */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition-duration: .01ms !important;
+  }
+
+  .aven-opening-card {
+    transform: none !important;
+    opacity: 1 !important;
+  }
+}
+
+
+
+
+
+
+/* Supermoney brand logo */
+.brand {
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-start;
+  text-decoration: none;
+  flex-shrink: 0;
+  max-width: 100%;
+}
+
+.brand-logo {
+  display: block;
+  width: 210px;
+  height: 58px;
+  max-width: 100%;
+  object-fit: contain;
+  object-position: left center;
+}
+
+.brand-compact .brand-logo {
+  width: 155px;
+  height: 44px;
+}
+
+@media (max-width: 600px) {
+  .brand-logo {
+    width: 170px;
+    height: 48px;
+  }
+}
+
+
+
+
+
+/* ==========================================
+   Supermoney OPENING ACTION BUTTONS
+========================================== */
+
+.aven-opening-actions {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  width: 100%;
+  max-width: 590px;
+  margin-top: 32px;
+}
+
+.aven-opening-actions > a {
+  min-height: 92px;
+  padding: 15px 13px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  position: relative;
+  overflow: hidden;
+  border-radius: 13px;
+  text-decoration: none;
+  transition:
+    transform 0.25s ease,
+    box-shadow 0.25s ease,
+    border-color 0.25s ease;
+}
+
+.aven-opening-actions > a:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 12px 26px rgba(53, 24, 36, 0.15);
+}
+
+.aven-opening-login {
+  color: #fffefa;
+  background: #542536;
+  border: 1px solid #C6A66B;
+}
+
+.aven-opening-signup {
+  color: #542536;
+  background: #FFFEFB;
+  border: 1px solid #C6A66B;
+}
+
+.aven-opening-apply {
+  color: #351824;
+  background: #E1CCA0;
+  border: 1px solid #C6A66B;
+}
+
+.aven-action-icon {
+  width: 35px;
+  height: 35px;
+  min-width: 35px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 10px;
+  background: rgba(198, 166, 107, 0.17);
+}
+
+.aven-action-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.aven-action-copy small {
+  font-size: 10px;
+  letter-spacing: 1.5px;
+  opacity: 0.7;
+}
+
+.aven-action-copy strong {
+  font-size: 14px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.aven-action-arrow {
+  margin-left: auto;
+  flex-shrink: 0;
+  transition: transform 0.25s ease;
+}
+
+.aven-opening-actions > a:hover .aven-action-arrow {
+  transform: translate(3px, -3px);
+}
+
+/* ==========================================
+   NAVBAR MY ACCOUNT BUTTON
+========================================== */
+
+.aven-nav-account {
+  display: inline-flex !important;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  padding: 12px 19px !important;
+  border: 1px solid #C6A66B;
+  border-radius: 9px;
+  color: #fffefa !important;
+  background: #542536;
+  font-size: 13px;
+  font-weight: 700;
+  text-decoration: none;
+  transition: all 0.25s ease;
+}
+
+.aven-nav-account:hover {
+  background: #351824;
+  border-color: #E1CCA0;
+  transform: translateY(-2px);
+}
+
+.aven-nav-account svg {
+  transition: transform 0.25s ease;
+}
+
+.aven-nav-account:hover svg {
+  transform: translate(2px, -2px);
+}
+
+/* ==========================================
+   MOBILE
+========================================== */
+
+@media (max-width: 700px) {
+  .aven-opening-actions {
+    grid-template-columns: 1fr;
+    max-width: 100%;
+    gap: 10px;
+  }
+
+  .aven-opening-actions > a {
+    min-height: 68px;
+    padding: 12px 15px;
+  }
+
+  .aven-action-copy {
+    gap: 3px;
+  }
+
+  .aven-action-copy strong {
+    font-size: 15px;
+  }
+
+  .aven-nav-account {
+    width: 100%;
+    box-sizing: border-box;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .aven-opening-actions > a,
+  .aven-action-arrow,
+  .aven-nav-account,
+  .aven-nav-account svg {
+    transition: none !important;
+  }
+}
+
+
+
+/* =====================================
+   Supermoney — PREMIUM LOAN CALCULATOR
+===================================== */
+
+.aven-calculator-section {
+  padding-top: 105px;
+  padding-bottom: 110px;
+}
+
+.aven-calculator-heading {
+  max-width: 720px;
+  margin: 0 auto 46px;
+  text-align: center;
+}
+
+.aven-calculator-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  color: #967647;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 2.3px;
+  margin-bottom: 19px;
+}
+
+.aven-calculator-heading h2 {
+  color: #45202f;
+  font-size: clamp(34px, 4.5vw, 53px);
+  line-height: 1.13;
+  letter-spacing: -1.8px;
+  margin: 0 0 17px;
+}
+
+.aven-calculator-heading h2 em {
+  color: #a88a58;
+  font-family: Georgia, serif;
+  font-weight: 400;
+}
+
+.aven-calculator-heading p {
+  color: #766c68;
+  font-size: 15px;
+  line-height: 1.8;
+  max-width: 540px;
+  margin: 0 auto;
+}
+
+.aven-calculator-card {
+  width: 100%;
+  max-width: 1080px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  background: #fffefa;
+  border: 1px solid #e9dfd0;
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 22px 65px rgba(65, 35, 43, 0.09);
+}
+
+.aven-calculator-editor {
+  padding: 42px 43px;
+  background: #fffefa;
+}
+
+.aven-calc-topline {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 20px;
+  margin-bottom: 38px;
+}
+
+.aven-calc-step {
+  color: #a48757;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+.aven-calc-topline h3 {
+  color: #45202f;
+  font-family: Georgia, serif;
+  font-size: 29px;
+  font-weight: 500;
+  margin: 12px 0 8px;
+}
+
+.aven-calc-topline p {
+  color: #807773;
+  font-size: 13px;
+  line-height: 1.6;
+  margin: 0;
+}
+
+.aven-calc-icon {
+  width: 48px;
+  height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  color: #967647;
+  background: #f5efe4;
+  border-radius: 14px;
+}
+
+.aven-calc-field {
+  margin-bottom: 28px;
+}
+
+.aven-calc-label-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 13px;
+}
+
+.aven-calc-label-row label {
+  color: #45202f;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.aven-calc-label-row > span {
+  color: #a18a69;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+}
+
+.aven-calc-amount-input {
+  min-height: 68px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 0 19px;
+  background: #faf7f1;
+  border: 1px solid #e8dfd1;
+  border-radius: 11px;
+  transition: border-color .2s ease, box-shadow .2s ease;
+}
+
+.aven-calc-amount-input:focus-within {
+  border-color: #b99b68;
+  box-shadow: 0 0 0 3px rgba(185, 155, 104, .12);
+}
+
+.aven-calc-amount-input > span:first-child {
+  color: #9b8053;
+  font-family: Georgia, serif;
+  font-size: 27px;
+}
+
+.aven-calc-amount-input input {
+  width: 100%;
+  min-width: 0;
+  color: #45202f;
+  background: transparent;
+  border: 0;
+  outline: 0;
+  font-family: Georgia, serif;
+  font-size: 29px;
+  font-weight: 600;
+}
+
+.aven-calc-amount-input > svg {
+  flex-shrink: 0;
+  color: #a68b60;
+}
+
+.aven-calc-month-input input {
+  padding-left: 0;
+}
+
+.aven-calc-month-input .aven-calc-month-suffix {
+  color: #9b8053;
+  font-family: inherit;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  white-space: nowrap;
+}
+
+.aven-calc-range {
+  display: block;
+  width: 100%;
+  height: 5px;
+  margin: 25px 0 12px;
+  appearance: none;
+  -webkit-appearance: none;
+  border-radius: 20px;
+  outline: none;
+  cursor: pointer;
+  background: linear-gradient(
+    to right,
+    #9b6e49 0%,
+    #c6a66b var(--range-progress),
+    #e9e0d4 var(--range-progress),
+    #e9e0d4 100%
+  );
+}
+
+.aven-calc-range::-webkit-slider-thumb {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 19px;
+  height: 19px;
+  background: #542536;
+  border: 4px solid #fffefa;
+  border-radius: 50%;
+  box-shadow: 0 0 0 1px #b99b68, 0 2px 6px rgba(0,0,0,.15);
+}
+
+.aven-calc-range::-moz-range-thumb {
+  width: 12px;
+  height: 12px;
+  background: #542536;
+  border: 4px solid #fffefa;
+  border-radius: 50%;
+  box-shadow: 0 0 0 1px #b99b68;
+}
+
+.aven-calc-range-labels {
+  display: flex;
+  justify-content: space-between;
+  color: #988d83;
+  font-size: 11px;
+}
+
+.aven-calc-divider {
+  height: 1px;
+  background: #eee7dc;
+  margin: 32px 0;
+}
+
+.aven-calc-helper {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 13px 14px;
+  color: #75684f;
+  background: #f7f2e9;
+  border-radius: 9px;
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+.aven-calc-helper svg {
+  flex-shrink: 0;
+  color: #a48757;
+}
+
+/* SUMMARY PANEL */
+
+.aven-calculator-summary {
+  display: flex;
+  flex-direction: column;
+  padding: 42px 38px 34px;
+  color: #fffaf2;
+  background:
+    radial-gradient(circle at 100% 0%, rgba(190, 155, 99, .18), transparent 38%),
+    linear-gradient(145deg, #613244 0%, #482332 55%, #351b27 100%);
+}
+
+.aven-summary-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.aven-summary-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: #e3c994;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+}
+
+.aven-summary-tag {
+  padding: 7px 10px;
+  color: #f0dfbd;
+  border: 1px solid rgba(225, 204, 160, .35);
+  border-radius: 30px;
+  font-size: 9px;
+  letter-spacing: 1.2px;
+}
+
+.aven-summary-main {
+  padding: 47px 0 35px;
+  border-bottom: 1px solid rgba(255, 255, 255, .16);
+}
+
+.aven-summary-label {
+  display: block;
+  color: #e1d2cc;
+  font-size: 12px;
+  margin-bottom: 13px;
+}
+
+.aven-summary-main strong {
+  display: block;
+  color: #f1d9a6;
+  font-family: Georgia, serif;
+  font-size: clamp(38px, 4.2vw, 53px);
+  font-weight: 500;
+  letter-spacing: -1.7px;
+  line-height: 1.15;
+  overflow-wrap: anywhere;
+}
+
+.aven-summary-duration {
+  display: block;
+  color: #d3c0bb;
+  font-size: 12px;
+  margin-top: 12px;
+}
+
+.aven-summary-details {
+  padding: 25px 0 27px;
+}
+
+.aven-summary-details > div {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  margin-bottom: 19px;
+}
+
+.aven-summary-details span {
+  color: #e0d0ca;
+  font-size: 12px;
+}
+
+.aven-summary-details strong {
+  color: #fffaf2;
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.aven-summary-details .aven-summary-total {
+  padding-top: 18px;
+  margin-bottom: 0;
+  border-top: 1px solid rgba(255, 255, 255, .17);
+}
+
+.aven-summary-details .aven-summary-total span {
+  color: #f1d9a6;
+  font-weight: 700;
+}
+
+.aven-summary-details .aven-summary-total strong {
+  color: #f1d9a6;
+  font-size: 17px;
+}
+
+.aven-summary-apply {
+  min-height: 56px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  padding: 0 19px;
+  color: #402332;
+  background: linear-gradient(110deg, #e8d5ad, #c9a96e);
+  border: 1px solid #e8d5ad;
+  border-radius: 9px;
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: 700;
+  transition: transform .2s ease, box-shadow .2s ease;
+}
+
+.aven-summary-apply:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 25px rgba(0, 0, 0, .2);
+}
+
+.aven-summary-assurance {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 19px;
+  color: #e6d9c8;
+  font-size: 11px;
+}
+
+.aven-summary-assurance svg {
+  color: #e4c58c;
+  flex-shrink: 0;
+}
+
+.aven-summary-disclaimer {
+  margin: auto 0 0;
+  padding-top: 25px;
+  color: #cbb9b4;
+  font-size: 10px;
+  line-height: 1.8;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 850px) {
+  .aven-calculator-card {
+    grid-template-columns: 1fr;
+    max-width: 620px;
+  }
+
+  .aven-calculator-editor,
+  .aven-calculator-summary {
+    padding: 32px;
+  }
+
+  .aven-summary-main {
+    padding: 32px 0;
+  }
+}
+
+@media (max-width: 520px) {
+  .aven-calculator-section {
+    padding-top: 70px;
+    padding-bottom: 75px;
+  }
+
+  .aven-calculator-heading {
+    margin-bottom: 30px;
+    padding: 0 8px;
+  }
+
+  .aven-calculator-heading h2 {
+    font-size: 35px;
+  }
+
+  .aven-calculator-heading p {
+    font-size: 13px;
+  }
+
+  .aven-calculator-editor,
+  .aven-calculator-summary {
+    padding: 25px 20px;
+  }
+
+  .aven-calc-topline h3 {
+    font-size: 25px;
+  }
+
+  .aven-calc-amount-input {
+    min-height: 61px;
+  }
+
+  .aven-calc-amount-input input {
+    font-size: 25px;
+  }
+
+  .aven-summary-main strong {
+    font-size: 39px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .aven-summary-apply {
+    transition: none;
+  }
+}
+
+
+
+
+/* ==========================================
+   Supermoney — MORE VISIBLE NAVBAR
+========================================== */
+
+.aven-header-inner {
+  min-height: 104px;
+  padding-left: 5%;
+  padding-right: 5%;
+  gap: 35px;
+}
+
+.aven-header .brand-logo {
+  width: 225px;
+  max-height: 78px;
+}
+
+.aven-nav {
+  gap: 30px;
+}
+
+.aven-nav > a,
+.aven-nav-login {
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: .15px;
+  color: #49363d;
+}
+
+.aven-nav > a:not(.aven-nav-apply):not(.aven-nav-account) {
+  padding: 12px 0;
+  position: relative;
+}
+
+.aven-nav > a:not(.aven-nav-apply):not(.aven-nav-account)::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 4px;
+  width: 0;
+  height: 2px;
+  background: #bd9b62;
+  transition: width .25s ease;
+}
+
+.aven-nav > a:not(.aven-nav-apply):not(.aven-nav-account):hover::after {
+  width: 100%;
+}
+
+.aven-nav-login {
+  padding: 12px 0;
+  cursor: pointer;
+}
+
+.aven-nav-account {
+  min-height: 47px;
+  padding: 0 22px !important;
+  border-radius: 7px;
+  font-size: 13px !important;
+}
+
+.aven-nav-apply {
+  min-height: 49px;
+  padding: 0 23px;
+  border: 1px solid #bd9b62;
+  border-radius: 7px;
+  font-size: 13px !important;
+  font-weight: 700;
+  justify-content: center;
+}
+
+.aven-nav-apply:hover {
+  background: #351824;
+  transform: translateY(-2px);
+}
+
+/* Tablet navbar */
+@media (max-width: 1050px) and (min-width: 761px) {
+  .aven-header-inner {
+    padding-left: 3%;
+    padding-right: 3%;
+    gap: 20px;
+  }
+
+  .aven-header .brand-logo {
+    width: 190px;
+  }
+
+  .aven-nav {
+    gap: 17px;
+  }
+
+  .aven-nav > a,
+  .aven-nav-login {
+    font-size: 12px;
+  }
+}
+
+/* Mobile navbar */
+@media (max-width: 760px) {
+  .aven-header-inner {
+    min-height: 82px;
+    padding: 0 22px;
+  }
+
+  .aven-header .brand-logo {
+    width: 190px;
+    max-height: 65px;
+  }
+
+  .aven-menu-toggle {
+    width: 45px;
+    height: 45px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid #e5d8c8;
+    border-radius: 8px;
+    background: #f8f5ef;
+  }
+
+  .aven-nav {
+    padding: 25px 22px 30px;
+    gap: 5px;
+  }
+
+  .aven-nav > a,
+  .aven-nav-login {
+    display: flex;
+    align-items: center;
+    min-height: 49px;
+    padding: 10px 5px;
+    font-size: 15px;
+    font-weight: 600;
+    border-bottom: 1px solid #eee6df;
+  }
+
+  .aven-nav > a:not(.aven-nav-apply):not(.aven-nav-account)::after {
+    display: none;
+  }
+
+  .aven-nav-account,
+  .aven-nav-apply {
+    min-height: 50px;
+    margin-top: 10px;
+    padding: 0 18px !important;
+    font-size: 14px !important;
+  }
+}
+
+
+/* ==========================================
+   Supermoney — FINAL LAYOUT CORRECTIONS
+========================================== */
+
+/* Calculator heading: remove old grid layout */
+.aven-calculator-heading {
+  display: block !important;
+  width: 100%;
+  max-width: 720px;
+  margin: 0 auto 46px;
+  text-align: center;
+}
+
+.aven-calculator-heading .aven-section-index {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 19px;
+}
+
+.aven-calculator-heading h2 {
+  margin: 0 0 17px;
+}
+
+.aven-calculator-heading > p,
+.aven-calculator-heading p {
+  max-width: 540px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+/* Calculator card */
+.aven-calculator-card {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 1080px;
+  margin: 0 auto;
+}
+
+/* Larger, clearer desktop navigation */
+@media (min-width: 761px) {
+  .aven-header-inner {
+    min-height: 104px;
+    padding-left: 5%;
+    padding-right: 5%;
+    gap: 25px;
+  }
+
+  .aven-header .brand-logo {
+    width: 225px;
+    max-height: 78px;
+  }
+
+  .aven-nav {
+    gap: clamp(17px, 2vw, 30px);
+  }
+
+  .aven-nav > a,
+  .aven-nav-login {
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: .15px;
+    white-space: nowrap;
+  }
+
+  .aven-nav-account {
+    min-height: 47px;
+    padding: 0 22px !important;
+    border-radius: 7px;
+    font-size: 13px !important;
+  }
+
+  .aven-nav-apply {
+    min-height: 49px;
+    padding: 0 23px;
+    border: 1px solid var(--gold);
+    border-radius: 7px;
+    font-size: 13px !important;
+    font-weight: 700;
+    justify-content: center;
+  }
+}
+
+/* Mobile navigation */
+@media (max-width: 760px) {
+  .aven-header-inner {
+    min-height: 82px;
+    padding: 0 22px;
+  }
+
+  .aven-header .brand-logo {
+    width: 190px;
+    max-height: 65px;
+  }
+
+  .aven-menu-toggle {
+    width: 45px;
+    height: 45px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid #e5d8c8;
+    border-radius: 8px;
+    background: var(--cream);
+  }
+
+  .aven-nav {
+    padding: 25px 22px 30px;
+    gap: 5px;
+  }
+
+  .aven-nav > a,
+  .aven-nav-login {
+    display: flex;
+    align-items: center;
+    min-height: 49px;
+    padding: 10px 5px;
+    font-size: 15px;
+    font-weight: 600;
+    border-bottom: 1px solid #eee6df;
+  }
+
+  .aven-nav > a:not(.aven-nav-apply):not(.aven-nav-account)::after {
+    display: none;
+  }
+
+  .aven-nav-account,
+  .aven-nav-apply {
+    min-height: 50px;
+    margin-top: 10px;
+    padding: 0 18px !important;
+    font-size: 14px !important;
+  }
+
+  .aven-nav-account {
+    width: 100%;
+  }
+
+  .aven-calculator-heading {
+    display: block !important;
+    padding: 0 8px;
+    margin-bottom: 30px;
+  }
+
+  .aven-calculator-heading .aven-section-index {
+    justify-content: center;
+  }
+
+  .aven-calculator-heading h2 {
+    font-size: 35px;
+  }
+
+  .aven-calculator-heading p {
+    font-size: 13px;
+  }
+}
+
+/* Small screen calculator */
+@media (max-width: 520px) {
+  .aven-calculator-card {
+    grid-template-columns: 1fr;
+    border-radius: 15px;
+  }
+
+  .aven-calculator-editor,
+  .aven-calculator-summary {
+    padding: 25px 20px;
+  }
+
+  .aven-summary-main strong {
+    font-size: 39px;
+  }
+}
+
+/* Prevent horizontal overflow */
+.aven-page,
+.aven-calculator-section,
+.aven-calculator-card {
+  max-width: 100%;
+}
+
+.aven-calculator-card,
+.aven-calculator-editor,
+.aven-calculator-summary {
+  min-width: 0;
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .aven-nav *,
+  .aven-calculator-card *,
+  .aven-opening-actions > a {
+    transition: none !important;
+  }
+}
+
+
+
+/* ==========================================
+   Supermoney — PREMIUM INTRODUCTION
+========================================== */
+
+/* =========================================
+   Supermoney — PREMIUM BENTO GRID
+========================================= */
+
+.aven-bento-intro {
+  position: relative;
+  width: 100%;
+  padding: 110px 6%;
+  margin: 0;
+  overflow: hidden;
+  background: #f7f3ed;
+}
+
+.aven-bento-container {
+  width: 100%;
+  max-width: 1450px;
+  margin: 0 auto;
+}
+
+/* HEADING */
+
+.aven-bento-heading {
+  max-width: 850px;
+  margin: 0 auto 65px;
+  text-align: center;
+}
+
+.aven-bento-label {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 15px;
+  color: #98734f;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 3px;
+}
+
+.aven-bento-label span {
+  width: 35px;
+  height: 1px;
+  background: #b99a73;
+}
+
+.aven-bento-heading h2 {
+  margin: 25px 0 17px;
+  color: #472f37;
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: clamp(45px, 5.5vw, 74px);
+  font-weight: 400;
+  line-height: 1.12;
+  letter-spacing: -2px;
+}
+
+.aven-bento-heading h2 em {
+  color: #a17c58;
+  font-weight: 400;
+}
+
+.aven-bento-heading > p {
+  max-width: 540px;
+  margin: 0 auto;
+  color: #807371;
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+/* GRID */
+
+.aven-bento-grid {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  grid-template-rows: 290px 210px 210px;
+  gap: 18px;
+}
+
+.aven-bento-card {
+  position: relative;
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid rgba(111, 79, 69, .08);
+  background: #fffdf9;
+  box-shadow: 0 12px 35px rgba(67, 43, 48, .045);
+}
+
+/* LARGE IMAGE — 7 COLUMNS */
+
+.aven-bento-image {
+  grid-column: 1 / 8;
+  grid-row: 1 / 3;
+  min-height: 0;
+  background: #6b5350;
+}
+
+.aven-bento-image img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  transition: transform .8s ease;
+}
+
+.aven-bento-image:hover img {
+  transform: scale(1.045);
+}
+
+.aven-bento-image-overlay {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(180deg, rgba(40, 25, 30, .20), transparent 35%),
+    linear-gradient(0deg, rgba(42, 25, 33, .85), transparent 75%);
+}
+
+.aven-bento-image-top {
+  position: absolute;
+  top: 25px;
+  left: 28px;
+  right: 28px;
+  display: flex;
+  justify-content: space-between;
+  color: #fffaf4;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+.aven-bento-image-caption {
+  position: absolute;
+  left: 38px;
+  bottom: 35px;
+  color: #fffaf4;
+}
+
+.aven-bento-image-caption > span {
+  color: #e2c49e;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+.aven-bento-image-caption h3 {
+  margin: 15px 0 0;
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: clamp(38px, 4vw, 58px);
+  font-weight: 400;
+  line-height: 1.08;
+}
+
+.aven-bento-image-letter {
+  position: absolute;
+  right: 25px;
+  bottom: 5px;
+  color: rgba(255,255,255,.17);
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: 100px;
+  font-style: italic;
+}
+
+/* PHILOSOPHY — 5 COLUMNS */
+
+.aven-bento-philosophy {
+  grid-column: 8 / 13;
+  grid-row: 1 / 3;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: clamp(25px, 3.5vw, 48px);
+  background: #fffdf9;
+}
+
+.aven-bento-card-number {
+  color: #a07b56;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+.aven-bento-decoration {
+  margin-top: 27px;
+  color: #c4a77e;
+  font-size: 31px;
+}
+
+.aven-bento-philosophy h3 {
+  margin: 18px 0;
+  color: #493039;
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: clamp(35px, 3.3vw, 49px);
+  font-weight: 400;
+  line-height: 1.13;
+}
+
+.aven-bento-philosophy h3 em {
+  display: block;
+  color: #a17b58;
+  font-weight: 400;
+}
+
+.aven-bento-philosophy > p {
+  margin: 0;
+  color: #817472;
+  font-size: 12px;
+  line-height: 1.9;
+}
+
+.aven-bento-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 22px;
+  width: fit-content;
+  margin-top: 28px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid #b89b75;
+  color: #4e343d;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  text-decoration: none;
+}
+
+.aven-bento-link span {
+  color: #a17b58;
+  font-size: 18px;
+}
+
+/* THREE FEATURE CARDS */
+
+.aven-bento-feature {
+  grid-column: span 4;
+  grid-row: 3;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 27px 30px;
+  background: #fffdf9;
+  transition: transform .3s ease, box-shadow .3s ease;
+}
+
+.aven-bento-feature:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 18px 38px rgba(67, 43, 48, .09);
+}
+
+.aven-bento-feature-icon {
+  color: #ad8a60;
+  font-size: 23px;
+}
+
+.aven-bento-feature-number {
+  position: absolute;
+  top: 22px;
+  right: 24px;
+  color: #b49a7a;
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: 15px;
+}
+
+.aven-bento-feature h4 {
+  margin: 16px 0 8px;
+  color: #50353e;
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: 21px;
+  font-weight: 500;
+}
+
+.aven-bento-feature p {
+  max-width: 260px;
+  margin: 0;
+  color: #827573;
+  font-size: 11px;
+  line-height: 1.8;
+}
+
+/* DARK FEATURE */
+
+.aven-bento-feature-dark {
+  background: #50343e;
+}
+
+.aven-bento-feature-dark .aven-bento-feature-number {
+  color: #cbb08b;
+}
+
+.aven-bento-feature-dark h4 {
+  color: #fff9f1;
+}
+
+.aven-bento-feature-dark p {
+  color: #e0d2ce;
+}
+
+.aven-bento-feature-dark .aven-bento-feature-icon {
+  color: #dfc096;
+}
+
+/* GOLD FEATURE */
+
+.aven-bento-feature-gold {
+  background: #e9dfcf;
+}
+
+.aven-bento-feature-gold h4 {
+  color: #4e343b;
+}
+
+.aven-bento-feature-gold p {
+  color: #76665e;
+}
+
+/* BOTTOM STATEMENT */
+
+.aven-bento-statement {
+  grid-column: 1 / 13;
+  grid-row: 4;
+  min-height: 170px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 25px;
+  padding: 35px 45px;
+  background: #f0e9df;
+}
+
+.aven-bento-statement > span {
+  color: #a07b56;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+.aven-bento-statement h3 {
+  max-width: 540px;
+  margin: 0;
+  color: #4c333b;
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: clamp(25px, 3vw, 39px);
+  font-weight: 400;
+  line-height: 1.25;
+}
+
+.aven-bento-statement h3 em {
+  color: #a17b58;
+}
+
+.aven-bento-statement-line {
+  width: 65px;
+  height: 1px;
+  flex-shrink: 0;
+  background: #b99a73;
+}
+
+.aven-bento-statement p {
+  margin: 0;
+  color: #796d69;
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: 14px;
+  font-style: italic;
+}
+
+/* TABLET */
+
+@media (max-width: 950px) {
+  .aven-bento-intro {
+    padding: 80px 4%;
+  }
+
+  .aven-bento-grid {
+    grid-template-rows: 270px 220px 200px;
+    gap: 13px;
+  }
+
+  .aven-bento-feature {
+    padding: 22px;
+  }
+
+  .aven-bento-philosophy {
+    padding: 27px;
+  }
+
+  .aven-bento-statement {
+    flex-wrap: wrap;
+  }
+}
+
+/* MOBILE */
+
+@media (max-width: 650px) {
+  .aven-bento-intro {
+    padding: 65px 17px;
+  }
+
+  .aven-bento-heading {
+    margin-bottom: 38px;
+  }
+
+  .aven-bento-heading h2 {
+    font-size: 43px;
+    letter-spacing: -1.3px;
+  }
+
+  .aven-bento-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: 390px auto auto auto auto;
+    gap: 12px;
+  }
+
+  .aven-bento-image {
+    grid-column: 1 / 3;
+    grid-row: 1;
+  }
+
+  .aven-bento-philosophy {
+    grid-column: 1 / 3;
+    grid-row: 2;
+    min-height: 350px;
+    padding: 30px;
+  }
+
+  .aven-bento-feature {
+    grid-column: span 1;
+    grid-row: auto;
+    min-height: 205px;
+    padding: 18px;
+  }
+
+  .aven-bento-feature h4 {
+    font-size: 17px;
+  }
+
+  .aven-bento-feature p {
+    font-size: 10px;
+  }
+
+  .aven-bento-statement {
+    grid-column: 1 / 3;
+    grid-row: auto;
+    min-height: 190px;
+    padding: 27px;
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 15px;
+  }
+
+  .aven-bento-statement-line {
+    width: 45px;
+  }
+
+  .aven-bento-image-caption {
+    left: 23px;
+    bottom: 27px;
+  }
+
+  .aven-bento-image-caption h3 {
+    font-size: 43px;
+  }
+}
+
+@media (max-width: 380px) {
+  .aven-bento-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .aven-bento-image,
+  .aven-bento-philosophy,
+  .aven-bento-statement {
+    grid-column: 1;
+  }
+
+  .aven-bento-feature {
+    grid-column: 1;
+    min-height: 170px;
+  }
+}
+
+
+/* =========================================================
+   Supermoney FINANCIAL — REFINED FINANCIAL SERVICES SYSTEM
+   Overrides the earlier editorial/lifestyle styling.
+========================================================= */
+
+:root {
+  --wine: #492431;
+  --wine-dark: #2d1720;
+  --wine-light: #714654;
+  --gold: #b99560;
+  --cream: #f5f2ec;
+  --paper: #fffefa;
+  --ink: #30262a;
+  --muted: #746b6b;
+  --line: #e5ddd4;
+  --financial-shadow: 0 18px 55px rgba(53, 31, 39, .075);
+}
+
+body {
+  background: #f5f2ec;
+  color: #30262a;
+}
+
+.aven-page {
+  background: #f5f2ec;
+}
+
+.aven-announcement {
+  min-height: 34px;
+  background: #2d1720;
+  letter-spacing: 1.25px;
+}
+
+.aven-header {
+  position: sticky;
+  top: 0;
+  background: rgba(255,254,250,.96);
+  backdrop-filter: blur(16px);
+  box-shadow: 0 5px 25px rgba(40,25,30,.035);
+}
+
+.aven-header-inner {
+  min-height: 82px;
+}
+
+.aven-nav {
+  gap: 22px;
+}
+
+.aven-nav > a {
+  font-size: 11px;
+  letter-spacing: .15px;
+}
+
+.aven-nav-login,
+.aven-nav-signup {
+  display: inline-flex;
+  align-items: center;
+  min-height: 42px;
+  padding: 0 14px;
+  border: 1px solid #d9cfc4;
+  color: #513943 !important;
+  background: transparent;
+}
+
+.aven-nav-signup {
+  border-color: #b99560;
+  color: #795a39 !important;
+}
+
+.aven-nav-apply {
+  min-height: 44px;
+  padding: 0 17px;
+  background: #492431;
+  color: #fffefa !important;
+}
+
+.aven-nav-apply:hover {
+  background: #2d1720;
+}
+
+/* Opening screen: explicit loan-service message */
+.aven-opening {
+  height: 145vh;
+  background: #f5f2ec;
+}
+
+.aven-opening-card {
+  min-height: 620px;
+  padding: 30px 6% 19px;
+  background:
+    radial-gradient(ellipse at 82% 48%, rgba(185,149,96,.16), transparent 34%),
+    linear-gradient(118deg, #2d1720 0%, #492431 57%, #63404b 100%);
+}
+
+.aven-opening h1 {
+  font-size: clamp(52px, 6.1vw, 86px);
+  line-height: 1.08;
+  letter-spacing: -2.5px;
+}
+
+.aven-opening-copy > p {
+  max-width: 540px;
+  font-size: 14px;
+  line-height: 1.9;
+}
+
+.aven-opening-art {
+  max-width: 560px;
+  min-height: 420px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 25px;
+  background: linear-gradient(145deg, rgba(255,250,244,.10), rgba(255,250,244,.035));
+  border: 1px solid rgba(229,204,164,.32);
+  box-shadow: 0 25px 70px rgba(15,7,10,.17);
+}
+
+.aven-art-main {
+  position: relative;
+  min-height: 285px;
+  display: grid;
+  place-items: center;
+}
+
+.aven-art-emblem {
+  width: 150px;
+  height: 150px;
+  border: 1px solid rgba(222,190,139,.7);
+  background: linear-gradient(145deg, rgba(255,255,255,.11), rgba(255,255,255,.015));
+  box-shadow: 0 0 0 18px rgba(222,190,139,.035), 0 0 0 38px rgba(222,190,139,.025);
+}
+
+.aven-art-emblem span {
+  font-size: 76px;
+  color: #e2c596;
+}
+
+.aven-art-caption {
+  left: 0;
+  bottom: 5px;
+  right: auto;
+  text-align: left;
+}
+
+.aven-art-caption span {
+  color: #dfc69e;
+}
+
+.aven-art-caption strong {
+  display: block;
+  margin-top: 8px;
+  color: #fffaf4;
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: 22px;
+  font-weight: 400;
+}
+
+.aven-opening-bottom {
+  color: #e9d9cb;
+}
+
+.aven-opening-trust {
+  line-height: 1.6;
+}
+
+/* New professional loan-services introduction */
+.aven-loan-intro {
+  position: relative;
+  padding: 105px 6%;
+  background:
+    linear-gradient(135deg, #f7f4ee 0%, #f1ece4 100%);
+  overflow: hidden;
+}
+
+.aven-loan-intro::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 36%;
+  height: 100%;
+  pointer-events: none;
+  background: linear-gradient(145deg, transparent, rgba(185,149,96,.055));
+}
+
+.aven-loan-container {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 1390px;
+  margin: 0 auto;
+}
+
+.aven-loan-heading {
+  max-width: 780px;
+  margin: 0 auto 54px;
+  text-align: center;
+}
+
+.aven-loan-heading .aven-overline {
+  justify-content: center;
+  color: #99774f;
+}
+
+.aven-loan-heading h2 {
+  margin: 22px 0 16px;
+  color: #492431;
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: clamp(40px, 5vw, 65px);
+  font-weight: 400;
+  line-height: 1.12;
+  letter-spacing: -1.7px;
+}
+
+.aven-loan-heading h2 em {
+  color: #a68154;
+}
+
+.aven-loan-heading > p {
+  max-width: 650px;
+  margin: auto;
+  color: #746b6b;
+  font-size: 13px;
+  line-height: 1.9;
+}
+
+.aven-loan-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.aven-loan-card {
+  position: relative;
+  min-height: 310px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 27px;
+  border: 1px solid #e3d9ce;
+  background: rgba(255,254,250,.92);
+  box-shadow: 0 12px 35px rgba(53,31,39,.035);
+  transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease;
+}
+
+.aven-loan-card:hover {
+  transform: translateY(-5px);
+  border-color: #c5a77c;
+  box-shadow: var(--financial-shadow);
+}
+
+.aven-loan-card-featured {
+  background: #492431;
+  border-color: #492431;
+  color: #fffaf4;
+}
+
+.aven-loan-card-top {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  color: #9b7954;
+  font-size: 8px;
+  font-weight: 700;
+  letter-spacing: 1.3px;
+}
+
+.aven-loan-card-featured .aven-loan-card-top {
+  color: #dfc69e;
+}
+
+.aven-loan-card-symbol {
+  width: 48px;
+  height: 48px;
+  display: grid;
+  place-items: center;
+  margin: 31px 0 20px;
+  border: 1px solid #d7c4a8;
+  border-radius: 50%;
+  color: #98744f;
+}
+
+.aven-loan-card-featured .aven-loan-card-symbol {
+  border-color: rgba(223,198,158,.6);
+  color: #e4c99d;
+}
+
+.aven-loan-card h3 {
+  margin: 0 0 11px;
+  color: #492431;
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: 24px;
+  font-weight: 500;
+  line-height: 1.2;
+}
+
+.aven-loan-card-featured h3 {
+  color: #fffaf4;
+}
+
+.aven-loan-card p {
+  margin: 0 0 22px;
+  color: #756b6b;
+  font-size: 11px;
+  line-height: 1.85;
+}
+
+.aven-loan-card-featured p {
+  color: #e3d6d3;
+}
+
+.aven-loan-card > a {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: auto;
+  padding-top: 14px;
+  border-top: 1px solid #e7ded4;
+  color: #805e3e;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: .8px;
+}
+
+.aven-loan-card-featured > a {
+  border-color: rgba(255,255,255,.2);
+  color: #e5c998;
+}
+
+.aven-loan-note {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  gap: 17px;
+  padding: 21px 25px;
+  border: 1px solid #dfd4c7;
+  background: #eee7dc;
+  color: #8d6d49;
+}
+
+.aven-loan-note > div {
+  display: grid;
+  gap: 5px;
+}
+
+.aven-loan-note strong {
+  color: #4c343c;
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: 17px;
+  font-weight: 500;
+}
+
+.aven-loan-note p {
+  margin: 0;
+  color: #756b6b;
+  font-size: 10px;
+  line-height: 1.6;
+}
+
+/* Process, calculator, values, FAQ and CTA */
+.aven-statement {
+  background: #eee7dc;
+}
+
+.aven-statement p {
+  color: #492431;
+}
+
+.aven-journey,
+.aven-calculator-section,
+.aven-faq {
+  background: #fffefa;
+}
+
+.aven-journey,
+.aven-calculator-section,
+.aven-faq,
+.aven-values,
+.aven-final-cta {
+  scroll-margin-top: 95px;
+}
+
+.aven-journey-heading h2,
+.aven-calculator-heading h2,
+.aven-faq-heading h2 {
+  color: #492431;
+}
+
+.aven-journey-item {
+  border-color: #e5ddd4;
+}
+
+.aven-journey-item:hover {
+  background: #f8f4ed;
+}
+
+.aven-journey-icon {
+  color: #a27e54;
+  background: #f0e8dc;
+}
+
+.aven-journey-copy h3 {
+  color: #492431;
+}
+
+.aven-journey-copy p,
+.aven-journey-end {
+  color: #746b6b;
+}
+
+.aven-calculator-card {
+  border: 1px solid #e5dbd0;
+  box-shadow: 0 20px 60px rgba(53,31,39,.07);
+}
+
+.aven-calculator-editor {
+  background: #fffefa;
+}
+
+.aven-calculator-summary {
+  background: linear-gradient(150deg, #492431, #2d1720);
+}
+
+.aven-summary-apply {
+  background: #c4a16d;
+  color: #2d1720;
+}
+
+.aven-summary-apply:hover {
+  background: #dfc69e;
+}
+
+.aven-values {
+  background: #492431;
+}
+
+.aven-values-right {
+  background: rgba(255,255,255,.045);
+}
+
+.aven-value {
+  border-color: rgba(255,255,255,.16);
+}
+
+.aven-value > span {
+  color: #d9bb8c;
+}
+
+.aven-faq-item {
+  border-color: #e5ddd4;
+}
+
+.aven-faq-item button {
+  color: #492431;
+}
+
+.aven-faq-item.is-open {
+  background: #f8f4ed;
+}
+
+.aven-final-cta {
+  background: linear-gradient(115deg, #2d1720, #492431 70%, #62404a);
+}
+
+.aven-button-primary {
+  background: #c4a16d;
+  color: #2d1720;
+}
+
+.aven-button-primary:hover {
+  background: #dfc69e;
+}
+
+.aven-footer {
+  background: #21141a;
+}
+
+.aven-footer-disclosure {
+  color: #c8b8b6;
+  border-color: rgba(255,255,255,.13);
+}
+
+.aven-footer-column a,
+.aven-footer-column button {
+  color: #e3d8d2;
+}
+
+/* Shared buttons and field styling across customer/admin workflows */
+.button {
+  min-height: 45px;
+  border-radius: 0;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .35px;
+  transition: .2s ease;
+}
+
+.button-dark {
+  background: #492431;
+  color: #fffefa;
+  border: 1px solid #492431;
+}
+
+.button-dark:hover {
+  background: #2d1720;
+  border-color: #2d1720;
+}
+
+.button-outline {
+  border: 1px solid #d7cbbd;
+  background: #fffefa;
+  color: #492431;
+}
+
+.form-field > span,
+.form-field > label {
+  color: #514349;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.form-field input,
+.form-field select,
+.form-field textarea,
+.customer-input-wrap input {
+  min-height: 46px;
+  border: 1px solid #ddd3c8;
+  border-radius: 0;
+  background: #fffefa;
+  color: #30262a;
+  outline: none;
+}
+
+.form-field input:focus,
+.form-field select:focus,
+.form-field textarea:focus,
+.customer-input-wrap:focus-within {
+  border-color: #a9855c;
+  box-shadow: 0 0 0 3px rgba(185,149,96,.12);
+}
+
+.eyebrow {
+  color: #98744f;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 1.7px;
+}
+
+/* Application */
+.application-page {
+  min-height: 100vh;
+  background: #f5f2ec;
+  color: #30262a;
+}
+
+.application-header,
+.customer-auth-header,
+.customer-account-header {
+  background: #fffefa;
+  border-bottom: 1px solid #e5ddd4;
+}
+
+.application-header {
+  min-height: 82px;
+  padding: 14px 5.5%;
+}
+
+.application-header .brand-logo,
+.customer-auth-header .brand-logo,
+.customer-account-header .brand-logo {
+  width: 190px;
+  max-height: 62px;
+  object-fit: contain;
+}
+
+.application-wrap {
+  max-width: 1160px;
+  padding: 55px 24px 80px;
+}
+
+.application-layout {
+  display: grid;
+  grid-template-columns: 285px minmax(0, 1fr);
+  gap: 25px;
+  align-items: start;
+}
+
+.application-progress,
+.application-form-card,
+.success-card {
+  border: 1px solid #e5dbd0;
+  border-radius: 0;
+  background: #fffefa;
+  box-shadow: 0 16px 45px rgba(53,31,39,.055);
+}
+
+.application-progress {
+  padding: 27px 23px;
+}
+
+.progress-caption,
+.form-card-heading > span {
+  color: #98744f;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+}
+
+.progress-item {
+  color: #6f6264;
+}
+
+.progress-item.progress-current {
+  color: #492431;
+}
+
+.progress-check {
+  border-color: #cdbb9f;
+  color: #805e3e;
+}
+
+.progress-current .progress-check,
+.progress-done .progress-check {
+  background: #492431;
+  border-color: #492431;
+  color: #fffefa;
+}
+
+.progress-help {
+  background: #f1ebe2;
+  border-left: 2px solid #b99560;
+  color: #6f6264;
+}
+
+.application-form-card {
+  padding: clamp(25px, 4vw, 45px);
+}
+
+.form-card-heading h2 {
+  color: #492431;
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: 32px;
+  font-weight: 400;
+}
+
+.form-actions {
+  border-color: #e5ddd4;
+}
+
+.form-error-banner,
+.field-error {
+  color: #9a3945;
+}
+
+.success-card {
+  max-width: 720px;
+  margin: auto;
+  padding: 48px;
+}
+
+/* Customer login, signup and account */
+.customer-auth-page,
+.customer-account-page {
+  min-height: 100vh;
+  background:
+    radial-gradient(circle at 85% 12%, rgba(185,149,96,.10), transparent 28%),
+    #f5f2ec;
+}
+
+.customer-auth-header,
+.customer-account-header {
+  min-height: 82px;
+  padding: 12px 5.5%;
+}
+
+.customer-auth-main {
+  padding: 55px 20px 75px;
+}
+
+.customer-auth-card {
+  width: min(100%, 490px);
+  padding: 42px;
+  border: 1px solid #e4dacf;
+  border-radius: 0;
+  background: #fffefa;
+  box-shadow: 0 22px 65px rgba(53,31,39,.08);
+}
+
+.customer-auth-icon {
+  width: 54px;
+  height: 54px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: #f0e8dc;
+  color: #8e6c49;
+}
+
+.customer-auth-card h1,
+.customer-account-welcome h1 {
+  color: #492431;
+  font-family: "Playfair Display", Georgia, serif;
+  font-weight: 400;
+}
+
+.customer-auth-card > p,
+.customer-account-welcome p {
+  color: #746b6b;
+  line-height: 1.8;
+}
+
+.customer-auth-tabs {
+  background: #f1ebe3;
+  border-radius: 0;
+}
+
+.customer-auth-tabs a.active {
+  background: #492431;
+  color: #fffefa;
+}
+
+.customer-input-wrap {
+  border: 1px solid #ddd3c8;
+  border-radius: 0;
+  background: #fffefa;
+}
+
+.customer-account-main {
+  max-width: 1200px;
+  padding: 55px 24px 85px;
+}
+
+.customer-profile-card,
+.customer-applications-card {
+  border: 1px solid #e4dacf;
+  border-radius: 0;
+  background: #fffefa;
+  box-shadow: 0 12px 35px rgba(53,31,39,.045);
+}
+
+.customer-section-heading h2 {
+  color: #492431;
+  font-family: "Playfair Display", Georgia, serif;
+  font-weight: 400;
+}
+
+/* Administration workspace */
+.admin-layout {
+  min-height: 100vh;
+  background: #f5f2ec;
+}
+
+.admin-sidebar {
+  background: #2d1720;
+  color: #fffaf4;
+}
+
+.admin-sidebar .brand-logo {
+  max-width: 185px;
+  background: #fffefa;
+}
+
+.admin-menu-label {
+  color: #d0b58b;
+}
+
+.admin-sidebar a,
+.admin-side-bottom button {
+  color: #eadfda;
+}
+
+.admin-sidebar .admin-nav-active {
+  background: rgba(255,255,255,.11);
+  color: #f1d5a8;
+  border-left: 2px solid #c4a16d;
+}
+
+.admin-main {
+  background: #f5f2ec;
+}
+
+.admin-topbar,
+.admin-date-card,
+.admin-table-card,
+.admin-login-card {
+  border: 1px solid #e4dacf;
+  border-radius: 0;
+  background: #fffefa;
+  box-shadow: 0 12px 35px rgba(53,31,39,.045);
+}
+
+.admin-topbar h1,
+.admin-welcome h1,
+.admin-table-heading h2 {
+  color: #492431;
+  font-family: "Playfair Display", Georgia, serif;
+  font-weight: 400;
+}
+
+.admin-stats > div {
+  border: 1px solid #e4dacf;
+  border-radius: 0;
+  background: #fffefa;
+}
+
+.admin-stats strong {
+  color: #492431;
+}
+
+.admin-table th {
+  background: #f1ebe3;
+  color: #745b4a;
+}
+
+.admin-table td {
+  border-color: #ece4db;
+}
+
+.admin-login-page {
+  background: #f5f2ec;
+}
+
+.admin-login-card {
+  border-radius: 0;
+  padding: 40px;
+}
+
+/* Legal pages retain their wording, with consistent brand styling */
+.privacy-page,
+.terms-page {
+  background: #f5f2ec;
+  color: #30262a;
+}
+
+.privacy-header,
+.terms-header {
+  background: #fffefa;
+  border-bottom: 1px solid #e5ddd4;
+}
+
+.privacy-logo,
+.terms-logo {
+  color: #492431;
+}
+
+/* Responsive corrections */
+@media (max-width: 1000px) {
+  .aven-nav {
+    gap: 13px;
+  }
+
+  .aven-nav > a {
+    font-size: 10px;
+  }
+
+  .aven-loan-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .aven-loan-note {
+    grid-column: 1 / -1;
+  }
+
+  .application-layout {
+    grid-template-columns: 230px minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 760px) {
+  .aven-announcement span:nth-child(2) {
+    display: none;
+  }
+
+  .aven-header-inner {
+    min-height: 72px;
+  }
+
+  .aven-header .brand-logo {
+    width: 170px;
+  }
+
+  .aven-menu-toggle {
+    display: inline-flex;
+  }
+
+  .aven-nav {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    display: none;
+    align-items: stretch;
+    flex-direction: column;
+    gap: 0;
+    padding: 12px 5% 20px;
+    background: #fffefa;
+    border-top: 1px solid #e5ddd4;
+    box-shadow: 0 15px 25px rgba(40,25,30,.08);
+  }
+
+  .aven-nav.aven-nav-open {
+    display: flex;
+  }
+
+  .aven-nav > a {
+    padding: 14px 4px;
+    border-bottom: 1px solid #eee7df;
+    font-size: 12px;
+  }
+
+  .aven-nav .aven-nav-login,
+  .aven-nav .aven-nav-signup,
+  .aven-nav .aven-nav-apply {
+    justify-content: center;
+    margin-top: 9px;
+    padding: 13px;
+    border: 1px solid #d8cbbb;
+  }
+
+  .aven-opening {
+    height: 125svh;
+  }
+
+  .aven-opening-card {
+    min-height: 620px;
+    padding: 24px 6% 18px;
+  }
+
+  .aven-opening-content {
+    grid-template-columns: 1fr;
+    gap: 20px;
+    padding: 22px 0;
+  }
+
+  .aven-opening-art {
+    max-width: 100%;
+    min-height: 270px;
+    padding: 17px;
+  }
+
+  .aven-art-main {
+    min-height: 170px;
+  }
+
+  .aven-art-emblem {
+    width: 105px;
+    height: 105px;
+  }
+
+  .aven-art-emblem span {
+    font-size: 55px;
+  }
+
+  .aven-opening h1 {
+    margin: 20px 0 15px;
+    font-size: clamp(43px, 10vw, 62px);
+    letter-spacing: -1.5px;
+  }
+
+  .aven-opening-copy > p {
+    font-size: 12px;
+    line-height: 1.7;
+  }
+
+  .aven-opening-actions {
+    margin-top: 20px;
+    gap: 8px;
+  }
+
+  .aven-opening-login,
+  .aven-opening-signup,
+  .aven-opening-apply {
+    min-height: 43px;
+    padding: 0 11px;
+    gap: 8px;
+    font-size: 10px;
+  }
+
+  .aven-opening-trust {
+    margin-top: 16px;
+  }
+
+  .aven-opening-top,
+  .aven-opening-bottom {
+    font-size: 7px;
+    letter-spacing: 1px;
+  }
+
+  .aven-loan-intro {
+    padding: 70px 5%;
+  }
+
+  .aven-loan-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .aven-loan-card {
+    min-height: 260px;
+  }
+
+  .aven-loan-note {
+    grid-column: 1;
+  }
+
+  .application-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .application-progress {
+    padding: 18px;
+  }
+
+  .customer-auth-card {
+    padding: 30px 23px;
+  }
+
+  .admin-sidebar {
+    z-index: 100;
+  }
+}
+
+@media (max-width: 480px) {
+  .aven-announcement {
+    padding: 8px 4%;
+    font-size: 8px;
+  }
+
+  .aven-opening-card {
+    min-height: 650px;
+  }
+
+  .aven-opening-edition {
+    display: none;
+  }
+
+  .aven-opening-actions {
+    display: grid;
+    grid-template-columns: 1fr;
+  }
+
+  .aven-opening-login,
+  .aven-opening-signup,
+  .aven-opening-apply {
+    justify-content: space-between;
+  }
+
+  .aven-opening-bottom span:nth-child(2) {
+    display: none;
+  }
+
+  .aven-loan-heading h2 {
+    font-size: 39px;
+  }
+
+  .aven-loan-card {
+    padding: 23px;
+  }
+
+  .aven-loan-note {
+    align-items: flex-start;
+    padding: 18px;
+  }
+
+  .application-wrap {
+    padding: 30px 15px 55px;
+  }
+
+  .application-form-card {
+    padding: 23px 17px;
+  }
+
+  .customer-auth-main {
+    padding: 30px 15px 55px;
+  }
+
+  .admin-login-card {
+    padding: 28px 20px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+  }
+}
+
+.aven-loan-intro { scroll-margin-top: 95px; }
+
+
+/* Hero financial example panel */
+.aven-opening-art {
+  min-height: 445px;
+}
+
+.aven-art-main {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 18px 0;
+}
+
+.aven-preview-card {
+  position: relative;
+  z-index: 3;
+  width: min(100%, 430px);
+  padding: 25px;
+  border: 1px solid rgba(230,205,167,.38);
+  background: linear-gradient(145deg, rgba(255,250,244,.13), rgba(255,250,244,.055));
+  box-shadow: 0 22px 55px rgba(17,8,12,.18);
+  backdrop-filter: blur(12px);
+}
+
+.aven-preview-card-heading,
+.aven-preview-details,
+.aven-preview-total {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+}
+
+.aven-preview-card-heading {
+  padding-bottom: 17px;
+  border-bottom: 1px solid rgba(255,255,255,.17);
+  color: #e7d4bd;
+  font-size: 8px;
+  font-weight: 700;
+  letter-spacing: 1.4px;
+}
+
+.aven-preview-status {
+  padding: 5px 8px;
+  border: 1px solid rgba(223,198,158,.4);
+  color: #e4c99d;
+  font-size: 7px;
+}
+
+.aven-preview-amount {
+  display: grid;
+  gap: 7px;
+  padding: 23px 0 20px;
+}
+
+.aven-preview-amount small,
+.aven-preview-details small {
+  color: #d5c4c0;
+  font-size: 9px;
+  letter-spacing: .5px;
+}
+
+.aven-preview-amount strong {
+  color: #fffaf4;
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: 42px;
+  font-weight: 400;
+  letter-spacing: -.8px;
+}
+
+.aven-preview-details {
+  padding: 16px 0;
+  border-top: 1px solid rgba(255,255,255,.15);
+  border-bottom: 1px solid rgba(255,255,255,.15);
+}
+
+.aven-preview-details > div {
+  display: grid;
+  gap: 7px;
+}
+
+.aven-preview-details strong {
+  color: #fffaf4;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.aven-preview-details strong i {
+  color: #d5c4c0;
+  font-size: 9px;
+  font-style: normal;
+  font-weight: 400;
+}
+
+.aven-preview-total {
+  padding-top: 17px;
+  color: #e0c394;
+  font-size: 9px;
+}
+
+.aven-preview-total strong {
+  color: #fffaf4;
+  font-size: 15px;
+}
+
+.aven-preview-card > p {
+  margin: 17px 0 0;
+  color: #d5c4c0;
+  font-size: 8px;
+  line-height: 1.6;
+}
+
+@media (max-width: 760px) {
+  .aven-opening-art {
+    min-height: 300px;
+  }
+
+  .aven-preview-card {
+    padding: 16px;
+  }
+
+  .aven-preview-amount {
+    padding: 14px 0;
+  }
+
+  .aven-preview-amount strong {
+    font-size: 32px;
+  }
+
+  .aven-preview-details {
+    padding: 12px 0;
+  }
+}
+
+/* Supermoney refinement: clear loan-focused opening card, navigation and auth screens */
+.aven-preview-card {
+  width: min(100%, 390px);
+  padding: 25px;
+  background: linear-gradient(145deg, #351923 0%, #4b2634 68%, #5a3440 100%);
+  border: 1px solid rgba(226, 197, 151, .45);
+  box-shadow: 0 24px 65px rgba(35, 17, 24, .24);
+}
+.aven-interest-feature {
+  min-height: 285px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 20px 12px 15px;
+}
+.aven-interest-feature img {
+  width: 145px;
+  height: 62px;
+  object-fit: contain;
+  padding: 7px 12px;
+  margin-bottom: 16px;
+  background: #fffaf2;
+  border: 1px solid rgba(224, 196, 154, .45);
+}
+.aven-interest-kicker {
+  color: #e8cfaa;
+  font-size: 8px;
+  font-weight: 700;
+  letter-spacing: 1.65px;
+}
+.aven-interest-feature > strong {
+  display: block;
+  margin: 9px 0 0;
+  color: #fffaf2;
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: clamp(76px, 8vw, 104px);
+  font-weight: 400;
+  line-height: .98;
+  letter-spacing: -4px;
+}
+.aven-interest-feature > strong small {
+  color: #d9b982;
+  font-size: .48em;
+  vertical-align: top;
+  letter-spacing: -1px;
+}
+.aven-interest-feature h3 {
+  margin: 8px 0 7px;
+  color: #f4e7d3;
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: .25px;
+}
+.aven-interest-feature p {
+  max-width: 255px;
+  margin: 0;
+  color: #e0d1c8;
+  font-size: 10px;
+  line-height: 1.7;
+}
+.aven-preview-disclaimer {
+  padding-top: 13px;
+  border-top: 1px solid rgba(255,255,255,.15);
+  color: #d5c4c0;
+  font-size: 8px;
+  line-height: 1.6;
+  text-align: center;
+}
+
+/* Three service cards: deliberately distinct, high-contrast surfaces */
+.aven-loan-grid {
+  align-items: stretch;
+}
+.aven-loan-card {
+  min-height: 340px;
+  padding: 27px 25px 24px;
+  border: 1px solid #e4d7c7;
+  background: #fffdf8;
+  box-shadow: 0 13px 32px rgba(53, 31, 39, .055);
+}
+.aven-loan-card-featured {
+  background: #492431;
+  border-color: #492431;
+}
+.aven-loan-card:nth-of-type(2) {
+  background: #eee4d5;
+  border-color: #e2d2bc;
+}
+.aven-loan-card:nth-of-type(3) {
+  background: #f7f0e6;
+  border-color: #e8d9c5;
+}
+.aven-loan-card:nth-of-type(2) h3,
+.aven-loan-card:nth-of-type(3) h3 { color: #492431; }
+.aven-loan-card:nth-of-type(2) p,
+.aven-loan-card:nth-of-type(3) p { color: #665b58; }
+.aven-loan-card:nth-of-type(2) .aven-loan-card-symbol,
+.aven-loan-card:nth-of-type(3) .aven-loan-card-symbol {
+  background: #fffaf2;
+  color: #79553c;
+}
+.aven-loan-card:nth-of-type(2) > a,
+.aven-loan-card:nth-of-type(3) > a { color: #6c3c3e; border-top: 1px solid rgba(73,36,49,.18); }
+.aven-loan-card-featured > a { color: #f1d9b3; border-top: 1px solid rgba(255,255,255,.2); }
+.aven-loan-card-top { color: #8d7057; }
+.aven-loan-card-featured .aven-loan-card-top { color: #e8cfaa; }
+
+/* Navbar action links look and behave like real buttons */
+.aven-nav .aven-nav-login,
+.aven-nav .aven-nav-signup,
+.aven-nav .aven-nav-apply,
+.aven-nav .aven-nav-account {
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 17px;
+  border: 1px solid transparent;
+  border-radius: 4px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .15px;
+  text-decoration: none;
+  transition: background .2s ease, color .2s ease, border-color .2s ease, transform .2s ease;
+}
+.aven-nav .aven-nav-login {
+  color: #fffaf4 !important;
+  background: #79505a;
+  border-color: #79505a;
+}
+.aven-nav .aven-nav-login:hover { background: #603744; border-color: #603744; color: #fff !important; }
+.aven-nav .aven-nav-signup {
+  color: #492431 !important;
+  background: #e8d4b4;
+  border-color: #d9bd91;
+}
+.aven-nav .aven-nav-signup:hover { background: #dcc197; color: #351923 !important; }
+.aven-nav .aven-nav-apply {
+  color: #fffaf4 !important;
+  background: #492431;
+  border-color: #492431;
+}
+.aven-nav .aven-nav-apply:hover { background: #2d1720; }
+.aven-nav .aven-nav-account {
+  color: #fffaf4 !important;
+  background: #492431;
+  border-color: #492431;
+}
+.aven-nav .aven-nav-account:hover { background: #2d1720; }
+
+/* Login and signup: centered, responsive, polished form layout */
+.customer-auth-page {
+  min-height: 100vh;
+  background:
+    radial-gradient(ellipse at 12% 20%, rgba(185,149,96,.16), transparent 34%),
+    radial-gradient(ellipse at 90% 85%, rgba(73,36,49,.08), transparent 32%),
+    #f5f1e9;
+}
+.customer-auth-header {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  border-bottom: 1px solid #e6ddd1;
+  background: rgba(255,253,248,.92);
+}
+.customer-auth-header .brand-logo { width: 190px; max-height: 66px; object-fit: contain; }
+.customer-back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: #60434a;
+  font-size: 12px;
+  font-weight: 650;
+  text-decoration: none;
+}
+.customer-auth-main {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 48px 20px 55px;
+}
+.customer-auth-card {
+  width: min(100%, 510px);
+  padding: clamp(26px, 5vw, 44px);
+  border: 1px solid #e5d9ca;
+  border-radius: 12px;
+  background: #fffdf9;
+  box-shadow: 0 24px 70px rgba(53,31,39,.10);
+}
+.customer-auth-icon {
+  width: 58px;
+  height: 58px;
+  margin-bottom: 19px;
+  border: 1px solid #e5d2b2;
+  border-radius: 15px;
+  background: #f3e8d7;
+  color: #79533d;
+}
+.customer-auth-card .eyebrow {
+  display: block;
+  margin-bottom: 10px;
+  color: #98764f;
+  font-size: 9px;
+  font-weight: 750;
+  letter-spacing: 1.5px;
+}
+.customer-auth-card h1 {
+  margin: 0 0 10px;
+  color: #492431;
+  font-size: clamp(30px, 4vw, 38px);
+  line-height: 1.16;
+}
+.customer-auth-card > p { margin: 0 0 24px; font-size: 13px; line-height: 1.75; }
+.customer-auth-tabs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 5px;
+  padding: 5px;
+  margin: 0 0 24px;
+  border: 1px solid #e7ded2;
+  border-radius: 8px;
+  background: #f4eee5;
+}
+.customer-auth-tabs a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 42px;
+  border-radius: 6px;
+  color: #6c5b59;
+  font-size: 12px;
+  font-weight: 700;
+  text-decoration: none;
+}
+.customer-auth-tabs a.active { background: #492431; color: #fffaf4; box-shadow: 0 3px 9px rgba(73,36,49,.15); }
+.customer-auth-card form { display: grid; gap: 16px; }
+.customer-auth-card .form-field { display: grid; gap: 7px; }
+.customer-auth-card .form-field > span { color: #493b3d; font-size: 11px; font-weight: 700; }
+.customer-input-wrap {
+  min-height: 49px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0 13px;
+  border: 1px solid #ded4c8;
+  border-radius: 7px;
+  background: #fff;
+  color: #947d6d;
+  transition: border-color .2s, box-shadow .2s;
+}
+.customer-input-wrap:focus-within { border-color: #a98559; box-shadow: 0 0 0 3px rgba(185,149,96,.14); }
+.customer-input-wrap input {
+  width: 100%;
+  min-width: 0;
+  min-height: 46px;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: #382b30;
+  font: inherit;
+  font-size: 13px;
+}
+.customer-input-wrap input::placeholder { color: #a99e96; }
+.customer-password-toggle { display: grid; place-items: center; padding: 5px; border: 0; background: transparent; color: #826c62; cursor: pointer; }
+.customer-auth-submit {
+  min-height: 50px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 5px;
+  border: 0;
+  border-radius: 6px;
+  background: #492431;
+  color: #fffaf4;
+  font-size: 12px;
+  font-weight: 750;
+  letter-spacing: .2px;
+  cursor: pointer;
+  transition: background .2s, transform .2s;
+}
+.customer-auth-submit:hover:not(:disabled) { background: #2d1720; transform: translateY(-1px); }
+.customer-auth-submit:disabled { opacity: .65; cursor: wait; }
+.customer-auth-switch { margin-top: 21px; color: #766b67; font-size: 12px; text-align: center; }
+.customer-auth-switch a { color: #713d4c; font-weight: 750; text-decoration: underline; text-underline-offset: 3px; }
+.customer-password-note { display: block; margin-top: 15px; color: #887d75; font-size: 10px; line-height: 1.65; }
+.customer-auth-trust { display: flex; align-items: center; justify-content: center; gap: 8px; margin-top: 22px; color: #776d66; font-size: 11px; }
+.customer-auth-trust svg { color: #94734e; }
+.customer-auth-footer { margin-top: 25px; color: #9a8e83; font-size: 10px; text-align: center; }
+.form-error-banner { padding: 11px 13px; border: 1px solid #e7c4c5; border-radius: 6px; background: #fff1f0; color: #9a3945; font-size: 12px; line-height: 1.5; }
+
+@media (max-width: 900px) {
+  .aven-nav { gap: 10px; }
+  .aven-nav .aven-nav-login, .aven-nav .aven-nav-signup, .aven-nav .aven-nav-apply { padding: 0 11px; }
+}
+@media (max-width: 760px) {
+  .aven-nav .aven-nav-login, .aven-nav .aven-nav-signup, .aven-nav .aven-nav-apply, .aven-nav .aven-nav-account {
+    width: 100%; min-height: 46px; justify-content: center; margin-top: 3px;
+  }
+  .aven-loan-card { min-height: auto; }
+  .customer-auth-header { min-height: 72px; padding: 10px 18px; }
+  .customer-auth-header .brand-logo { width: 155px; max-height: 56px; }
+  .customer-auth-main { padding: 30px 14px 42px; }
+  .customer-auth-card { padding: 25px 20px; border-radius: 10px; }
+  .customer-auth-trust { align-items: flex-start; max-width: 340px; text-align: center; line-height: 1.6; }
+}

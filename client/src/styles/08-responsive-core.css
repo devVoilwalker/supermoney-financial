@@ -1,0 +1,383 @@
+/* MOBILE */
+
+@media (max-width: 1050px) {
+  .aven-nav {
+    gap: 13px;
+  }
+
+  .aven-opening-content {
+    gap: 30px;
+  }
+
+  .aven-opening h1 {
+    font-size: clamp(55px, 7vw, 78px);
+  }
+
+  .aven-values {
+    gap: 55px;
+  }
+}
+
+@media (max-width: 760px) {
+  .aven-announcement {
+    justify-content: center;
+    text-align: center;
+  }
+
+  .aven-announcement span:nth-child(2),
+  .aven-announcement a {
+    display: none;
+  }
+
+  .aven-header-inner {
+    min-height: 74px;
+    padding: 0 20px;
+  }
+
+  .aven-header .brand-logo {
+    width: 175px;
+  }
+
+  .aven-menu-toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .aven-nav {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    padding: 25px;
+    background: var(--paper);
+    border-top: 1px solid var(--line);
+    box-shadow: 0 15px 28px rgba(7, 31, 19, 0.12);
+    flex-direction: column;
+    align-items: stretch;
+    gap: 20px;
+    animation: smfFadeUp 0.25s var(--smf-ease, cubic-bezier(0.22, 1, 0.36, 1)) both;
+  }
+
+  .aven-nav.aven-nav-open {
+    display: flex;
+  }
+
+  .aven-nav > a,
+  .aven-nav-login {
+    font-size: 13px;
+    text-align: left;
+  }
+
+  .aven-nav-account,
+  .aven-nav-apply {
+    text-align: center !important;
+    justify-content: center;
+  }
+
+  .aven-opening {
+    height: 145vh;
+  }
+
+  .aven-opening-card {
+    min-height: 600px;
+    padding: 24px 21px 18px;
+  }
+
+  .aven-opening-top {
+    font-size: 8px;
+    letter-spacing: 1px;
+  }
+
+  .aven-opening-edition {
+    display: none;
+  }
+
+  .aven-opening-content {
+    grid-template-columns: 1fr;
+    gap: 25px;
+    padding: 20px 0;
+  }
+
+  .aven-opening h1 {
+    margin: 20px 0;
+    font-size: clamp(47px, 12vw, 70px);
+    letter-spacing: -2px;
+  }
+
+  .aven-opening-copy > p {
+    font-size: 12px;
+    line-height: 1.8;
+  }
+
+  .aven-opening-actions {
+    margin-top: 23px;
+    gap: 8px;
+  }
+
+  .aven-opening-login,
+  .aven-opening-signup,
+  .aven-opening-apply {
+    min-height: 43px;
+    padding: 0 12px;
+    gap: 7px;
+    font-size: 10px;
+  }
+
+  .aven-opening-trust {
+    margin-top: 20px;
+    font-size: 9px;
+  }
+
+  .aven-opening-art {
+    max-width: 420px;
+    padding: 13px;
+    margin: 0 auto;
+  }
+
+  .aven-art-main {
+    height: 190px;
+    margin: 12px 0;
+  }
+
+  .aven-art-ring.ring-one {
+    width: 250px;
+  }
+
+  .aven-art-ring.ring-two {
+    width: 190px;
+  }
+
+  .aven-art-ring.ring-three {
+    width: 130px;
+  }
+
+  .aven-art-emblem {
+    width: 85px;
+    height: 85px;
+    top: 38px;
+  }
+
+  .aven-art-emblem span {
+    font-size: 55px;
+  }
+
+  .aven-art-emblem i {
+    width: 40px;
+    bottom: 15px;
+  }
+
+  .aven-art-caption {
+    left: 13px;
+    bottom: 12px;
+    gap: 5px;
+  }
+
+  .aven-art-caption strong {
+    font-size: 18px;
+  }
+
+  .aven-art-caption span {
+    font-size: 6px;
+  }
+
+  .aven-art-topline,
+  .aven-art-bottom {
+    font-size: 7px;
+  }
+
+  .aven-opening-bottom {
+    font-size: 7px;
+    letter-spacing: .8px;
+    padding-top: 13px;
+  }
+
+  .aven-opening-bottom span:nth-child(2) {
+    display: none;
+  }
+
+  .aven-opening-index {
+    display: none;
+  }
+
+  .aven-intro {
+    margin-top: -45vh;
+    padding: 80px 24px;
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+
+  .aven-intro h2 {
+    font-size: 37px;
+  }
+
+  .aven-intro-bottom {
+    align-items: center;
+  }
+
+  .aven-intro-bottom p {
+    font-size: 12px;
+  }
+
+  .aven-statement {
+    padding: 70px 24px;
+  }
+
+  .aven-journey {
+    padding: 80px 24px;
+  }
+
+  .aven-journey-heading {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 15px;
+    margin-bottom: 35px;
+  }
+
+  .aven-journey-heading > div {
+    gap: 20px;
+  }
+
+  .aven-journey h2,
+  .aven-calculator-heading h2,
+  .aven-values h2,
+  .aven-faq h2 {
+    font-size: 37px;
+  }
+
+  .aven-journey-item {
+    grid-template-columns: 35px 45px 1fr;
+    gap: 12px;
+    padding: 22px 0;
+  }
+
+  .aven-journey-icon {
+    width: 42px;
+    height: 42px;
+  }
+
+  .aven-journey-copy h3 {
+    font-size: 19px;
+  }
+
+  .aven-journey-copy p {
+    font-size: 10px;
+  }
+
+  .aven-journey-end {
+    display: none;
+  }
+
+  .aven-calculator-section {
+    padding: 75px 20px;
+  }
+
+  .aven-calculator-heading {
+    grid-template-columns: 1fr;
+    gap: 17px;
+  }
+
+  .aven-calculator-heading .aven-section-index {
+    grid-column: auto;
+  }
+
+  .aven-calculator-wrap {
+    padding: 15px;
+  }
+
+  .aven-values {
+    grid-template-columns: 1fr;
+    padding: 75px 24px;
+    gap: 45px;
+  }
+
+  .aven-faq {
+    padding: 80px 24px;
+    grid-template-columns: 1fr;
+    gap: 35px;
+  }
+
+  .aven-faq-item > button {
+    grid-template-columns: 28px 1fr 25px;
+    gap: 10px;
+  }
+
+  .aven-faq-question {
+    font-size: 15px;
+  }
+
+  .aven-faq-answer {
+    margin-left: 38px;
+    margin-right: 15px;
+  }
+
+  .aven-final-cta {
+    padding: 80px 22px;
+  }
+
+  .aven-final-cta h2 {
+    font-size: 42px;
+  }
+
+  .aven-final-decoration {
+    font-size: 270px;
+    top: -40px;
+    right: -30px;
+  }
+
+  .aven-footer {
+    padding: 55px 24px 0;
+  }
+
+  .aven-footer-main {
+    grid-template-columns: 1fr 1fr;
+    gap: 38px 20px;
+  }
+
+  .aven-footer-brand {
+    grid-column: 1 / -1;
+  }
+
+  .aven-footer-bottom {
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    padding: 20px 0;
+    gap: 12px;
+  }
+}
+
+@media (max-width: 390px) {
+  .aven-opening-actions {
+    gap: 6px;
+  }
+
+  .aven-opening-login,
+  .aven-opening-signup,
+  .aven-opening-apply {
+    padding: 0 9px;
+    font-size: 9px;
+  }
+
+  .aven-opening h1 {
+    font-size: 46px;
+  }
+}
+
+/* ACCESSIBILITY */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+  }
+
+  .aven-opening-card {
+    transform: none !important;
+    opacity: 1 !important;
+  }
+}

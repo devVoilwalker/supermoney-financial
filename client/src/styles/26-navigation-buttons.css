@@ -1,0 +1,69 @@
+/* Navbar action links look and behave like real buttons */
+.aven-nav .aven-nav-login,
+.aven-nav .aven-nav-signup,
+.aven-nav .aven-nav-apply,
+.aven-nav .aven-nav-account {
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 17px;
+  border: 1px solid transparent;
+  border-radius: 7px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .15px;
+  text-decoration: none;
+  transition: background .22s cubic-bezier(0.22, 1, 0.36, 1), color .22s cubic-bezier(0.22, 1, 0.36, 1), border-color .22s cubic-bezier(0.22, 1, 0.36, 1), transform .22s cubic-bezier(0.22, 1, 0.36, 1), box-shadow .22s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.aven-nav .aven-nav-login {
+  color: #ffffff !important;
+  background: #14532d;
+  border-color: #14532d;
+}
+
+.aven-nav .aven-nav-login:hover {
+  background: #071f13;
+  border-color: #071f13;
+  color: #ffffff !important;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 18px rgba(7, 31, 19, .18);
+}
+
+.aven-nav .aven-nav-signup {
+  color: #071f13 !important;
+  background: #dcfce7;
+  border-color: #86efac;
+}
+
+.aven-nav .aven-nav-signup:hover {
+  background: #bbf7d0;
+  border-color: #34d399;
+  color: #071f13 !important;
+  transform: translateY(-2px);
+}
+
+.aven-nav .aven-nav-apply {
+  color: #ffffff !important;
+  background: #14532d;
+  border-color: #14532d;
+}
+
+.aven-nav .aven-nav-apply:hover {
+  background: #071f13;
+  border-color: #34d399;
+  transform: translateY(-2px);
+}
+
+.aven-nav .aven-nav-account {
+  color: #ffffff !important;
+  background: #14532d;
+  border-color: #14532d;
+}
+
+.aven-nav .aven-nav-account:hover {
+  background: #071f13;
+  border-color: #34d399;
+  transform: translateY(-2px);
+}

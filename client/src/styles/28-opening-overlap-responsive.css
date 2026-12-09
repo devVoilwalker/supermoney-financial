@@ -1,0 +1,571 @@
+/* =========================================================
+   SUPERMONEY FINANCE
+   OPENING OVERLAP + RESPONSIVE LAYOUT
+   ========================================================= */
+
+/* Keep the opening scroll animation, but let the next
+   section occupy the space left by the moving card. */
+
+.aven-opening {
+  height: 155vh;
+  height: 155svh;
+  position: relative;
+  isolation: isolate;
+  background: #f3faf5;
+}
+
+.aven-opening-card {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  height: 100svh;
+  min-height: 600px;
+  z-index: 2;
+  overflow: hidden;
+  will-change: transform, opacity;
+  transition: transform .35s cubic-bezier(0.22, 1, 0.36, 1), opacity .35s ease;
+}
+
+/* Pull the loan introduction upward over the opening stage.
+   This removes the empty area after the opening card exits. */
+
+.aven-loan-intro {
+  position: relative;
+  z-index: 8;
+  margin-top: -55vh;
+  margin-top: -55svh;
+  padding: 105px 6%;
+  background: linear-gradient(135deg, #f3faf5 0%, #e3f4e8 100%);
+  scroll-margin-top: 95px;
+}
+
+/* Keep the introduction content above its decorative background. */
+
+.aven-loan-container {
+  position: relative;
+  z-index: 1;
+}
+
+/* Prevent horizontal overflow across the site. */
+
+html,
+body,
+#root {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: clip;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+img,
+svg {
+  max-width: 100%;
+}
+
+/* Opening content sizing */
+
+.aven-opening-content {
+  width: 100%;
+  min-width: 0;
+}
+
+.aven-opening-copy,
+.aven-opening-art {
+  min-width: 0;
+}
+
+.aven-opening h1 {
+  overflow-wrap: anywhere;
+}
+
+.aven-opening-actions {
+  flex-wrap: wrap;
+}
+
+/* Navbar button consistency */
+
+.aven-nav .aven-nav-login,
+.aven-nav .aven-nav-signup,
+.aven-nav .aven-nav-apply {
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 145px;
+  width: 145px;
+  min-width: 145px;
+  height: 49px;
+  min-height: 49px;
+  padding: 0 12px;
+  gap: 8px;
+  border-radius: 7px;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1;
+  white-space: nowrap;
+  text-decoration: none;
+  transition: background .22s cubic-bezier(0.22, 1, 0.36, 1), color .22s cubic-bezier(0.22, 1, 0.36, 1), border-color .22s cubic-bezier(0.22, 1, 0.36, 1), transform .22s cubic-bezier(0.22, 1, 0.36, 1), box-shadow .22s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.aven-nav .aven-nav-login {
+  color: #ffffff;
+  background: #14532d;
+  border: 1px solid #34d399;
+}
+
+.aven-nav .aven-nav-login:hover {
+  background: #071f13;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 18px rgba(7, 31, 19, .18);
+}
+
+.aven-nav .aven-nav-signup {
+  color: #14532d;
+  background: #ffffff;
+  border: 1px solid #86efac;
+}
+
+.aven-nav .aven-nav-signup:hover {
+  background: #dcfce7;
+  border-color: #34d399;
+  transform: translateY(-2px);
+}
+
+.aven-nav .aven-nav-apply {
+  color: #071f13;
+  background: #86efac;
+  border: 1px solid #34d399;
+}
+
+.aven-nav .aven-nav-apply:hover {
+  background: #34d399;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 18px rgba(20, 83, 45, .18);
+}
+
+/* =========================================================
+   LAPTOPS AND SMALL DESKTOPS
+   ========================================================= */
+
+@media (max-width: 1150px) {
+  .aven-header-inner {
+    gap: 15px;
+  }
+
+  .aven-nav {
+    gap: 10px;
+  }
+
+  .aven-nav > a {
+    font-size: 10px;
+  }
+
+  .aven-nav .aven-nav-login,
+  .aven-nav .aven-nav-signup,
+  .aven-nav .aven-nav-apply {
+    flex-basis: 112px;
+    width: 112px;
+    min-width: 112px;
+    padding: 0 8px;
+    gap: 6px;
+    font-size: 10px;
+  }
+
+  .aven-opening-content {
+    gap: 30px;
+  }
+
+  .aven-opening h1 {
+    font-size: clamp(48px, 6vw, 76px);
+  }
+
+  .aven-art-main {
+    height: 320px;
+  }
+}
+
+/* =========================================================
+   TABLETS
+   ========================================================= */
+
+@media (max-width: 900px) {
+  .aven-opening {
+    height: 145vh;
+    height: 145svh;
+  }
+
+  .aven-opening-card {
+    min-height: 620px;
+    padding-left: 5%;
+    padding-right: 5%;
+  }
+
+  .aven-opening-content {
+    grid-template-columns: 1fr 0.85fr;
+    gap: 22px;
+  }
+
+  .aven-opening h1 {
+    font-size: clamp(43px, 6vw, 62px);
+    letter-spacing: -1.5px;
+  }
+
+  .aven-opening-art {
+    padding: 15px;
+  }
+
+  .aven-art-main {
+    height: 260px;
+  }
+
+  .aven-opening-actions {
+    gap: 8px;
+  }
+
+  .aven-opening-login,
+  .aven-opening-signup,
+  .aven-opening-apply {
+    padding: 0 12px;
+    gap: 8px;
+  }
+
+  .aven-loan-intro {
+    margin-top: -45vh;
+    margin-top: -45svh;
+    padding: 85px 5%;
+  }
+
+  .aven-loan-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* =========================================================
+   MOBILE NAVIGATION
+   ========================================================= */
+
+@media (max-width: 760px) {
+  .aven-header-inner {
+    position: relative;
+    min-height: 72px;
+    gap: 10px;
+  }
+
+  .aven-header .brand-logo {
+    width: min(170px, 65vw);
+  }
+
+  .aven-menu-toggle {
+    display: inline-flex;
+    flex: 0 0 auto;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .aven-nav {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    width: 100%;
+    display: none;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+    padding: 12px 5% 20px;
+    background: #ffffff;
+    border-top: 1px solid #d4eadc;
+    box-shadow: 0 15px 25px rgba(7, 31, 19, .1);
+    z-index: 100;
+  }
+
+  .aven-nav.aven-nav-open {
+    display: flex;
+    animation: smfFadeDown .24s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  .aven-nav > a {
+    width: 100%;
+    min-width: 0;
+    min-height: 45px;
+    justify-content: flex-start;
+    padding: 12px 5px;
+    border-bottom: 1px solid #d4eadc;
+    font-size: 12px;
+  }
+
+  .aven-nav .aven-nav-login,
+  .aven-nav .aven-nav-signup,
+  .aven-nav .aven-nav-apply {
+    flex: 0 0 46px;
+    width: 100%;
+    min-width: 0;
+    height: 46px;
+    min-height: 46px;
+    justify-content: center;
+    margin-top: 9px;
+    padding: 0 15px;
+    font-size: 12px;
+  }
+
+  /* Opening stage */
+
+  .aven-opening {
+    height: 145vh;
+    height: 145svh;
+  }
+
+  .aven-opening-card {
+    height: 100vh;
+    height: 100svh;
+    min-height: 620px;
+    padding: 20px 5% 16px;
+  }
+
+  .aven-opening-content {
+    grid-template-columns: 1fr;
+    gap: 14px;
+    padding: 14px 0;
+  }
+
+  .aven-opening-copy {
+    padding: 8px 0;
+  }
+
+  .aven-opening h1 {
+    margin: 15px 0 12px;
+    font-size: clamp(38px, 8vw, 55px);
+    line-height: 1.06;
+    letter-spacing: -1.5px;
+  }
+
+  .aven-opening-copy > p {
+    max-width: 560px;
+    font-size: 12px;
+    line-height: 1.65;
+  }
+
+  .aven-opening-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 16px;
+  }
+
+  .aven-opening-login,
+  .aven-opening-signup,
+  .aven-opening-apply {
+    min-height: 42px;
+    padding: 0 11px;
+    gap: 7px;
+    font-size: 10px;
+  }
+
+  .aven-opening-trust {
+    margin-top: 12px;
+    font-size: 9px;
+  }
+
+  .aven-opening-art {
+    width: 100%;
+    max-width: 430px;
+    margin: 0 auto;
+    padding: 12px;
+  }
+
+  .aven-art-main {
+    height: 170px;
+    margin: 10px 0;
+  }
+
+  .aven-art-emblem {
+    width: 90px;
+    height: 90px;
+  }
+
+  .aven-art-emblem span {
+    font-size: 48px;
+  }
+
+  .aven-art-caption {
+    left: 14px;
+    bottom: 13px;
+  }
+
+  .aven-art-caption strong {
+    font-size: 19px;
+  }
+
+  .aven-opening-top,
+  .aven-opening-bottom {
+    gap: 8px;
+    font-size: 7px;
+    letter-spacing: .8px;
+  }
+
+  .aven-opening-top {
+    padding-bottom: 12px;
+  }
+
+  .aven-opening-bottom {
+    padding-top: 12px;
+  }
+
+  /* Introduction overlaps the opening card's exit area. */
+
+  .aven-loan-intro {
+    margin-top: -45vh;
+    margin-top: -45svh;
+    padding: 70px 5%;
+  }
+
+  .aven-loan-heading {
+    margin-bottom: 35px;
+  }
+
+  .aven-loan-heading h2 {
+    font-size: clamp(35px, 7vw, 48px);
+    letter-spacing: -1px;
+  }
+
+  .aven-loan-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  .aven-loan-card {
+    min-width: 0;
+    min-height: 260px;
+    padding: 20px;
+  }
+}
+
+/* =========================================================
+   SMALL PHONES
+   ========================================================= */
+
+@media (max-width: 520px) {
+  .aven-opening {
+    height: 145vh;
+    height: 145svh;
+  }
+
+  .aven-opening-card {
+    min-height: 620px;
+    padding: 16px 5% 13px;
+  }
+
+  .aven-opening-edition {
+    display: none;
+  }
+
+  .aven-opening-content {
+    gap: 10px;
+  }
+
+  .aven-opening h1 {
+    font-size: clamp(36px, 10vw, 48px);
+  }
+
+  .aven-opening-copy > p {
+    font-size: 11px;
+  }
+
+  .aven-opening-actions {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 7px;
+    margin-top: 13px;
+  }
+
+  .aven-opening-login,
+  .aven-opening-signup,
+  .aven-opening-apply {
+    width: 100%;
+    min-height: 39px;
+    justify-content: space-between;
+  }
+
+  .aven-opening-trust {
+    margin-top: 9px;
+  }
+
+  .aven-opening-art {
+    max-width: 100%;
+    padding: 9px;
+  }
+
+  .aven-art-main {
+    height: 135px;
+  }
+
+  .aven-art-emblem {
+    width: 75px;
+    height: 75px;
+  }
+
+  .aven-art-emblem span {
+    font-size: 40px;
+  }
+
+  .aven-opening-bottom span:nth-child(2) {
+    display: none;
+  }
+
+  .aven-loan-intro {
+    margin-top: -45vh;
+    margin-top: -45svh;
+    padding: 60px 5%;
+  }
+
+  .aven-loan-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .aven-loan-card {
+    min-height: 230px;
+    padding: 22px;
+  }
+
+  .aven-loan-note {
+    align-items: flex-start;
+    padding: 17px;
+  }
+}
+
+/* =========================================================
+   VERY SHORT SCREENS
+   ========================================================= */
+
+@media (max-height: 650px) and (min-width: 761px) {
+  .aven-opening-card {
+    min-height: 560px;
+  }
+
+  .aven-opening h1 {
+    font-size: clamp(45px, 5vw, 68px);
+  }
+
+  .aven-art-main {
+    height: 250px;
+  }
+}
+
+/* Accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+  .aven-opening-card,
+  .aven-nav .aven-nav-login,
+  .aven-nav .aven-nav-signup,
+  .aven-nav .aven-nav-apply,
+  .aven-nav.aven-nav-open {
+    will-change: auto;
+    animation: none !important;
+    transition: none !important;
+  }
+}

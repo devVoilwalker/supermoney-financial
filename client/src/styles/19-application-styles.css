@@ -1,0 +1,116 @@
+/* Application */
+.application-page {
+  min-height: 100vh;
+  background: #f3faf5;
+  color: #0e2419;
+  animation: smfFadeUp .4s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.application-header,
+.customer-auth-header,
+.customer-account-header {
+  background: #ffffff;
+  border-bottom: 1px solid #d4eadc;
+}
+
+.application-header {
+  min-height: 82px;
+  padding: 14px 5.5%;
+}
+
+.application-header .brand-logo,
+.customer-auth-header .brand-logo,
+.customer-account-header .brand-logo {
+  width: 190px;
+  max-height: 62px;
+  object-fit: contain;
+}
+
+.application-wrap {
+  max-width: 1160px;
+  padding: 55px 24px 80px;
+}
+
+.application-layout {
+  display: grid;
+  grid-template-columns: 285px minmax(0, 1fr);
+  gap: 25px;
+  align-items: start;
+}
+
+.application-progress,
+.application-form-card,
+.success-card {
+  border: 1px solid #d4eadc;
+  border-radius: 12px;
+  background: #ffffff;
+  box-shadow: 0 16px 45px rgba(7, 31, 19, .06);
+}
+
+.application-progress {
+  padding: 27px 23px;
+}
+
+.progress-caption,
+.form-card-heading > span {
+  color: #15803d;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+}
+
+.progress-item {
+  color: #4b6b5a;
+  transition: color .2s ease;
+}
+
+.progress-item.progress-current {
+  color: #071f13;
+  font-weight: 600;
+}
+
+.progress-check {
+  border-color: #86efac;
+  color: #14532d;
+  transition: background .2s ease, border-color .2s ease, color .2s ease;
+}
+
+.progress-current .progress-check,
+.progress-done .progress-check {
+  background: #14532d;
+  border-color: #14532d;
+  color: #ffffff;
+}
+
+.progress-help {
+  background: #dcfce7;
+  border-left: 3px solid #16a34a;
+  color: #14532d;
+}
+
+.application-form-card {
+  padding: clamp(25px, 4vw, 45px);
+}
+
+.form-card-heading h2 {
+  color: #071f13;
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: 32px;
+  font-weight: 400;
+}
+
+.form-actions {
+  border-color: #d4eadc;
+}
+
+.form-error-banner,
+.field-error {
+  color: #b91c1c;
+}
+
+.success-card {
+  max-width: 720px;
+  margin: auto;
+  padding: 48px;
+  animation: smfFadeUp .35s cubic-bezier(0.22, 1, 0.36, 1) both;
+}

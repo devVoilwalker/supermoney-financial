@@ -1,0 +1,86 @@
+/* Supermoney Finance refinement: clear loan-focused opening card, navigation and auth screens */
+.aven-preview-card {
+  width: min(100%, 390px);
+  padding: 25px;
+  border-radius: 12px;
+  background: linear-gradient(145deg, #071f13 0%, #14532d 68%, #1e7a43 100%);
+  border: 1px solid rgba(134, 239, 172, .45);
+  box-shadow: 0 24px 65px rgba(7, 31, 19, .28);
+  transition: transform .3s cubic-bezier(0.22, 1, 0.36, 1), box-shadow .3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.aven-preview-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 30px 72px rgba(7, 31, 19, .34);
+}
+
+.aven-interest-feature {
+  min-height: 285px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 20px 12px 15px;
+}
+
+.aven-interest-feature img {
+  width: 145px;
+  height: 62px;
+  object-fit: contain;
+  padding: 7px 12px;
+  margin-bottom: 16px;
+  border-radius: 8px;
+  background: #ffffff;
+  border: 1px solid rgba(134, 239, 172, .45);
+}
+
+.aven-interest-kicker {
+  color: #86efac;
+  font-size: 8px;
+  font-weight: 700;
+  letter-spacing: 1.65px;
+}
+
+.aven-interest-feature > strong {
+  display: block;
+  margin: 9px 0 0;
+  color: #ffffff;
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: clamp(76px, 8vw, 104px);
+  font-weight: 400;
+  line-height: .98;
+  letter-spacing: -4px;
+}
+
+.aven-interest-feature > strong small {
+  color: #86efac;
+  font-size: .48em;
+  vertical-align: top;
+  letter-spacing: -1px;
+}
+
+.aven-interest-feature h3 {
+  margin: 8px 0 7px;
+  color: #dcfce7;
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: .25px;
+}
+
+.aven-interest-feature p {
+  max-width: 255px;
+  margin: 0;
+  color: #bbf7d0;
+  font-size: 10px;
+  line-height: 1.7;
+}
+
+.aven-preview-disclaimer {
+  padding-top: 13px;
+  border-top: 1px solid rgba(134, 239, 172, .18);
+  color: #a7f3d0;
+  font-size: 8px;
+  line-height: 1.6;
+  text-align: center;
+}

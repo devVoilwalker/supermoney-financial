@@ -1,0 +1,274 @@
+/* =========================================================
+   SUPER MONEY FUNDS — EDITORIAL FINISH & LAYOUT REPAIR
+   Add this as the LAST import in client/src/styles.css.
+========================================================= */
+:root {
+  --sm-forest: #082b1a;
+  --sm-green: #14532d;
+  --sm-green-mid: #1b7040;
+  --sm-mint: #86efac;
+  --sm-mint-pale: #e8f8ed;
+  --sm-ivory: #f5f8f3;
+  --sm-ink: #10281b;
+  --sm-muted: #647568;
+  --sm-line: rgba(20, 83, 45, .16);
+}
+
+.aven-page, .aven-page main, .aven-page section, .aven-page footer,
+.aven-page * { box-sizing: border-box; }
+.aven-page { min-width: 320px; overflow: clip; }
+.aven-page img { max-width: 100%; }
+
+/* NAVIGATION */
+.aven-header { position: relative; z-index: 80; background: rgba(255,255,255,.94); }
+.aven-header-inner { min-height: 86px; display:flex; align-items:center; }
+.aven-header .brand { width: 158px; max-width: 27vw; min-width: 112px; display:inline-flex; align-items:center; }
+.aven-header .brand-logo { display:block; width:100%; height:68px; max-height:68px; object-fit:contain; object-position:left center; }
+.aven-nav a, .aven-header a { text-decoration:none; }
+
+/* OPENING FEATURE — clear, restrained glass rather than a washed-out panel */
+.aven-opening-art-brand {
+  position:relative; isolation:isolate; overflow:hidden;
+  padding:clamp(20px,2.5vw,34px);
+  border:1px solid rgba(210,255,225,.28);
+  border-radius:24px;
+  background:linear-gradient(135deg,rgba(220,255,232,.16),rgba(255,255,255,.055)) !important;
+  box-shadow:0 28px 90px rgba(0,20,10,.18), inset 0 1px 0 rgba(255,255,255,.16);
+  -webkit-backdrop-filter:blur(16px) saturate(125%);
+  backdrop-filter:blur(16px) saturate(125%);
+}
+.aven-opening-art-brand::before { content:""; position:absolute; inset:0; z-index:-1; pointer-events:none; background:radial-gradient(circle at 75% 18%,rgba(134,239,172,.14),transparent 42%); }
+.aven-interest-card, .aven-preview-card {
+  position:relative; min-width:0; overflow:hidden;
+  padding:clamp(20px,2.5vw,34px);
+  border:1px solid rgba(226,255,235,.32) !important;
+  border-radius:18px !important;
+  color:#f4fff6 !important;
+  background:linear-gradient(145deg,#0c3c24 0%,#14532d 58%,#0b321e 100%) !important;
+  box-shadow:0 20px 60px rgba(0,20,9,.24),inset 0 1px 0 rgba(255,255,255,.12) !important;
+  -webkit-backdrop-filter:none !important; backdrop-filter:none !important;
+}
+.aven-preview-card-heading { display:flex; justify-content:space-between; align-items:center; gap:12px; color:#a7f3c0 !important; font-size:9px; font-weight:800; letter-spacing:.15em; }
+.aven-preview-brand { display:flex; align-items:center; min-height:52px; margin:12px 0 4px; }
+.aven-preview-brand .brand { display:inline-flex; width:94px; max-width:100%; align-items:center; }
+.aven-preview-brand .brand-logo { display:block; width:100%; height:48px; max-height:48px; object-fit:contain; object-position:left center; }
+.aven-interest-feature { display:flex; flex-direction:column; align-items:center; text-align:center; padding:clamp(16px,3vw,30px) 8px; }
+.aven-interest-feature > span { color:#d1fae0 !important; font-size:clamp(10px,1vw,13px); font-weight:700; letter-spacing:.08em; }
+.aven-interest-feature strong { display:block; margin:8px 0 0; color:#fff !important; font-family:"Playfair Display",Georgia,serif; font-size:clamp(68px,8vw,112px); font-weight:400; line-height:.98; }
+.aven-interest-feature strong small { color:#86efac !important; font-size:.48em; vertical-align:top; }
+.aven-interest-feature h3 { margin:10px 0 6px; color:#eaffef !important; font-size:17px; }
+.aven-interest-feature p { max-width:360px; margin:0 auto; color:#c7ead2 !important; font-size:12px; line-height:1.7; }
+.aven-preview-total { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; padding-top:16px; border-top:1px solid rgba(220,255,232,.2); color:#c7ead2 !important; font-size:11px; }
+.aven-preview-total a { display:inline-flex; align-items:center; gap:8px; color:#a7f3c0 !important; font-weight:800; text-decoration:none; }
+.aven-interest-card > p:last-child { margin:12px 0 0; color:rgba(235,255,241,.62) !important; font-size:10px; line-height:1.6; }
+.aven-art-topline, .aven-art-bottom { position:relative; z-index:1; color:#c4f5d2 !important; }
+
+/* PROCESS / INFORMATION CARDS — force readable text and remove washed-out states */
+.aven-journey, .aven-values, .aven-faq { color:var(--sm-ink); }
+.aven-loan-card-options, .aven-loan-card-repayment, .aven-loan-card-application {
+  min-width:0; min-height:100%; border:1px solid var(--sm-line); border-radius:20px;
+  padding:clamp(22px,2.8vw,34px); box-shadow:0 14px 42px rgba(11,53,32,.065);
+}
+.aven-loan-card-options { background:linear-gradient(145deg,#fff,#f5fbf6) !important; }
+.aven-loan-card-repayment { background:linear-gradient(145deg,#e7faed,#d9f7e3) !important; }
+.aven-loan-card-application { background:linear-gradient(145deg,#14532d,#082b1a) !important; }
+.aven-loan-card-options *, .aven-loan-card-repayment *, .aven-loan-card-application * {
+  opacity:1 !important; filter:none !important; visibility:visible;
+}
+.aven-loan-card-options h3, .aven-loan-card-repayment h3 { color:#10281b !important; }
+.aven-loan-card-options p, .aven-loan-card-repayment p, .aven-loan-note { color:#52685a !important; }
+.aven-loan-card-options a, .aven-loan-card-repayment a { color:#14532d !important; font-weight:800; }
+.aven-loan-card-top, .aven-loan-card-symbol { flex-shrink:0; }
+
+/* CALCULATOR AND GENERAL LINKS */
+.aven-calculator-section { background:#f4f8f2; }
+.aven-calculator-editor { background:#fff; border:1px solid var(--sm-line); }
+.aven-calculator-summary { background:linear-gradient(145deg,#14532d,#082b1a); }
+.aven-button-primary, .aven-summary-apply, .aven-final-cta a,
+.aven-cta-button, .aven-final-cta .aven-button-primary {
+  display:inline-flex; min-height:48px; align-items:center; justify-content:center; gap:10px;
+  padding:0 22px; border:1px solid rgba(255,255,255,.18); border-radius:10px;
+  background:#9af0b5 !important; color:#082b1a !important; font-size:13px; font-weight:800;
+  line-height:1.2; text-decoration:none !important; box-shadow:0 8px 22px rgba(0,0,0,.12);
+  transition:transform .2s ease,background .2s ease,box-shadow .2s ease;
+}
+.aven-button-primary:hover, .aven-summary-apply:hover, .aven-final-cta a:hover { transform:translateY(-2px); background:#b5f7c9 !important; box-shadow:0 12px 28px rgba(0,0,0,.18); }
+.aven-final-cta { padding:clamp(70px,9vw,120px) 24px !important; }
+.aven-final-cta p { max-width:650px; margin-inline:auto; color:rgba(239,255,243,.84); line-height:1.8; }
+
+/* FOOTER — no giant logo panel or oversized badges */
+.aven-footer { overflow:hidden; background:#041b10; }
+.aven-footer-main { display:grid; grid-template-columns:minmax(220px,1.3fr) repeat(3,minmax(130px,.8fr)); align-items:start; gap:clamp(26px,4vw,64px); }
+.aven-footer-brand { min-width:0; }
+.aven-footer-brand > .brand, .aven-footer-brand .brand {
+  display:inline-flex; width:150px; max-width:100%; min-height:0; padding:0;
+  align-items:center; justify-content:flex-start; border:0; border-radius:0; background:transparent;
+}
+.aven-footer-brand .brand-logo { display:block; width:100%; height:66px; max-height:66px; object-fit:contain; object-position:left center; }
+.aven-footer-brand p { max-width:340px; color:#b9d8c2; line-height:1.8; }
+.aven-footer-column { min-width:0; display:flex; flex-direction:column; align-items:flex-start; gap:14px; }
+.aven-footer-column > span { color:#86efac; font-size:10px; font-weight:800; letter-spacing:.16em; }
+.aven-footer-column a { color:#e4f5e9; font-size:13px; text-decoration:none; transition:color .2s ease; }
+.aven-footer-column a:hover { color:#86efac; }
+.aven-footer-badges { width:min(100% - 64px,1440px); margin:54px auto 0; }
+.aven-footer-badges-heading > span { color:#86efac; font-size:10px; font-weight:800; letter-spacing:.15em; }
+.aven-footer-badges-heading p { color:#dcefe2; }
+.aven-footer-badges-row { display:flex; flex-wrap:wrap; align-items:center; gap:20px 30px; margin-top:22px; }
+.aven-footer-badges-row img { display:block; flex:0 1 112px; width:112px; height:58px; max-width:112px; max-height:58px; object-fit:contain; object-position:center; }
+.aven-footer-disclosure { color:rgba(224,245,231,.58); font-size:10px; line-height:1.7; }
+.aven-footer-bottom { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:12px 22px; color:rgba(224,245,231,.7); }
+
+/* Responsive */
+@media (max-width:900px) {
+  .aven-header-inner { min-height:78px; }
+  .aven-header .brand { width:138px; }
+  .aven-header .brand-logo { height:60px; }
+  .aven-footer-main { grid-template-columns:repeat(2,minmax(0,1fr)); gap:34px 26px; }
+}
+@media (max-width:600px) {
+  .aven-header-inner { min-height:72px; }
+  .aven-header .brand { width:116px; min-width:100px; }
+  .aven-header .brand-logo { height:52px; }
+  .aven-opening-art-brand { padding:16px; border-radius:18px; }
+  .aven-interest-card, .aven-preview-card { padding:18px; border-radius:15px !important; }
+  .aven-preview-brand .brand { width:78px; }
+  .aven-preview-brand .brand-logo { height:40px; }
+  .aven-interest-feature strong { font-size:70px; }
+  .aven-footer-main { grid-template-columns:repeat(2,minmax(0,1fr)); gap:28px 18px; }
+  .aven-footer-brand { grid-column:1/-1; }
+  .aven-footer-brand .brand-logo { height:54px; }
+  .aven-footer-badges { width:calc(100% - 36px); margin-top:38px; }
+  .aven-footer-badges-row { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px; }
+  .aven-footer-badges-row img { width:100%; max-width:120px; height:58px; max-height:58px; justify-self:start; }
+  .aven-footer-bottom { align-items:flex-start; flex-direction:column; }
+}
+@media (prefers-reduced-motion:reduce) { .aven-button-primary,.aven-summary-apply,.aven-final-cta a { transition:none; } }
+
+
+/* =====================================================
+   FINAL FIX — INFORMATION / LOAN OPTION CARDS
+===================================================== */
+
+/* Keep the three cards centered and inside the page */
+.aven-page *:has(> .aven-loan-card-options):has(> .aven-loan-card-repayment):has(> .aven-loan-card-application) {
+  display: grid !important;
+  grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  width: min(100%, 1240px) !important;
+  max-width: 1240px !important;
+  margin-left: auto !important;
+  margin-right: auto !important;
+  gap: 20px !important;
+  overflow: visible !important;
+}
+
+/* Equal-height cards */
+.aven-loan-card-options,
+.aven-loan-card-repayment,
+.aven-loan-card-application {
+  width: 100% !important;
+  min-width: 0 !important;
+  min-height: 390px !important;
+  height: 100% !important;
+  margin: 0 !important;
+  padding: clamp(24px, 2.5vw, 36px) !important;
+  border-radius: 22px !important;
+  display: flex !important;
+  flex-direction: column !important;
+  justify-content: flex-start !important;
+  overflow: hidden !important;
+}
+
+/* Third card — restore strong text contrast */
+.aven-loan-card-application,
+.aven-loan-card-application h1,
+.aven-loan-card-application h2,
+.aven-loan-card-application h3,
+.aven-loan-card-application h4,
+.aven-loan-card-application p,
+.aven-loan-card-application span,
+.aven-loan-card-application strong,
+.aven-loan-card-application small {
+  color: #f3fff6 !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+}
+
+/* Third card labels */
+.aven-loan-card-application .aven-loan-card-top {
+  color: #b8f5ca !important;
+}
+
+/* Third card icon */
+.aven-loan-card-application .aven-loan-card-symbol {
+  color: #14532d !important;
+  background: #e4f9eb !important;
+  border-color: #a8e8bd !important;
+}
+
+/* Third card action link */
+.aven-loan-card-application a {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 10px !important;
+  margin-top: auto !important;
+  padding-top: 20px !important;
+  color: #a7f3c0 !important;
+  opacity: 1 !important;
+  font-weight: 800 !important;
+  text-decoration: none !important;
+}
+
+/* Keep first two cards readable */
+.aven-loan-card-options h3,
+.aven-loan-card-repayment h3 {
+  color: #10281b !important;
+}
+
+.aven-loan-card-options p,
+.aven-loan-card-repayment p {
+  color: #52685a !important;
+}
+
+.aven-loan-card-options a,
+.aven-loan-card-repayment a {
+  color: #14532d !important;
+  opacity: 1 !important;
+  font-weight: 800 !important;
+}
+
+/* Prevent horizontal page overflow */
+html,
+body,
+#root,
+.aven-page {
+  max-width: 100% !important;
+  overflow-x: clip !important;
+}
+
+/* Tablet */
+@media (max-width: 950px) {
+  .aven-page *:has(> .aven-loan-card-options):has(> .aven-loan-card-repayment):has(> .aven-loan-card-application) {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  }
+
+  .aven-loan-card-application {
+    grid-column: 1 / -1;
+  }
+}
+
+/* Mobile */
+@media (max-width: 620px) {
+  .aven-page *:has(> .aven-loan-card-options):has(> .aven-loan-card-repayment):has(> .aven-loan-card-application) {
+    grid-template-columns: minmax(0, 1fr) !important;
+    width: calc(100% - 32px) !important;
+    gap: 16px !important;
+  }
+
+  .aven-loan-card-options,
+  .aven-loan-card-repayment,
+  .aven-loan-card-application {
+    min-height: 310px !important;
+    grid-column: auto !important;
+    padding: 24px !important;
+  }
+}

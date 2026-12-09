@@ -1,0 +1,265 @@
+/* Legal pages retain their wording, with consistent brand styling */
+.privacy-page,
+.terms-page {
+  background: #f3faf5;
+  color: #0e2419;
+}
+
+.privacy-header,
+.terms-header {
+  background: #ffffff;
+  border-bottom: 1px solid #d4eadc;
+}
+
+.privacy-logo,
+.terms-logo {
+  color: #14532d;
+}
+
+/* Responsive corrections */
+@media (max-width: 1000px) {
+  .aven-nav {
+    gap: 13px;
+  }
+
+  .aven-nav > a {
+    font-size: 10px;
+  }
+
+  .aven-loan-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .aven-loan-note {
+    grid-column: 1 / -1;
+  }
+
+  .application-layout {
+    grid-template-columns: 230px minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 760px) {
+  .aven-announcement span:nth-child(2) {
+    display: none;
+  }
+
+  .aven-header-inner {
+    min-height: 72px;
+  }
+
+  .aven-header .brand-logo {
+    width: 170px;
+  }
+
+  .aven-menu-toggle {
+    display: inline-flex;
+  }
+
+  .aven-nav {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    display: none;
+    align-items: stretch;
+    flex-direction: column;
+    gap: 0;
+    padding: 12px 5% 20px;
+    background: #ffffff;
+    border-top: 1px solid #d4eadc;
+    box-shadow: 0 15px 25px rgba(7, 31, 19, .1);
+  }
+
+  .aven-nav.aven-nav-open {
+    display: flex;
+  }
+
+  .aven-nav > a {
+    padding: 14px 4px;
+    border-bottom: 1px solid #d4eadc;
+    font-size: 12px;
+  }
+
+  .aven-nav .aven-nav-login,
+  .aven-nav .aven-nav-signup,
+  .aven-nav .aven-nav-apply {
+    justify-content: center;
+    margin-top: 9px;
+    padding: 13px;
+    border: 1px solid #86efac;
+  }
+
+  .aven-opening {
+    height: 125svh;
+  }
+
+  .aven-opening-card {
+    min-height: 620px;
+    padding: 24px 6% 18px;
+  }
+
+  .aven-opening-content {
+    grid-template-columns: 1fr;
+    gap: 20px;
+    padding: 22px 0;
+  }
+
+  .aven-opening-art {
+    max-width: 100%;
+    min-height: 270px;
+    padding: 17px;
+  }
+
+  .aven-art-main {
+    min-height: 170px;
+  }
+
+  .aven-art-emblem {
+    width: 105px;
+    height: 105px;
+  }
+
+  .aven-art-emblem span {
+    font-size: 55px;
+  }
+
+  .aven-opening h1 {
+    margin: 20px 0 15px;
+    font-size: clamp(43px, 10vw, 62px);
+    letter-spacing: -1.5px;
+  }
+
+  .aven-opening-copy > p {
+    font-size: 12px;
+    line-height: 1.7;
+  }
+
+  .aven-opening-actions {
+    margin-top: 20px;
+    gap: 8px;
+  }
+
+  .aven-opening-login,
+  .aven-opening-signup,
+  .aven-opening-apply {
+    min-height: 43px;
+    padding: 0 11px;
+    gap: 8px;
+    font-size: 10px;
+  }
+
+  .aven-opening-trust {
+    margin-top: 16px;
+  }
+
+  .aven-opening-top,
+  .aven-opening-bottom {
+    font-size: 7px;
+    letter-spacing: 1px;
+  }
+
+  .aven-loan-intro {
+    padding: 70px 5%;
+  }
+
+  .aven-loan-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .aven-loan-card {
+    min-height: 260px;
+  }
+
+  .aven-loan-note {
+    grid-column: 1;
+  }
+
+  .application-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .application-progress {
+    padding: 18px;
+  }
+
+  .customer-auth-card {
+    padding: 30px 23px;
+  }
+
+  .admin-sidebar {
+    z-index: 100;
+  }
+}
+
+@media (max-width: 480px) {
+  .aven-announcement {
+    padding: 8px 4%;
+    font-size: 8px;
+  }
+
+  .aven-opening-card {
+    min-height: 650px;
+  }
+
+  .aven-opening-edition {
+    display: none;
+  }
+
+  .aven-opening-actions {
+    display: grid;
+    grid-template-columns: 1fr;
+  }
+
+  .aven-opening-login,
+  .aven-opening-signup,
+  .aven-opening-apply {
+    justify-content: space-between;
+  }
+
+  .aven-opening-bottom span:nth-child(2) {
+    display: none;
+  }
+
+  .aven-loan-heading h2 {
+    font-size: 39px;
+  }
+
+  .aven-loan-card {
+    padding: 23px;
+  }
+
+  .aven-loan-note {
+    align-items: flex-start;
+    padding: 18px;
+  }
+
+  .application-wrap {
+    padding: 30px 15px 55px;
+  }
+
+  .application-form-card {
+    padding: 23px 17px;
+  }
+
+  .customer-auth-main {
+    padding: 30px 15px 55px;
+  }
+
+  .admin-login-card {
+    padding: 28px 20px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+  }
+}
+
+.aven-loan-intro { scroll-margin-top: 95px; }

@@ -1,0 +1,87 @@
+/* Super Money Funds — modular green design system.
+   Keep this import order: foundational styles first, refinements last. */
+@import "./styles/01-foundation.css";
+@import "./styles/02-announcement-header.css";
+@import "./styles/03-opening-hero.css";
+@import "./styles/04-introduction-statement-journey.css";
+@import "./styles/05-calculator-values.css";
+@import "./styles/06-faq-cta.css";
+@import "./styles/07-footer.css";
+@import "./styles/08-responsive-core.css";
+@import "./styles/09-brand-refinements.css";
+@import "./styles/10-application-auth-styles.css";
+@import "./styles/11-summary-panel.css";
+@import "./styles/12-workflow-responsive.css";
+@import "./styles/13-navigation-calculator-fixes.css";
+@import "./styles/14-editorial-grid-sections.css";
+@import "./styles/15-opening-and-layout-refinements.css";
+@import "./styles/16-opening-screen-adjustments.css";
+@import "./styles/17-shared-workflow-styles.css";
+@import "./styles/18-forms-auth-admin-legal.css";
+@import "./styles/19-application-styles.css";
+@import "./styles/20-customer-account-styles.css";
+@import "./styles/21-admin-legal-styles.css";
+@import "./styles/22-responsive-layout-fixes.css";
+@import "./styles/23-hero-example-panel.css";
+@import "./styles/24-hero-nav-auth-refinements.css";
+@import "./styles/25-service-cards.css";
+@import "./styles/26-navigation-buttons.css";
+@import "./styles/27-login-signup-layout.css";
+@import "./styles/28-opening-overlap-responsive.css";
+@import "./styles/29-loan-application.css";
+@import "./styles/30-supermoney-layout-repair.css";
+@import "./styles/31-supermoney-final-polish.css";
+
+
+/* Super Money brand override — keep every shared component in the green palette. */
+:root {
+  --wine: #14532d;
+  --wine-dark: #071f13;
+  --wine-light: #1e7a43;
+  --gold: #34d399;
+  --gold-light: #86efac;
+  --cream: #f3faf5;
+  --paper: #ffffff;
+  --ink: #0e2419;
+  --muted: #4b6b5a;
+  --line: #d4eadc;
+  --smf-mint: #86efac;
+  --smf-mint-soft: #dcfce7;
+  --smf-emerald: #16a34a;
+}
+
+
+.aven-password-wrapper {
+  position: relative;
+  width: 100%;
+}
+
+.aven-password-wrapper input {
+  width: 100%;
+  padding-right: 48px;
+}
+
+.aven-password-toggle {
+  position: absolute;
+  top: 50%;
+  right: 13px;
+  transform: translateY(-50%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 5px;
+  border: none;
+  background: transparent;
+  color: #756b70;
+  cursor: pointer;
+}
+
+.aven-password-toggle:hover {
+  color: #492431;
+}
+
+.aven-password-toggle:focus-visible {
+  outline: 2px solid #b99560;
+  outline-offset: 3px;
+  border-radius: 4px;
+}

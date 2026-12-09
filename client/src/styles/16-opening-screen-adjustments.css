@@ -1,0 +1,291 @@
+/* Opening screen: explicit loan-service message */
+.aven-opening {
+  height: 145vh;
+  background: #f3faf5;
+}
+
+.aven-opening-card {
+  min-height: 620px;
+  padding: 30px 6% 19px;
+  background:
+    radial-gradient(ellipse at 82% 48%, rgba(52, 211, 153, .22), transparent 36%),
+    linear-gradient(118deg, #071f13 0%, #14532d 57%, #1e7a43 100%);
+}
+
+.aven-opening h1 {
+  font-size: clamp(52px, 6.1vw, 86px);
+  line-height: 1.08;
+  letter-spacing: -2.5px;
+}
+
+.aven-opening-copy > p {
+  max-width: 540px;
+  font-size: 14px;
+  line-height: 1.9;
+}
+
+.aven-opening-art {
+  max-width: 560px;
+  min-height: 420px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 25px;
+  background: linear-gradient(145deg, rgba(134, 239, 172, .12), rgba(7, 31, 19, .28));
+  border: 1px solid rgba(134, 239, 172, .34);
+  box-shadow: 0 25px 70px rgba(7, 31, 19, .24);
+}
+
+.aven-art-main {
+  position: relative;
+  min-height: 285px;
+  display: grid;
+  place-items: center;
+}
+
+.aven-art-emblem {
+  width: 150px;
+  height: 150px;
+  border: 1px solid rgba(134, 239, 172, .7);
+  background: linear-gradient(145deg, rgba(134, 239, 172, .14), rgba(255, 255, 255, .02));
+  box-shadow: 0 0 0 18px rgba(52, 211, 153, .05), 0 0 0 38px rgba(52, 211, 153, .03);
+}
+
+.aven-art-emblem span {
+  font-size: 76px;
+  color: #86efac;
+}
+
+.aven-art-caption {
+  left: 0;
+  bottom: 5px;
+  right: auto;
+  text-align: left;
+}
+
+.aven-art-caption span {
+  color: #86efac;
+}
+
+.aven-art-caption strong {
+  display: block;
+  margin-top: 8px;
+  color: #ffffff;
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: 22px;
+  font-weight: 400;
+}
+
+.aven-opening-bottom {
+  color: #dcfce7;
+}
+
+.aven-opening-trust {
+  line-height: 1.6;
+}
+
+.aven-loan-intro {
+  position: relative;
+  padding: 105px 6%;
+  background: linear-gradient(135deg, #f3faf5 0%, #e3f4e8 100%);
+  overflow: hidden;
+}
+
+.aven-loan-intro::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 36%;
+  height: 100%;
+  pointer-events: none;
+  background: linear-gradient(145deg, transparent, rgba(52, 211, 153, .08));
+}
+
+.aven-loan-container {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 1390px;
+  margin: 0 auto;
+}
+
+.aven-loan-heading {
+  max-width: 780px;
+  margin: 0 auto 54px;
+  text-align: center;
+}
+
+.aven-loan-heading .aven-overline {
+  justify-content: center;
+  color: #15803d;
+}
+
+.aven-loan-heading h2 {
+  margin: 22px 0 16px;
+  color: #071f13;
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: clamp(40px, 5vw, 65px);
+  font-weight: 400;
+  line-height: 1.12;
+  letter-spacing: -1.7px;
+}
+
+.aven-loan-heading h2 em {
+  color: #16a34a;
+}
+
+.aven-loan-heading > p {
+  max-width: 650px;
+  margin: auto;
+  color: #4b6b5a;
+  font-size: 13px;
+  line-height: 1.9;
+}
+
+.aven-loan-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.aven-loan-card {
+  position: relative;
+  min-height: 310px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 27px;
+  border-radius: 12px;
+  border: 1px solid #cbe5d5;
+  background: rgba(255, 255, 255, .95);
+  box-shadow: 0 12px 35px rgba(7, 31, 19, .05);
+  transition: transform .28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow .28s cubic-bezier(0.22, 1, 0.36, 1), border-color .25s ease;
+}
+
+.aven-loan-card:hover {
+  transform: translateY(-5px);
+  border-color: #34d399;
+  box-shadow: 0 18px 55px rgba(7, 31, 19, .08);
+}
+
+.aven-loan-card-featured {
+  background: linear-gradient(145deg, #14532d, #071f13);
+  border-color: #14532d;
+  color: #ffffff;
+}
+
+.aven-loan-card-top {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  color: #15803d;
+  font-size: 8px;
+  font-weight: 700;
+  letter-spacing: 1.3px;
+}
+
+.aven-loan-card-featured .aven-loan-card-top {
+  color: #86efac;
+}
+
+.aven-loan-card-symbol {
+  width: 48px;
+  height: 48px;
+  display: grid;
+  place-items: center;
+  margin: 31px 0 20px;
+  border: 1px solid #86efac;
+  background: #dcfce7;
+  border-radius: 50%;
+  color: #14532d;
+  transition: transform .25s ease;
+}
+
+.aven-loan-card:hover .aven-loan-card-symbol {
+  transform: scale(1.06);
+}
+
+.aven-loan-card-featured .aven-loan-card-symbol {
+  background: rgba(134, 239, 172, .12);
+  border-color: rgba(134, 239, 172, .65);
+  color: #86efac;
+}
+
+.aven-loan-card h3 {
+  margin: 0 0 11px;
+  color: #071f13;
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: 24px;
+  font-weight: 500;
+  line-height: 1.2;
+}
+
+.aven-loan-card-featured h3 {
+  color: #ffffff;
+}
+
+.aven-loan-card p {
+  margin: 0 0 22px;
+  color: #4b6b5a;
+  font-size: 11px;
+  line-height: 1.85;
+}
+
+.aven-loan-card-featured p {
+  color: #dcfce7;
+}
+
+.aven-loan-card > a {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: auto;
+  padding-top: 14px;
+  border-top: 1px solid #d4eadc;
+  color: #14532d;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: .8px;
+}
+
+.aven-loan-card > a:hover {
+  gap: 14px;
+}
+
+.aven-loan-card-featured > a {
+  border-color: rgba(134, 239, 172, .24);
+  color: #86efac;
+}
+
+.aven-loan-note {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  gap: 17px;
+  padding: 21px 25px;
+  border-radius: 10px;
+  border: 1px solid #a7f3d0;
+  background: #dcfce7;
+  color: #14532d;
+}
+
+.aven-loan-note > div {
+  display: grid;
+  gap: 5px;
+}
+
+.aven-loan-note strong {
+  color: #071f13;
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: 17px;
+  font-weight: 500;
+}
+
+.aven-loan-note p {
+  margin: 0;
+  color: #14532d;
+  font-size: 10px;
+  line-height: 1.6;
+}

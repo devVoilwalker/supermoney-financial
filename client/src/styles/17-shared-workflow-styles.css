@@ -1,0 +1,130 @@
+/* Process, calculator, values, FAQ and CTA */
+.aven-statement {
+  background: #e3f4e8;
+}
+
+.aven-statement p {
+  color: #071f13;
+}
+
+.aven-journey,
+.aven-calculator-section,
+.aven-faq {
+  background: #ffffff;
+}
+
+.aven-journey,
+.aven-calculator-section,
+.aven-faq,
+.aven-values,
+.aven-final-cta {
+  scroll-margin-top: 95px;
+}
+
+.aven-journey-heading h2,
+.aven-calculator-heading h2,
+.aven-faq-heading h2 {
+  color: #071f13;
+}
+
+.aven-journey-item {
+  border-color: #d4eadc;
+}
+
+.aven-journey-item:hover {
+  background: #f3faf5;
+}
+
+.aven-journey-icon {
+  color: #14532d;
+  background: #dcfce7;
+}
+
+.aven-journey-copy h3 {
+  color: #14532d;
+}
+
+.aven-journey-copy p,
+.aven-journey-end {
+  color: #4b6b5a;
+}
+
+.aven-calculator-card {
+  border: 1px solid #cbe5d5;
+  box-shadow: 0 20px 60px rgba(7, 31, 19, .08);
+}
+
+.aven-calculator-editor {
+  background: #ffffff;
+}
+
+.aven-calculator-summary {
+  background: linear-gradient(150deg, #14532d, #071f13);
+}
+
+.aven-summary-apply {
+  background: #86efac;
+  color: #071f13;
+}
+
+.aven-summary-apply:hover {
+  background: #34d399;
+}
+
+.aven-values {
+  background: linear-gradient(135deg, #071f13, #14532d);
+}
+
+.aven-values-right {
+  background: rgba(134, 239, 172, .05);
+  border-radius: 12px;
+  padding: 0 20px;
+}
+
+.aven-value {
+  border-color: rgba(134, 239, 172, .2);
+}
+
+.aven-value > span {
+  color: #86efac;
+}
+
+.aven-faq-item {
+  border-color: #d4eadc;
+}
+
+.aven-faq-item button {
+  color: #071f13;
+}
+
+.aven-faq-item.is-open {
+  background: #f3faf5;
+}
+
+.aven-final-cta {
+  background: linear-gradient(115deg, #071f13, #14532d 70%, #1e7a43);
+}
+
+.aven-button-primary {
+  background: #86efac;
+  color: #071f13;
+}
+
+.aven-button-primary:hover {
+  background: #34d399;
+  transform: translateY(-2px);
+}
+
+.aven-footer {
+  background: #05160d;
+}
+
+.aven-footer-disclosure {
+  color: #a7f3d0;
+  border-color: rgba(134, 239, 172, .16);
+}
+
+.aven-footer-column a,
+.aven-footer-column button {
+  color: #dcfce7;
+}

@@ -1,0 +1,132 @@
+.aven-calculator-section {
+  padding: 110px 8%;
+  background: #e3f4e8;
+}
+
+.aven-calculator-heading {
+  max-width: 1200px;
+  margin: 0 auto 45px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: end;
+  gap: 22px;
+}
+
+.aven-calculator-heading .aven-section-index {
+  grid-column: 1 / -1;
+}
+
+.aven-calculator-heading > p {
+  max-width: 340px;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.9;
+}
+
+.aven-calculator-wrap {
+  max-width: 1200px;
+  margin: auto;
+  padding: 35px;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  box-shadow: var(--smf-shadow);
+}
+
+.aven-calculator-wrap .calculator,
+.aven-calculator-wrap .loan-calculator {
+  max-width: 100%;
+}
+
+.aven-calculator-disclaimer {
+  max-width: 1200px;
+  margin: 20px auto 0;
+  color: var(--muted);
+  font-size: 10px;
+  line-height: 1.8;
+}
+
+.aven-values {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 90px;
+  padding: 110px 9%;
+  background: linear-gradient(135deg, var(--wine-dark) 0%, var(--wine) 65%, var(--wine-light) 100%);
+  color: #ffffff;
+}
+
+.aven-overline-light {
+  color: var(--smf-mint);
+}
+
+.aven-values h2 {
+  color: #ffffff;
+  margin-top: 25px;
+}
+
+.aven-values h2 em {
+  color: var(--smf-mint);
+}
+
+.aven-values-left > p {
+  max-width: 400px;
+  color: #dcfce7;
+  font-size: 13px;
+  line-height: 1.9;
+  margin: 25px 0 30px;
+}
+
+.aven-button-light {
+  display: inline-flex;
+  align-items: center;
+  gap: 20px;
+  padding: 16px 20px;
+  border-radius: 10px;
+  background: linear-gradient(135deg, var(--smf-mint), var(--gold));
+  color: var(--wine-dark);
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.aven-button-light:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 24px rgba(0, 0, 0, 0.22);
+}
+
+.aven-values-right {
+  border-top: 1px solid rgba(134, 239, 172, 0.24);
+}
+
+.aven-value {
+  display: grid;
+  grid-template-columns: 45px 1fr;
+  gap: 20px;
+  padding: 24px 10px;
+  border-bottom: 1px solid rgba(134, 239, 172, 0.24);
+  border-radius: 8px;
+}
+
+.aven-value:hover {
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.aven-value > span {
+  color: var(--smf-mint);
+  font-family: Georgia, serif;
+  font-size: 19px;
+}
+
+.aven-value h3 {
+  margin: 0 0 8px;
+  color: #ffffff;
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: 21px;
+  font-weight: 400;
+}
+
+.aven-value p {
+  margin: 0;
+  color: #dcfce7;
+  font-size: 11px;
+  line-height: 1.8;
+}

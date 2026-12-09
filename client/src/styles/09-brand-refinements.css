@@ -1,0 +1,198 @@
+.brand {
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-start;
+  text-decoration: none;
+  flex-shrink: 0;
+  max-width: 100%;
+}
+
+.brand-logo {
+  display: block;
+  width: 210px;
+  height: 58px;
+  max-width: 100%;
+  object-fit: contain;
+  object-position: left center;
+}
+
+.brand-compact .brand-logo {
+  width: 155px;
+  height: 44px;
+}
+
+@media (max-width: 600px) {
+  .brand-logo {
+    width: 170px;
+    height: 48px;
+  }
+}
+
+/* ==========================================
+   SUPERMONEY OPENING ACTION BUTTONS
+========================================== */
+
+.aven-opening-actions {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  width: 100%;
+  max-width: 590px;
+  margin-top: 32px;
+}
+
+.aven-opening-actions > a {
+  min-height: 92px;
+  padding: 15px 13px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  position: relative;
+  overflow: hidden;
+  border-radius: 13px;
+  text-decoration: none;
+  transition:
+    transform 0.28s var(--smf-ease, cubic-bezier(0.22, 1, 0.36, 1)),
+    box-shadow 0.28s var(--smf-ease, cubic-bezier(0.22, 1, 0.36, 1)),
+    border-color 0.25s ease,
+    background 0.25s ease;
+}
+
+.aven-opening-actions > a:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 14px 28px rgba(7, 31, 19, 0.22);
+}
+
+.aven-opening-login {
+  color: #ffffff;
+  background: #14532d;
+  border: 1px solid #86efac;
+}
+
+.aven-opening-signup {
+  color: #071f13;
+  background: #dcfce7;
+  border: 1px solid #34d399;
+}
+
+.aven-opening-apply {
+  color: #071f13;
+  background: linear-gradient(135deg, #86efac, #34d399);
+  border: 1px solid #bbf7d0;
+}
+
+.aven-action-icon {
+  width: 35px;
+  height: 35px;
+  min-width: 35px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 10px;
+  background: rgba(52, 211, 153, 0.18);
+  transition: transform 0.25s ease, background 0.25s ease;
+}
+
+.aven-opening-actions > a:hover .aven-action-icon {
+  transform: scale(1.06);
+  background: rgba(52, 211, 153, 0.28);
+}
+
+.aven-action-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.aven-action-copy small {
+  font-size: 10px;
+  letter-spacing: 1.5px;
+  opacity: 0.78;
+}
+
+.aven-action-copy strong {
+  font-size: 14px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.aven-action-arrow {
+  margin-left: auto;
+  flex-shrink: 0;
+  transition: transform 0.25s ease;
+}
+
+.aven-opening-actions > a:hover .aven-action-arrow {
+  transform: translate(3px, -3px);
+}
+
+/* ==========================================
+   NAVBAR MY ACCOUNT BUTTON
+========================================== */
+
+.aven-nav-account {
+  display: inline-flex !important;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  padding: 12px 19px !important;
+  border: 1px solid #34d399;
+  border-radius: 9px;
+  color: #071f13 !important;
+  background: #dcfce7;
+  font-size: 13px;
+  font-weight: 700;
+  text-decoration: none;
+  transition: all 0.25s ease;
+}
+
+.aven-nav-account:hover {
+  background: #bbf7d0;
+  border-color: #16a34a;
+  transform: translateY(-2px);
+  box-shadow: 0 10px 20px rgba(20, 83, 45, 0.16);
+}
+
+.aven-nav-account svg {
+  transition: transform 0.25s ease;
+}
+
+.aven-nav-account:hover svg {
+  transform: translate(2px, -2px);
+}
+
+@media (max-width: 700px) {
+  .aven-opening-actions {
+    grid-template-columns: 1fr;
+    max-width: 100%;
+    gap: 10px;
+  }
+
+  .aven-opening-actions > a {
+    min-height: 68px;
+    padding: 12px 15px;
+  }
+
+  .aven-action-copy {
+    gap: 3px;
+  }
+
+  .aven-action-copy strong {
+    font-size: 15px;
+  }
+
+  .aven-nav-account {
+    width: 100%;
+    box-sizing: border-box;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .aven-opening-actions > a,
+  .aven-action-icon,
+  .aven-action-arrow,
+  .aven-nav-account,
+  .aven-nav-account svg {
+    transition: none !important;
+  }
+}

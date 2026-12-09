@@ -1,0 +1,149 @@
+/* ==========================================
+   SUPERMONEY FINANCE — MORE VISIBLE NAVBAR
+========================================== */
+
+.aven-header-inner {
+  min-height: 104px;
+  padding-left: 5%;
+  padding-right: 5%;
+  gap: 35px;
+}
+
+.aven-header .brand-logo {
+  width: 225px;
+  max-height: 78px;
+}
+
+.aven-nav {
+  gap: 30px;
+}
+
+.aven-nav > a,
+.aven-nav-login {
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: .15px;
+  color: #0e2419;
+}
+
+.aven-nav > a:not(.aven-nav-apply):not(.aven-nav-account) {
+  padding: 12px 0;
+  position: relative;
+}
+
+.aven-nav > a:not(.aven-nav-apply):not(.aven-nav-account)::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 4px;
+  width: 0;
+  height: 2px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #14532d, #34d399);
+  transition: width .28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.aven-nav > a:not(.aven-nav-apply):not(.aven-nav-account):hover::after {
+  width: 100%;
+}
+
+.aven-nav-login {
+  padding: 12px 0;
+  cursor: pointer;
+}
+
+.aven-nav-account {
+  min-height: 47px;
+  padding: 0 22px !important;
+  border-radius: 7px;
+  font-size: 13px !important;
+}
+
+.aven-nav-apply {
+  min-height: 49px;
+  padding: 0 23px;
+  border: 1px solid #34d399;
+  border-radius: 7px;
+  font-size: 13px !important;
+  font-weight: 700;
+  justify-content: center;
+}
+
+.aven-nav-apply:hover {
+  background: #071f13;
+  transform: translateY(-2px);
+}
+
+/* Tablet navbar */
+@media (max-width: 1050px) and (min-width: 761px) {
+  .aven-header-inner {
+    padding-left: 3%;
+    padding-right: 3%;
+    gap: 20px;
+  }
+
+  .aven-header .brand-logo {
+    width: 190px;
+  }
+
+  .aven-nav {
+    gap: 17px;
+  }
+
+  .aven-nav > a,
+  .aven-nav-login {
+    font-size: 12px;
+  }
+}
+
+/* Mobile navbar */
+@media (max-width: 760px) {
+  .aven-header-inner {
+    min-height: 82px;
+    padding: 0 22px;
+  }
+
+  .aven-header .brand-logo {
+    width: 190px;
+    max-height: 65px;
+  }
+
+  .aven-menu-toggle {
+    width: 45px;
+    height: 45px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid #86efac;
+    border-radius: 8px;
+    background: #dcfce7;
+  }
+
+  .aven-nav {
+    padding: 25px 22px 30px;
+    gap: 5px;
+  }
+
+  .aven-nav > a,
+  .aven-nav-login {
+    display: flex;
+    align-items: center;
+    min-height: 49px;
+    padding: 10px 5px;
+    font-size: 15px;
+    font-weight: 600;
+    border-bottom: 1px solid #d4eadc;
+  }
+
+  .aven-nav > a:not(.aven-nav-apply):not(.aven-nav-account)::after {
+    display: none;
+  }
+
+  .aven-nav-account,
+  .aven-nav-apply {
+    min-height: 50px;
+    margin-top: 10px;
+    padding: 0 18px !important;
+    font-size: 14px !important;
+  }
+}

@@ -1,0 +1,141 @@
+/* Hero financial example panel */
+.aven-opening-art {
+  min-height: 445px;
+}
+
+.aven-art-main {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 18px 0;
+}
+
+.aven-preview-card {
+  position: relative;
+  z-index: 3;
+  width: min(100%, 430px);
+  padding: 25px;
+  border: 1px solid rgba(134, 239, 172, .38);
+  border-radius: 12px;
+  background: linear-gradient(145deg, rgba(20, 83, 45, .72), rgba(7, 31, 19, .86));
+  box-shadow: 0 22px 55px rgba(7, 31, 19, .28);
+  backdrop-filter: blur(12px);
+  transition: transform .3s cubic-bezier(0.22, 1, 0.36, 1), box-shadow .3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.aven-preview-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 28px 65px rgba(7, 31, 19, .34);
+}
+
+.aven-preview-card-heading,
+.aven-preview-details,
+.aven-preview-total {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+}
+
+.aven-preview-card-heading {
+  padding-bottom: 17px;
+  border-bottom: 1px solid rgba(134, 239, 172, .2);
+  color: #dcfce7;
+  font-size: 8px;
+  font-weight: 700;
+  letter-spacing: 1.4px;
+}
+
+.aven-preview-status {
+  padding: 5px 8px;
+  border: 1px solid rgba(134, 239, 172, .45);
+  border-radius: 30px;
+  background: rgba(134, 239, 172, .12);
+  color: #86efac;
+  font-size: 7px;
+}
+
+.aven-preview-amount {
+  display: grid;
+  gap: 7px;
+  padding: 23px 0 20px;
+}
+
+.aven-preview-amount small,
+.aven-preview-details small {
+  color: #bbf7d0;
+  font-size: 9px;
+  letter-spacing: .5px;
+}
+
+.aven-preview-amount strong {
+  color: #ffffff;
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: 42px;
+  font-weight: 400;
+  letter-spacing: -.8px;
+}
+
+.aven-preview-details {
+  padding: 16px 0;
+  border-top: 1px solid rgba(134, 239, 172, .18);
+  border-bottom: 1px solid rgba(134, 239, 172, .18);
+}
+
+.aven-preview-details > div {
+  display: grid;
+  gap: 7px;
+}
+
+.aven-preview-details strong {
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.aven-preview-details strong i {
+  color: #bbf7d0;
+  font-size: 9px;
+  font-style: normal;
+  font-weight: 400;
+}
+
+.aven-preview-total {
+  padding-top: 17px;
+  color: #86efac;
+  font-size: 9px;
+}
+
+.aven-preview-total strong {
+  color: #ffffff;
+  font-size: 15px;
+}
+
+.aven-preview-card > p {
+  margin: 17px 0 0;
+  color: #a7f3d0;
+  font-size: 8px;
+  line-height: 1.6;
+}
+
+@media (max-width: 760px) {
+  .aven-opening-art {
+    min-height: 300px;
+  }
+
+  .aven-preview-card {
+    padding: 16px;
+  }
+
+  .aven-preview-amount {
+    padding: 14px 0;
+  }
+
+  .aven-preview-amount strong {
+    font-size: 32px;
+  }
+
+  .aven-preview-details {
+    padding: 12px 0;
+  }
+}

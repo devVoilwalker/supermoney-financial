@@ -1,0 +1,220 @@
+/* SUMMARY PANEL */
+
+.aven-calculator-summary {
+  display: flex;
+  flex-direction: column;
+  padding: 42px 38px 34px;
+  color: #ffffff;
+  background:
+    radial-gradient(circle at 100% 0%, rgba(134, 239, 172, .18), transparent 38%),
+    linear-gradient(145deg, #1e7a43 0%, #14532d 55%, #071f13 100%);
+}
+
+.aven-summary-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.aven-summary-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: #86efac;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+}
+
+.aven-summary-tag {
+  padding: 7px 10px;
+  color: #dcfce7;
+  border: 1px solid rgba(134, 239, 172, .38);
+  border-radius: 30px;
+  font-size: 9px;
+  letter-spacing: 1.2px;
+}
+
+.aven-summary-main {
+  padding: 47px 0 35px;
+  border-bottom: 1px solid rgba(134, 239, 172, .2);
+}
+
+.aven-summary-label {
+  display: block;
+  color: #bbf7d0;
+  font-size: 12px;
+  margin-bottom: 13px;
+}
+
+.aven-summary-main strong {
+  display: block;
+  color: #86efac;
+  font-family: Georgia, serif;
+  font-size: clamp(38px, 4.2vw, 53px);
+  font-weight: 500;
+  letter-spacing: -1.7px;
+  line-height: 1.15;
+  overflow-wrap: anywhere;
+  transition: transform .25s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.aven-summary-duration {
+  display: block;
+  color: #dcfce7;
+  font-size: 12px;
+  margin-top: 12px;
+}
+
+.aven-summary-details {
+  padding: 25px 0 27px;
+}
+
+.aven-summary-details > div {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  margin-bottom: 19px;
+}
+
+.aven-summary-details span {
+  color: #dcfce7;
+  font-size: 12px;
+}
+
+.aven-summary-details strong {
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.aven-summary-details .aven-summary-total {
+  padding-top: 18px;
+  margin-bottom: 0;
+  border-top: 1px solid rgba(134, 239, 172, .22);
+}
+
+.aven-summary-details .aven-summary-total span {
+  color: #86efac;
+  font-weight: 700;
+}
+
+.aven-summary-details .aven-summary-total strong {
+  color: #86efac;
+  font-size: 17px;
+}
+
+.aven-summary-apply {
+  min-height: 56px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  padding: 0 19px;
+  color: #071f13;
+  background: linear-gradient(110deg, #dcfce7, #86efac);
+  border: 1px solid #86efac;
+  border-radius: 9px;
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: 700;
+  transition: transform .24s cubic-bezier(0.22, 1, 0.36, 1), box-shadow .24s cubic-bezier(0.22, 1, 0.36, 1), background .24s ease;
+}
+
+.aven-summary-apply:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 26px rgba(0, 0, 0, .24);
+  background: linear-gradient(110deg, #ffffff, #86efac);
+}
+
+.aven-summary-assurance {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 19px;
+  color: #dcfce7;
+  font-size: 11px;
+}
+
+.aven-summary-assurance svg {
+  color: #86efac;
+  flex-shrink: 0;
+}
+
+.aven-summary-disclaimer {
+  margin: auto 0 0;
+  padding-top: 25px;
+  color: #a7f3d0;
+  font-size: 10px;
+  line-height: 1.8;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 850px) {
+  .aven-calculator-card {
+    grid-template-columns: 1fr;
+    max-width: 620px;
+  }
+
+  .aven-calculator-editor,
+  .aven-calculator-summary {
+    padding: 32px;
+  }
+
+  .aven-summary-main {
+    padding: 32px 0;
+  }
+}
+
+@media (max-width: 520px) {
+  .aven-calculator-section {
+    padding-top: 70px;
+    padding-bottom: 75px;
+  }
+
+  .aven-calculator-heading {
+    margin-bottom: 30px;
+    padding: 0 8px;
+  }
+
+  .aven-calculator-heading h2 {
+    font-size: 35px;
+  }
+
+  .aven-calculator-heading p {
+    font-size: 13px;
+  }
+
+  .aven-calculator-editor,
+  .aven-calculator-summary {
+    padding: 25px 20px;
+  }
+
+  .aven-calc-topline h3 {
+    font-size: 25px;
+  }
+
+  .aven-calc-amount-input {
+    min-height: 61px;
+  }
+
+  .aven-calc-amount-input input {
+    font-size: 25px;
+  }
+
+  .aven-summary-main strong {
+    font-size: 39px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .aven-summary-apply,
+  .aven-summary-main strong {
+    transition: none;
+  }
+}

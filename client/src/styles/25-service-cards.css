@@ -1,0 +1,71 @@
+/* Three service cards: deliberately distinct, high-contrast green surfaces */
+.aven-loan-grid {
+  align-items: stretch;
+}
+
+.aven-loan-card {
+  min-height: 340px;
+  padding: 27px 25px 24px;
+  border: 1px solid #cbe5d5;
+  border-radius: 12px;
+  background: #ffffff;
+  box-shadow: 0 13px 32px rgba(7, 31, 19, .06);
+  transition: transform .28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow .28s cubic-bezier(0.22, 1, 0.36, 1), border-color .22s ease;
+}
+
+.aven-loan-card:hover {
+  transform: translateY(-5px);
+  border-color: #34d399;
+  box-shadow: 0 20px 42px rgba(7, 31, 19, .11);
+}
+
+.aven-loan-card-featured {
+  background: linear-gradient(145deg, #14532d, #071f13);
+  border-color: #14532d;
+}
+
+.aven-loan-card:nth-of-type(2) {
+  background: #dcfce7;
+  border-color: #a7f3d0;
+}
+
+.aven-loan-card:nth-of-type(3) {
+  background: #f3faf5;
+  border-color: #cbe5d5;
+}
+
+.aven-loan-card:nth-of-type(2) h3,
+.aven-loan-card:nth-of-type(3) h3 {
+  color: #071f13;
+}
+
+.aven-loan-card:nth-of-type(2) p,
+.aven-loan-card:nth-of-type(3) p {
+  color: #4b6b5a;
+}
+
+.aven-loan-card:nth-of-type(2) .aven-loan-card-symbol,
+.aven-loan-card:nth-of-type(3) .aven-loan-card-symbol {
+  background: #ffffff;
+  border-color: #86efac;
+  color: #14532d;
+}
+
+.aven-loan-card:nth-of-type(2) > a,
+.aven-loan-card:nth-of-type(3) > a {
+  color: #14532d;
+  border-top: 1px solid rgba(20, 83, 45, .18);
+}
+
+.aven-loan-card-featured > a {
+  color: #86efac;
+  border-top: 1px solid rgba(134, 239, 172, .22);
+}
+
+.aven-loan-card-top {
+  color: #15803d;
+}
+
+.aven-loan-card-featured .aven-loan-card-top {
+  color: #86efac;
+}

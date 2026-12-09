@@ -1,0 +1,288 @@
+/* =========================================================
+   SUPER MONEY FUNDS — missing component + responsive repair
+   Load after styles/29-loan-application.css
+========================================================= */
+:root {
+  --sm-forest: #14532d;
+  --sm-green: #166534;
+  --sm-light: #86efac;
+  --sm-mint: #dcfce7;
+  --sm-gold: #c6a66b;
+  --sm-cream: #f7f8f3;
+  --sm-ink: #17251c;
+  --sm-muted: #68756c;
+  --sm-line: rgba(20, 83, 45, .14);
+}
+
+/* Missing hero/brand modifiers */
+.aven-opening-art-brand { background: radial-gradient(circle at 75% 25%, rgba(134,239,172,.24), transparent 38%), linear-gradient(145deg,#eaf5ec,#f8faf5 58%,#dcefe0) !important; }
+.aven-interest-card { border-color: rgba(20,83,45,.18) !important; box-shadow: 0 24px 70px rgba(20,83,45,.13) !important; }
+.aven-preview-brand { color: var(--sm-forest) !important; font-weight: 800; letter-spacing: .12em; }
+.aven-preview-brand img { display:block; max-width: 160px; max-height: 48px; object-fit:contain; }
+
+/* Missing loan overview card variants */
+.aven-loan-card-options,
+.aven-loan-card-repayment,
+.aven-loan-card-application {
+  position: relative;
+  display:flex;
+  flex-direction:column;
+  min-width:0;
+  min-height:100%;
+  padding:clamp(22px,3vw,34px);
+  border:1px solid var(--sm-line);
+  border-radius:18px;
+  background:rgba(255,255,255,.92);
+  box-shadow:0 16px 45px rgba(20,83,45,.07);
+}
+.aven-loan-card-options { background:linear-gradient(145deg,#f1faf2,#fff 72%); }
+.aven-loan-card-repayment { background:linear-gradient(145deg,#fff,#f3f8f1); }
+.aven-loan-card-application { background:linear-gradient(145deg,#174b2b,#0e3820); color:#fff; }
+.aven-loan-card-application h3,
+.aven-loan-card-application p,
+.aven-loan-card-application .aven-loan-card-top { color:#fff; }
+.aven-loan-card-top { display:flex; align-items:center; justify-content:space-between; gap:14px; }
+.aven-loan-card-symbol { display:grid; place-items:center; width:48px; height:48px; flex:0 0 48px; border-radius:14px; color:var(--sm-forest); background:var(--sm-mint); }
+.aven-loan-card-application .aven-loan-card-symbol { color:#14532d; background:#dcfce7; }
+.aven-loan-note { color:var(--sm-muted); line-height:1.65; }
+
+/* Calculator wrapper was referenced by JSX but had no rule */
+.aven-calculator-shell { width:100%; min-width:0; margin:0 auto; }
+.aven-calculator-section { position:relative; overflow:hidden; isolation:isolate; background:var(--sm-cream,#f7f8f3); }
+.aven-calculator-inner { width:min(1180px,calc(100% - 48px)); margin-inline:auto; }
+.aven-calculator-card { display:grid; grid-template-columns:minmax(0,1.05fr) minmax(320px,.95fr); gap:clamp(20px,3vw,38px); align-items:stretch; min-width:0; }
+.aven-calculator-editor,.aven-calculator-summary { min-width:0; }
+.aven-calculator-editor { padding:clamp(22px,3vw,38px); border:1px solid var(--sm-line); border-radius:20px; background:#fff; box-shadow:0 18px 55px rgba(20,83,45,.07); }
+.aven-calculator-summary { padding:clamp(22px,3vw,38px); border:1px solid rgba(255,255,255,.15); border-radius:20px; color:#fff; background:linear-gradient(145deg,#174b2b,#0c351d); box-shadow:0 22px 60px rgba(20,83,45,.18); }
+.aven-calculator-heading { max-width:760px; margin:0 auto 34px; }
+.aven-calculator-heading h2 { color:var(--sm-ink); }
+.aven-calculator-heading p { max-width:620px; color:var(--sm-muted); line-height:1.7; }
+.aven-calculator-eyebrow { display:inline-flex; align-items:center; gap:9px; color:var(--sm-forest); font-size:11px; font-weight:800; letter-spacing:.14em; }
+.aven-calc-topline,.aven-summary-top { display:flex; align-items:flex-start; justify-content:space-between; gap:18px; }
+.aven-calc-step,.aven-summary-kicker { display:inline-flex; align-items:center; gap:8px; color:var(--sm-green); font-size:11px; font-weight:800; letter-spacing:.13em; }
+.aven-calc-topline h3,.aven-summary-top h3 { margin:10px 0 6px; font-size:clamp(21px,2.2vw,28px); }
+.aven-calc-topline p { margin:0; color:var(--sm-muted); line-height:1.6; }
+.aven-calc-icon { display:grid; place-items:center; width:52px; height:52px; flex:0 0 52px; border-radius:15px; color:var(--sm-forest); background:var(--sm-mint); }
+.aven-calc-field { margin-top:28px; min-width:0; }
+.aven-calc-label-row { display:flex; justify-content:space-between; gap:12px; margin-bottom:11px; color:var(--sm-ink); font-weight:700; }
+.aven-calc-label-row span { color:var(--sm-muted); font-size:10px; letter-spacing:.12em; }
+.aven-calc-amount-input { display:flex; align-items:center; gap:12px; min-height:58px; padding:0 16px; border:1px solid var(--sm-line); border-radius:12px; background:#fbfdf9; color:var(--sm-ink); }
+.aven-calc-amount-input input { width:100%; min-width:0; border:0; outline:0; background:transparent; color:inherit; font:inherit; font-size:22px; font-weight:750; }
+.aven-calc-currency { color:var(--sm-green); font-size:23px; font-weight:800; }
+.aven-calc-month-suffix { color:var(--sm-muted); font-size:11px; font-weight:800; letter-spacing:.1em; white-space:nowrap; }
+.aven-calc-range { display:block; width:100%; margin:22px 0 10px; accent-color:var(--sm-green); cursor:pointer; }
+.aven-calc-range-labels { display:flex; justify-content:space-between; gap:12px; color:var(--sm-muted); font-size:12px; }
+.aven-calc-divider { height:1px; margin:26px 0; background:var(--sm-line); }
+.aven-calc-helper,.aven-summary-assurance { display:flex; align-items:flex-start; gap:9px; margin-top:20px; color:var(--sm-muted); font-size:12px; line-height:1.55; }
+.aven-summary-top h3 { color:#fff; }
+.aven-summary-kicker { color:#bbf7d0; }
+.aven-summary-tag { padding:7px 10px; border:1px solid rgba(255,255,255,.25); border-radius:99px; color:#dcfce7; font-size:9px; font-weight:800; letter-spacing:.12em; white-space:nowrap; }
+.aven-summary-main { display:flex; flex-direction:column; gap:8px; margin:28px 0 22px; padding-bottom:24px; border-bottom:1px solid rgba(255,255,255,.18); }
+.aven-summary-label,.aven-summary-duration { color:rgba(255,255,255,.72); font-size:12px; }
+.aven-summary-main strong { color:#fff; font-size:clamp(34px,4vw,48px); line-height:1.1; overflow-wrap:anywhere; }
+.aven-summary-details { display:grid; gap:14px; }
+.aven-summary-details>div { display:flex; justify-content:space-between; align-items:flex-start; gap:16px; color:rgba(255,255,255,.78); font-size:13px; }
+.aven-summary-details strong { color:#fff; text-align:right; }
+.aven-summary-total { padding-top:16px; border-top:1px solid rgba(255,255,255,.18); font-weight:800; }
+.aven-summary-apply { display:flex; justify-content:space-between; align-items:center; gap:12px; margin-top:24px; padding:15px 18px; border-radius:11px; color:#123d22 !important; background:#bbf7d0; font-weight:800; text-decoration:none; }
+.aven-summary-assurance { color:rgba(255,255,255,.78); }
+.aven-summary-disclaimer { margin:18px 0 0; color:rgba(255,255,255,.62); font-size:10px; line-height:1.65; }
+.aven-calculator-bottom { margin-top:22px; color:var(--sm-muted); font-size:10px; font-weight:800; letter-spacing:.14em; }
+
+/* Green theme overrides for legacy burgundy/gold variables and animated calculator nav */
+.aven-page { --wine:#14532d; --wine-dark:#0e3b22; --wine-light:#1f7a43; --gold:#c6a66b; --gold-light:#e6d5ae; --cream:#f7f8f3; --paper:#fff; --ink:#17251c; --muted:#68756c; }
+.aven-nav .aven-nav-calculator { border-color:#8bd5a4 !important; color:#14532d !important; box-shadow:0 0 0 1px rgba(134,239,172,.16),0 5px 18px rgba(20,83,45,.08) !important; }
+.aven-nav .aven-nav-calculator::before { background:linear-gradient(110deg,transparent 35%,rgba(255,255,255,.7) 44%,#86efac 51%,#fff 56%,transparent 65%) !important; }
+.aven-nav .aven-nav-login { background:#14532d !important; border-color:#c6a66b !important; }
+.aven-nav .aven-nav-signup { color:#14532d !important; border-color:#c6a66b !important; }
+.aven-nav .aven-nav-apply { color:#123d22 !important; background:#bbf7d0 !important; border-color:#c6a66b !important; }
+
+/* Responsive corrections */
+@media (max-width: 900px) {
+  .aven-calculator-inner { width:min(100% - 36px,720px); }
+  .aven-calculator-card { grid-template-columns:minmax(0,1fr); }
+  .aven-calculator-summary { min-height:0; }
+}
+@media (max-width: 760px) {
+  .aven-calculator-inner { width:calc(100% - 28px); }
+  .aven-calculator-heading { margin-bottom:22px; }
+  .aven-calculator-editor,.aven-calculator-summary { padding:22px 18px; border-radius:16px; }
+  .aven-calc-topline,.aven-summary-top { gap:12px; }
+  .aven-calc-label-row { align-items:flex-start; }
+  .aven-calc-amount-input { min-height:54px; }
+  .aven-summary-main strong { font-size:36px; }
+  .aven-loan-card-options,.aven-loan-card-repayment,.aven-loan-card-application { min-height:0; }
+}
+@media (max-width: 420px) {
+  .aven-calc-icon { width:42px; height:42px; flex-basis:42px; }
+  .aven-summary-details>div { font-size:12px; }
+  .aven-summary-tag { font-size:8px; padding:6px 8px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .aven-nav .aven-nav-calculator::before { animation:none !important; }
+}
+
+
+/* =========================================
+   SUPER MONEY — FINAL LOGO & FOOTER POLISH
+========================================= */
+
+/* NAVBAR LOGO — slightly larger */
+.site-header .brand {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.site-header .brand-logo {
+  width: 250px !important;
+  height: 88px !important;
+  max-width: 100%;
+  object-fit: contain !important;
+  object-position: left center !important;
+  display: block;
+}
+
+/* FOOTER — remove logo card/background */
+.aven-footer .footer-brand-logo,
+.aven-footer .footer-brand-logo .brand,
+.aven-footer .footer-brand-logo a,
+.aven-footer .footer-brand-logo img,
+.aven-footer .brand-logo,
+.footer-brand-logo {
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+/* Footer logo image sizing */
+.aven-footer .footer-brand-logo img,
+.aven-footer img.brand-logo,
+.footer-brand-logo img {
+  display: block;
+  width: 165px !important;
+  height: 105px !important;
+  max-width: 100%;
+  object-fit: contain !important;
+  object-position: left center !important;
+  padding: 0 !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+}
+
+/* Remove any white logo wrapper */
+.aven-footer .footer-brand-logo,
+.aven-footer .footer-logo-box,
+.aven-footer .footer-brand-card {
+  padding: 0 !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+}
+
+/* TABLET */
+@media (max-width: 900px) {
+  .site-header .brand-logo {
+    width: 215px !important;
+    height: 76px !important;
+  }
+}
+
+/* MOBILE */
+@media (max-width: 600px) {
+  .site-header .brand-logo {
+    width: 180px !important;
+    height: 66px !important;
+  }
+
+  .aven-footer .footer-brand-logo img,
+  .aven-footer img.brand-logo,
+  .footer-brand-logo img {
+    width: 140px !important;
+    height: 90px !important;
+  }
+}
+
+/* =========================================
+   SUPER MONEY — ACTUAL HEADER & FOOTER LOGO
+========================================= */
+
+/* NAVBAR LOGO */
+.aven-page .aven-header .brand {
+  width: 250px !important;
+  min-width: 250px !important;
+  max-width: 250px !important;
+  display: flex !important;
+  align-items: center !important;
+}
+
+.aven-page .aven-header .brand-logo {
+  display: block !important;
+  width: 250px !important;
+  height: 105px !important;
+  max-height: none !important;
+  max-width: none !important;
+  object-fit: contain !important;
+}
+
+/* HEADER HEIGHT */
+.aven-page .aven-header .aven-header-inner {
+  min-height: 115px !important;
+}
+
+/* FOOTER LOGO */
+.aven-page .aven-footer-brand > .brand,
+.aven-page .aven-footer-brand .brand {
+  width: 230px !important;
+  min-width: 230px !important;
+  max-width: 230px !important;
+  min-height: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+.aven-page .aven-footer-brand .brand-logo {
+  display: block !important;
+  width: 230px !important;
+  height: 130px !important;
+  max-height: none !important;
+  max-width: none !important;
+  object-fit: contain !important;
+}
+
+/* TABLET */
+@media (max-width: 900px) {
+  .aven-page .aven-header .brand {
+    width: 205px !important;
+    min-width: 205px !important;
+  }
+
+  .aven-page .aven-header .brand-logo {
+    width: 205px !important;
+    height: 90px !important;
+  }
+}
+
+/* MOBILE */
+@media (max-width: 600px) {
+  .aven-page .aven-header .brand {
+    width: 175px !important;
+    min-width: 175px !important;
+  }
+
+  .aven-page .aven-header .brand-logo {
+    width: 175px !important;
+    height: 76px !important;
+  }
+
+  .aven-page .aven-footer-brand .brand,
+  .aven-page .aven-footer-brand .brand-logo {
+    width: 180px !important;
+  }
+
+  .aven-page .aven-footer-brand .brand-logo {
+    height: 100px !important;
+  }
+}

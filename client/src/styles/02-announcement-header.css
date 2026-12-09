@@ -1,0 +1,142 @@
+.aven-announcement {
+  min-height: 36px;
+  padding: 8px 5.5%;
+  background: var(--wine-dark);
+  color: #ecfdf5;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  font-size: 9px;
+  letter-spacing: 1.5px;
+  font-weight: 700;
+  border-bottom: 1px solid rgba(134, 239, 172, 0.16);
+}
+
+.aven-announcement span:nth-child(2) {
+  color: #a7f3d0;
+  font-weight: 400;
+  letter-spacing: .5px;
+}
+
+.aven-announcement a {
+  color: var(--smf-mint);
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.aven-announcement a:hover {
+  color: #ffffff;
+  transform: translateX(3px);
+}
+
+.aven-header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: rgba(255, 255, 255, 0.94);
+  backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--line);
+  box-shadow: 0 6px 24px rgba(7, 31, 19, 0.05);
+}
+
+.aven-header-inner {
+  max-width: 1500px;
+  min-height: 88px;
+  margin: auto;
+  padding: 0 5.5%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 30px;
+}
+
+.aven-header .brand-logo {
+  display: block;
+  width: 205px;
+  max-height: 70px;
+  height: auto;
+  object-fit: contain;
+}
+
+.aven-nav {
+  display: flex;
+  align-items: center;
+  gap: 23px;
+}
+
+.aven-nav > a,
+.aven-nav-login {
+  position: relative;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.aven-nav > a:not(.aven-nav-apply):not(.aven-nav-account)::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -4px;
+  width: 0;
+  height: 2px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--wine), var(--gold));
+  transition: width 0.28s var(--smf-ease);
+}
+
+.aven-nav > a:not(.aven-nav-apply):not(.aven-nav-account):hover {
+  color: var(--wine);
+}
+
+.aven-nav > a:not(.aven-nav-apply):not(.aven-nav-account):hover::after,
+.aven-nav-login:hover {
+  width: 100%;
+  color: var(--wine);
+}
+
+.aven-nav-login {
+  border: 0;
+  padding: 0;
+  background: none;
+}
+
+.aven-nav-account {
+  border: 1px solid var(--gold);
+  border-radius: 8px;
+  padding: 11px 15px;
+  background: var(--smf-mint-soft);
+  color: var(--wine-dark) !important;
+}
+
+.aven-nav-account:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 18px rgba(20, 83, 45, 0.14);
+}
+
+.aven-nav-apply {
+  background: linear-gradient(135deg, var(--wine), var(--wine-light));
+  color: #ffffff !important;
+  border-radius: 8px;
+  padding: 14px 19px;
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  box-shadow: 0 8px 20px rgba(20, 83, 45, 0.18);
+}
+
+.aven-nav-apply:hover {
+  background: linear-gradient(135deg, var(--wine-dark), var(--wine));
+  transform: translateY(-2px);
+  box-shadow: 0 12px 24px rgba(7, 31, 19, 0.24);
+}
+
+.aven-menu-toggle {
+  display: none;
+  background: var(--smf-mint-soft);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 8px;
+  color: var(--wine);
+}

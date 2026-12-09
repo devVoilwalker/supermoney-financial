@@ -1,0 +1,706 @@
+/* =========================================================
+   SUPERMONEY FINANCE — CUSTOMER AUTH & ACCOUNT DASHBOARD
+========================================================= */
+
+.customer-auth-page,
+.customer-account-page {
+  min-height: 100vh;
+  width: 100%;
+  background:
+    radial-gradient(circle at 85% 12%, rgba(52, 211, 153, .14), transparent 30%),
+    #f3faf5;
+  color: #0e2419;
+  animation: smfFadeUp .4s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.customer-auth-header,
+.customer-account-header {
+  width: 100%;
+  min-height: 82px;
+  padding: 14px clamp(20px, 5.5vw, 85px);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  background: #ffffff;
+  border-bottom: 1px solid #d4eadc;
+  box-sizing: border-box;
+}
+
+.customer-back-link,
+.customer-account-header-actions a {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  color: #14532d;
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: 600;
+  transition: color .2s ease, transform .2s ease;
+}
+
+.customer-back-link:hover,
+.customer-account-header-actions a:hover {
+  color: #16a34a;
+  transform: translateX(2px);
+}
+
+.customer-auth-main {
+  width: 100%;
+  min-height: calc(100vh - 82px);
+  padding: 55px 20px 35px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  box-sizing: border-box;
+}
+
+.customer-auth-card {
+  width: min(100%, 490px);
+  padding: 42px;
+  border: 1px solid #cbe5d5;
+  border-radius: 12px;
+  background: #ffffff;
+  box-shadow: 0 22px 65px rgba(7, 31, 19, .08);
+  box-sizing: border-box;
+}
+
+.customer-auth-icon {
+  width: 54px;
+  height: 54px;
+  display: grid;
+  place-items: center;
+  margin-bottom: 24px;
+  border-radius: 50%;
+  background: #dcfce7;
+  color: #14532d;
+}
+
+.customer-auth-card .eyebrow,
+.customer-account-welcome .eyebrow {
+  display: block;
+  margin-bottom: 13px;
+  color: #15803d;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1.8px;
+  line-height: 1.6;
+}
+
+.customer-auth-card h1,
+.customer-account-welcome h1 {
+  margin: 0 0 13px;
+  color: #071f13;
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: clamp(30px, 4vw, 39px);
+  font-weight: 400;
+  line-height: 1.2;
+}
+
+.customer-auth-card > p,
+.customer-account-welcome p {
+  margin: 0;
+  color: #4b6b5a;
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+.customer-auth-tabs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 5px;
+  margin: 29px 0;
+  padding: 5px;
+  background: #e3f4e8;
+  border-radius: 8px;
+}
+
+.customer-auth-tabs a {
+  min-height: 43px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border-radius: 6px;
+  color: #4b6b5a;
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: .22s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.customer-auth-tabs a.active {
+  background: #14532d;
+  color: #ffffff;
+  box-shadow: 0 4px 12px rgba(7, 31, 19, .16);
+}
+
+.customer-auth-card form {
+  display: flex;
+  flex-direction: column;
+  gap: 19px;
+}
+
+.customer-auth-card .form-field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+}
+
+.customer-auth-card .form-field > span {
+  color: #0e2419;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.customer-input-wrap {
+  width: 100%;
+  min-height: 51px;
+  padding: 0 14px;
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  border: 1px solid #cbe5d5;
+  border-radius: 8px;
+  background: #ffffff;
+  color: #15803d;
+  box-sizing: border-box;
+  transition: border-color .2s ease, box-shadow .2s ease;
+}
+
+.customer-input-wrap:focus-within {
+  border-color: #16a34a;
+  box-shadow: 0 0 0 3px rgba(22, 163, 74, .14);
+}
+
+.customer-input-wrap input {
+  width: 100%;
+  min-width: 0;
+  height: 49px;
+  padding: 0;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: #0e2419;
+  font-family: inherit;
+  font-size: 13px;
+  box-shadow: none;
+}
+
+.customer-input-wrap input::placeholder {
+  color: #7ea18e;
+  opacity: 1;
+}
+
+.customer-input-wrap input:focus {
+  outline: none;
+  box-shadow: none;
+}
+
+.customer-password-toggle {
+  width: 30px;
+  height: 34px;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: #4b6b5a;
+  cursor: pointer;
+}
+
+.customer-password-toggle:hover {
+  color: #14532d;
+}
+
+.customer-auth-submit {
+  width: 100%;
+  min-height: 54px;
+  margin-top: 5px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: .3px;
+}
+
+.customer-auth-submit:disabled {
+  opacity: .65;
+  cursor: not-allowed;
+}
+
+.customer-auth-switch {
+  margin-top: 25px;
+  color: #4b6b5a;
+  font-size: 12px;
+  line-height: 1.8;
+  text-align: center;
+}
+
+.customer-auth-switch a {
+  color: #14532d;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.customer-auth-switch a:hover {
+  color: #16a34a;
+}
+
+.customer-password-note {
+  display: block;
+  margin-top: 19px;
+  color: #658574;
+  font-size: 10px;
+  line-height: 1.7;
+  text-align: center;
+}
+
+.customer-auth-trust {
+  max-width: 490px;
+  margin: 25px auto 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  color: #4b6b5a;
+  font-size: 11px;
+  text-align: center;
+}
+
+.customer-auth-trust svg {
+  flex-shrink: 0;
+  color: #16a34a;
+}
+
+.customer-auth-footer {
+  margin-top: 29px;
+  color: #658574;
+  font-size: 10px;
+  text-align: center;
+}
+
+.customer-auth-card .form-error-banner {
+  padding: 12px 14px;
+  border-radius: 8px;
+  border: 1px solid #fecaca;
+  background: #fef2f2;
+  color: #b91c1c;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.customer-account-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 27px;
+}
+
+.customer-account-header-actions .button {
+  min-height: 43px;
+  padding: 10px 18px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  font-size: 12px;
+}
+
+.customer-account-main {
+  width: min(100% - 48px, 1160px);
+  margin: 0 auto;
+  padding: 62px 0 90px;
+  box-sizing: border-box;
+}
+
+.customer-account-welcome {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 30px;
+  margin-bottom: 39px;
+}
+
+.customer-account-welcome h1 {
+  font-size: clamp(34px, 5vw, 48px);
+}
+
+.customer-account-welcome p {
+  max-width: 570px;
+}
+
+.customer-account-welcome > a {
+  flex-shrink: 0;
+  min-height: 52px;
+  padding: 15px 23px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  text-decoration: none;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.customer-profile-card,
+.customer-applications-card {
+  width: 100%;
+  margin-bottom: 25px;
+  padding: 31px 34px;
+  border: 1px solid #d4eadc;
+  border-radius: 12px;
+  background: #ffffff;
+  box-shadow: 0 12px 35px rgba(7, 31, 19, .05);
+  box-sizing: border-box;
+  transition: transform .25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow .25s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.customer-section-heading {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  margin-bottom: 27px;
+  color: #15803d;
+}
+
+.customer-section-heading h2 {
+  margin: 0;
+  color: #071f13;
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: 23px;
+  font-weight: 400;
+  line-height: 1.3;
+}
+
+.customer-section-heading p {
+  margin: 5px 0 0;
+  color: #4b6b5a;
+  font-size: 11px;
+}
+
+.customer-profile-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0;
+  border-top: 1px solid #d4eadc;
+}
+
+.customer-profile-grid > div {
+  min-width: 0;
+  padding: 21px 20px 19px 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  border-bottom: 1px solid #d4eadc;
+}
+
+.customer-profile-grid > div:nth-child(odd) {
+  margin-right: 28px;
+}
+
+.customer-profile-grid > div:nth-child(even) {
+  padding-left: 28px;
+  border-left: 1px solid #d4eadc;
+}
+
+.customer-profile-grid span {
+  color: #4b6b5a;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.customer-profile-grid b {
+  overflow-wrap: anywhere;
+  color: #071f13;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.customer-applications-card {
+  margin-bottom: 0;
+}
+
+.customer-applications-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.customer-application-row {
+  min-height: 88px;
+  padding: 17px 8px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  border-top: 1px solid #d4eadc;
+  border-radius: 8px;
+  transition: background .2s ease, transform .2s ease;
+}
+
+.customer-application-row:hover {
+  background: #f3faf5;
+}
+
+.customer-application-row > div {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+}
+
+.customer-application-ref {
+  color: #15803d;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: .8px;
+}
+
+.customer-application-row b {
+  color: #071f13;
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: 21px;
+  font-weight: 400;
+}
+
+.customer-application-row small {
+  color: #4b6b5a;
+  font-size: 10px;
+}
+
+.customer-application-row .status-pill {
+  flex-shrink: 0;
+  padding: 8px 13px;
+  border: 1px solid #a7f3d0;
+  border-radius: 30px;
+  background: #dcfce7;
+  color: #14532d;
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.customer-application-row .status-new,
+.customer-application-row .status-pending {
+  border-color: #bbf7d0;
+  background: #f0fdf4;
+  color: #15803d;
+}
+
+.customer-application-row .status-under-review {
+  border-color: #99f6e4;
+  background: #f0fdfa;
+  color: #0f766e;
+}
+
+.customer-application-row .status-approved,
+.customer-application-row .status-completed {
+  border-color: #86efac;
+  background: #dcfce7;
+  color: #14532d;
+}
+
+.customer-application-row .status-declined,
+.customer-application-row .status-rejected {
+  border-color: #fecaca;
+  background: #fef2f2;
+  color: #b91c1c;
+}
+
+.customer-empty-state {
+  min-height: 250px;
+  padding: 35px 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  border-top: 1px solid #d4eadc;
+  text-align: center;
+}
+
+.customer-empty-state > svg {
+  margin-bottom: 16px;
+  color: #16a34a;
+}
+
+.customer-empty-state > b {
+  color: #071f13;
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: 21px;
+  font-weight: 400;
+}
+
+.customer-empty-state p {
+  max-width: 350px;
+  margin: 9px 0 22px;
+  color: #4b6b5a;
+  font-size: 12px;
+  line-height: 1.8;
+}
+
+.customer-empty-state .button {
+  min-height: 46px;
+  padding: 13px 21px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  font-size: 12px;
+}
+
+.customer-account-page .admin-loading {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #14532d;
+  font-size: 14px;
+}
+
+@media (max-width: 850px) {
+  .customer-account-main {
+    width: min(100% - 40px, 1160px);
+    padding-top: 48px;
+  }
+
+  .customer-account-welcome {
+    align-items: flex-start;
+  }
+
+  .customer-profile-card,
+  .customer-applications-card {
+    padding: 27px;
+  }
+}
+
+@media (max-width: 600px) {
+  .customer-auth-header,
+  .customer-account-header {
+    min-height: 70px;
+    padding: 12px 18px;
+  }
+
+  .customer-back-link,
+  .customer-account-header-actions a {
+    font-size: 11px;
+  }
+
+  .customer-auth-main {
+    min-height: calc(100vh - 70px);
+    padding: 32px 15px 25px;
+  }
+
+  .customer-auth-card {
+    padding: 28px 21px;
+  }
+
+  .customer-auth-card h1 {
+    font-size: 31px;
+  }
+
+  .customer-account-header {
+    gap: 12px;
+  }
+
+  .customer-account-header-actions {
+    gap: 12px;
+  }
+
+  .customer-account-header-actions .button {
+    min-height: 39px;
+    padding: 9px 11px;
+    font-size: 10px;
+  }
+
+  .customer-account-main {
+    width: calc(100% - 30px);
+    padding: 38px 0 55px;
+  }
+
+  .customer-account-welcome {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 21px;
+    margin-bottom: 28px;
+  }
+
+  .customer-account-welcome h1 {
+    font-size: 36px;
+  }
+
+  .customer-profile-card,
+  .customer-applications-card {
+    padding: 22px 19px;
+    margin-bottom: 18px;
+  }
+
+  .customer-section-heading {
+    margin-bottom: 20px;
+  }
+
+  .customer-section-heading h2 {
+    font-size: 21px;
+  }
+
+  .customer-profile-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .customer-profile-grid > div {
+    padding: 15px 0;
+    margin: 0 !important;
+    border-left: 0 !important;
+  }
+
+  .customer-profile-grid > div:last-child {
+    border-bottom: 0;
+  }
+
+  .customer-application-row {
+    align-items: flex-start;
+    gap: 12px;
+  }
+
+  .customer-application-row b {
+    font-size: 19px;
+  }
+
+  .customer-application-row .status-pill {
+    padding: 7px 10px;
+    font-size: 9px;
+  }
+
+  .customer-auth-trust {
+    padding: 0 10px;
+    line-height: 1.6;
+  }
+}
+
+@media (max-width: 380px) {
+  .customer-auth-card {
+    padding: 24px 17px;
+  }
+
+  .customer-account-header-actions {
+    gap: 8px;
+  }
+
+  .customer-account-header-actions .button {
+    padding: 8px;
+  }
+
+  .customer-account-header-actions .button svg {
+    width: 14px;
+  }
+
+  .customer-account-main {
+    width: calc(100% - 24px);
+  }
+
+  .customer-profile-card,
+  .customer-applications-card {
+    padding: 19px 15px;
+  }
+}

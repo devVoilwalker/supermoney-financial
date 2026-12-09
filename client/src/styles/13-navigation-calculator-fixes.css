@@ -1,0 +1,189 @@
+/* ==========================================
+   SUPERMONEY FINANCE — FINAL LAYOUT CORRECTIONS
+========================================== */
+
+.aven-calculator-heading {
+  display: block !important;
+  width: 100%;
+  max-width: 720px;
+  margin: 0 auto 46px;
+  text-align: center;
+}
+
+.aven-calculator-heading .aven-section-index {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 19px;
+}
+
+.aven-calculator-heading h2 {
+  margin: 0 0 17px;
+}
+
+.aven-calculator-heading > p,
+.aven-calculator-heading p {
+  max-width: 540px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.aven-calculator-card {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 1080px;
+  margin: 0 auto;
+  transition: transform .3s cubic-bezier(0.22, 1, 0.36, 1), box-shadow .3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@media (min-width: 761px) {
+  .aven-header-inner {
+    min-height: 104px;
+    padding-left: 5%;
+    padding-right: 5%;
+    gap: 25px;
+  }
+
+  .aven-header .brand-logo {
+    width: 225px;
+    max-height: 78px;
+  }
+
+  .aven-nav {
+    gap: clamp(17px, 2vw, 30px);
+  }
+
+  .aven-nav > a,
+  .aven-nav-login {
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: .15px;
+    white-space: nowrap;
+  }
+
+  .aven-nav-account {
+    min-height: 47px;
+    padding: 0 22px !important;
+    border-radius: 7px;
+    font-size: 13px !important;
+  }
+
+  .aven-nav-apply {
+    min-height: 49px;
+    padding: 0 23px;
+    border: 1px solid var(--gold);
+    border-radius: 7px;
+    font-size: 13px !important;
+    font-weight: 700;
+    justify-content: center;
+  }
+}
+
+@media (max-width: 760px) {
+  .aven-header-inner {
+    min-height: 82px;
+    padding: 0 22px;
+  }
+
+  .aven-header .brand-logo {
+    width: 190px;
+    max-height: 65px;
+  }
+
+  .aven-menu-toggle {
+    width: 45px;
+    height: 45px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid #86efac;
+    border-radius: 8px;
+    background: var(--cream);
+  }
+
+  .aven-nav {
+    padding: 25px 22px 30px;
+    gap: 5px;
+  }
+
+  .aven-nav > a,
+  .aven-nav-login {
+    display: flex;
+    align-items: center;
+    min-height: 49px;
+    padding: 10px 5px;
+    font-size: 15px;
+    font-weight: 600;
+    border-bottom: 1px solid #d4eadc;
+  }
+
+  .aven-nav > a:not(.aven-nav-apply):not(.aven-nav-account)::after {
+    display: none;
+  }
+
+  .aven-nav-account,
+  .aven-nav-apply {
+    min-height: 50px;
+    margin-top: 10px;
+    padding: 0 18px !important;
+    font-size: 14px !important;
+  }
+
+  .aven-nav-account {
+    width: 100%;
+  }
+
+  .aven-calculator-heading {
+    display: block !important;
+    padding: 0 8px;
+    margin-bottom: 30px;
+  }
+
+  .aven-calculator-heading .aven-section-index {
+    justify-content: center;
+  }
+
+  .aven-calculator-heading h2 {
+    font-size: 35px;
+  }
+
+  .aven-calculator-heading p {
+    font-size: 13px;
+  }
+}
+
+@media (max-width: 520px) {
+  .aven-calculator-card {
+    grid-template-columns: 1fr;
+    border-radius: 15px;
+  }
+
+  .aven-calculator-editor,
+  .aven-calculator-summary {
+    padding: 25px 20px;
+  }
+
+  .aven-summary-main strong {
+    font-size: 39px;
+  }
+}
+
+.aven-page,
+.aven-calculator-section,
+.aven-calculator-card {
+  max-width: 100%;
+}
+
+.aven-calculator-card,
+.aven-calculator-editor,
+.aven-calculator-summary {
+  min-width: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .aven-nav *,
+  .aven-calculator-card *,
+  .aven-opening-actions > a {
+    transition: none !important;
+  }
+}

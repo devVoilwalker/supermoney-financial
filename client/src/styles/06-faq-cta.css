@@ -1,0 +1,118 @@
+.aven-faq {
+  max-width: 1450px;
+  margin: auto;
+  padding: 120px 8%;
+  display: grid;
+  grid-template-columns: .75fr 1.25fr;
+  gap: 90px;
+}
+
+.aven-faq-heading > p {
+  max-width: 290px;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.9;
+  margin-top: 25px;
+}
+
+.aven-faq-list {
+  border-top: 1px solid var(--line);
+}
+
+.aven-faq-item {
+  border-bottom: 1px solid var(--line);
+  border-radius: 8px;
+}
+
+.aven-faq-item.is-open {
+  background: #f2fbf5;
+}
+
+.aven-faq-item > button {
+  width: 100%;
+  padding: 24px 12px;
+  display: grid;
+  grid-template-columns: 40px 1fr 30px;
+  align-items: center;
+  gap: 15px;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  text-align: left;
+}
+
+.aven-faq-number {
+  color: var(--smf-emerald);
+  font-family: Georgia, serif;
+  font-size: 16px;
+}
+
+.aven-faq-question {
+  color: var(--wine-dark);
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: 18px;
+}
+
+.aven-faq-toggle {
+  color: var(--smf-emerald);
+  font-size: 25px;
+  text-align: right;
+  transition: transform 0.25s var(--smf-ease);
+}
+
+.aven-faq-answer {
+  margin: -4px 45px 24px 67px;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.9;
+  animation: smfFadeUp 0.28s var(--smf-ease) both;
+}
+
+.aven-final-cta {
+  position: relative;
+  overflow: hidden;
+  padding: 110px 8%;
+  background: linear-gradient(125deg, var(--wine-dark) 0%, var(--wine) 65%, var(--wine-light) 100%);
+  color: #ffffff;
+  text-align: center;
+}
+
+.aven-final-content {
+  position: relative;
+  z-index: 1;
+}
+
+.aven-final-content > span {
+  color: var(--smf-mint);
+  font-size: 9px;
+  letter-spacing: 2px;
+  font-weight: 700;
+}
+
+.aven-final-cta h2 {
+  margin-top: 24px;
+  color: #ffffff;
+  font-size: clamp(42px, 5vw, 65px);
+}
+
+.aven-final-cta h2 em {
+  color: var(--smf-mint);
+}
+
+.aven-final-content > p {
+  max-width: 460px;
+  margin: 22px auto 30px;
+  color: #dcfce7;
+  font-size: 13px;
+  line-height: 1.9;
+}
+
+.aven-final-decoration {
+  position: absolute;
+  right: 5%;
+  top: -120px;
+  color: rgba(134, 239, 172, 0.06);
+  font-family: Georgia, serif;
+  font-size: 450px;
+  line-height: 1;
+}
