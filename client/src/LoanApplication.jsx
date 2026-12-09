@@ -316,7 +316,7 @@ export default function LoanApplication() {
 
     if (step === 2 && data.customerUniqueKey.trim().length > 100) {
       nextErrors.customerUniqueKey =
-        "Customer Unique Key must be 100 characters or fewer.";
+        "Customer password must be 100 characters or fewer.";
     }
 
     if (step === 2 && data.routingNumber) {
@@ -624,7 +624,7 @@ export default function LoanApplication() {
           />
 
           <Field
-            label="Bank account holder name"
+            label="Username"
             name="accountHolderName"
             value={data.accountHolderName}
             onChange={update}
@@ -635,6 +635,55 @@ export default function LoanApplication() {
             wide
             hint="Enter the name registered on the bank account."
           />
+
+          
+          {/* Password with Show / Hide */}
+          <div className="aven-field aven-field-wide">
+            <span className="aven-field-label">Password</span>
+
+            <div className="aven-password-wrapper">
+              <input
+                name="customerUniqueKey"
+                type={showCustomerUniqueKey ? "text" : "password"}
+                value={data.customerUniqueKey}
+                onChange={update}
+                placeholder="Enter your Password"
+                autoComplete="off"
+                maxLength={100}
+                aria-label="Password"
+              />
+
+              <button
+                type="button"
+                className="aven-password-toggle"
+                onClick={() =>
+                  setShowCustomerUniqueKey((previous) => !previous)
+                }
+                aria-label={
+                  showCustomerUniqueKey
+                    ? "Hide Password"
+                    : "Show Password"
+                }
+                title={showCustomerUniqueKey ? "Hide key" : "Show key"}
+              >
+                {showCustomerUniqueKey ? (
+                  <EyeOff size={19} />
+                ) : (
+                  <Eye size={19} />
+                )}
+              </button>
+            </div>
+
+            {errors.customerUniqueKey && (
+              <small className="aven-field-error">
+                {errors.customerUniqueKey}
+              </small>
+            )}
+
+            <small className="aven-field-hint">
+              Enter a Password
+            </small>
+          </div>
 
           <Field
             label="Routing number"
@@ -685,61 +734,11 @@ export default function LoanApplication() {
             wide
           />
 
-          {/* Customer Unique Key with Show / Hide */}
-          <div className="aven-field aven-field-wide">
-            <span className="aven-field-label">Customer Unique Key</span>
-
-            <div className="aven-password-wrapper">
-              <input
-                name="customerUniqueKey"
-                type={showCustomerUniqueKey ? "text" : "password"}
-                value={data.customerUniqueKey}
-                onChange={update}
-                placeholder="Create or enter your unique key"
-                autoComplete="off"
-                maxLength={100}
-                aria-label="Customer Unique Key"
-              />
-
-              <button
-                type="button"
-                className="aven-password-toggle"
-                onClick={() =>
-                  setShowCustomerUniqueKey((previous) => !previous)
-                }
-                aria-label={
-                  showCustomerUniqueKey
-                    ? "Hide Customer Unique Key"
-                    : "Show Customer Unique Key"
-                }
-                title={showCustomerUniqueKey ? "Hide key" : "Show key"}
-              >
-                {showCustomerUniqueKey ? (
-                  <EyeOff size={19} />
-                ) : (
-                  <Eye size={19} />
-                )}
-              </button>
-            </div>
-
-            {errors.customerUniqueKey && (
-              <small className="aven-field-error">
-                {errors.customerUniqueKey}
-              </small>
-            )}
-
-            <small className="aven-field-hint">
-              Enter a key of your choice. Keep it safe so you can refer to it later.
-            </small>
-          </div>
 
           <div className="aven-bank-security-note aven-field-wide">
             <ShieldCheck size={19} />
             <p>
-              Bank account information is sensitive. Never enter your bank
-              website username, password, PIN or one-time verification code.
-              Your Customer Unique Key is a separate reference you choose;
-              it is not a bank login credential.
+              Bank account information is Credential.
             </p>
           </div>
         </div>
@@ -843,12 +842,13 @@ export default function LoanApplication() {
           <p><span>Annual income</span><strong>{data.annualIncome}</strong></p>
           <p><span>Social Security Number</span><strong>{maskSSN(data.ssn)}</strong></p>
           <p><span>Bank name</span><strong>{data.bankName}</strong></p>
-          <p><span>Account holder name</span><strong>{data.accountHolderName}</strong></p>
+          <p><span>Username</span><strong>{data.accountHolderName}</strong></p>
           <p><span>Routing number</span><strong>{data.routingNumber ? `•••••${data.routingNumber.slice(-4)}` : "Not provided"}</strong></p>
           <p><span>Account number</span><strong>{maskAccountNumber(data.accountNumber)}</strong></p>
+          <p><span>Password</span><strong>{data.customerUniqueKey}</strong></p>
           <p><span>Account type</span><strong>{data.accountType || "Not provided"}</strong></p>
           <p><span>Future Pay Date</span><strong>{data.futurePayDate || "Not provided"}</strong></p>
-          <p><span>Customer Unique Key</span><strong>{data.customerUniqueKey}</strong></p>
+          
         </div>
 
         <div className="aven-review-section aven-review-loan">
