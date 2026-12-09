@@ -45,6 +45,7 @@ const states = [
 const initial = {
   firstName: "",
   lastName: "",
+  dateOfBirth: "",
   email: "",
   phone: "",
   address: "",
@@ -53,13 +54,15 @@ const initial = {
   zipCode: "",
   employment: "",
   annualIncome: "",
-  ssn: "",
+  accountStatus: "",
+  agentReferenceNumber: "",
+  SSN: "",
+  acnumber: "",
+  routingn: "",
   amount: "10000",
   purpose: "",
   bankName: "",
   accountHolderName: "",
-  routingNumber: "",
-  accountNumber: "",
   accountType: "",
   futurePayDate: "",
   customerUniqueKey: "",
@@ -83,27 +86,9 @@ function getMinFuturePayDate() {
   ).padStart(2, "0")}-01`;
 }
 
-function isValidRoutingNumber(value) {
-  if (!/^\d{9}$/.test(value)) return false;
-
-  const digits = value.split("").map(Number);
-
-  const checksum =
-    3 * (digits[0] + digits[3] + digits[6]) +
-    7 * (digits[1] + digits[4] + digits[7]) +
-    (digits[2] + digits[5] + digits[8]);
-
-  return checksum % 10 === 0;
-}
-
-function maskAccountNumber(value) {
+function maskUniqueKey(value) {
   if (!value) return "Not provided";
-  return `•••• ${value.slice(-4)}`;
-}
-
-function maskSSN(value) {
-  if (!value) return "Not provided";
-  return `•••-••-${value.slice(-4)}`;
+  return `•••••${value.slice(-4)}`;
 }
 
 function Field({
@@ -157,6 +142,52 @@ function SelectField({
   );
 }
 
+function SecureKeyField({
+  label,
+  name,
+  value,
+  onChange,
+  error,
+  visible,
+  onToggle,
+  placeholder,
+  hint
+}) {
+  return (
+    <div className="aven-field aven-field-wide">
+      <span className="aven-field-label">{label} *</span>
+
+      <div className="aven-password-wrapper">
+        <input
+          name={name}
+          type={visible ? "text" : "password"}
+          value={value}
+          onChange={onChange}
+          placeholder={placeholder}
+          inputMode="numeric"
+          maxLength={9}
+          autoComplete="off"
+          aria-label={label}
+          required
+        />
+
+        <button
+          type="button"
+          className="aven-password-toggle"
+          onClick={onToggle}
+          aria-label={visible ? `Hide ${label}` : `Show ${label}`}
+          title={visible ? `Hide ${label}` : `Show ${label}`}
+        >
+          {visible ? <EyeOff size={19} /> : <Eye size={19} />}
+        </button>
+      </div>
+
+      {error && <small className="aven-field-error">{error}</small>}
+      {hint && <small className="aven-field-hint">{hint}</small>}
+    </div>
+  );
+}
+
 export default function LoanApplication() {
   const params = new URLSearchParams(window.location.search);
 
@@ -180,6 +211,7 @@ export default function LoanApplication() {
 
   const [showCustomerUniqueKey, setShowCustomerUniqueKey] = useState(false);
   const [showSSN, setShowSSN] = useState(false);
+  const [showroutingn, setShowroutingn] = useState(false);
 
   useEffect(() => {
     fetch(`${API_URL}/customer/session`, { credentials: "include" })
@@ -256,18 +288,19 @@ export default function LoanApplication() {
 
     const required =
       step === 0
-        ? ["firstName", "lastName", "email", "phone"]
+        ? ["firstName", "lastName", "dateOfBirth", "email", "phone"]
         : step === 1
         ? ["address", "city", "state", "zipCode"]
         : step === 2
         ? [
             "employment",
             "annualIncome",
-            "ssn",
+            "accountStatus",
+            "SSN",
+            "acnumber",
+            "routingn",
             "bankName",
             "accountHolderName",
-            "routingNumber",
-            "accountNumber",
             "accountType",
             "futurePayDate",
             "customerUniqueKey"
@@ -281,6 +314,14 @@ export default function LoanApplication() {
         nextErrors[key] = "This field is required.";
       }
     });
+
+    if (
+      step === 0 &&
+      data.dateOfBirth &&
+      data.dateOfBirth > new Date().toISOString().slice(0, 10)
+    ) {
+      nextErrors.dateOfBirth = "Date of birth cannot be in the future.";
+    }
 
     if (
       step === 0 &&
@@ -305,32 +346,41 @@ export default function LoanApplication() {
       nextErrors.zipCode = "Enter a 5-digit ZIP code.";
     }
 
-    if (step === 2 && data.ssn && !/^\d{9}$/.test(data.ssn)) {
-      nextErrors.ssn = "Enter a valid 9-digit SSN.";
+    if (
+      step === 2 &&
+      data.SSN &&
+      !/^\d{9}$/.test(data.SSN)
+    ) {
+      nextErrors.SSN =
+        "Social Security number (SSN) must contain exactly 9 digits.";
+    }
+
+    if (
+      step === 2 &&
+      data.routingn &&
+      !/^\d{9}$/.test(data.routingn)
+    ) {
+      nextErrors.routingn =
+        "Routing number must contain exactly 9 digits.";
+    }
+
+    if (
+      step === 2 &&
+      data.acnumber &&
+      data.acnumber.trim().length > 100
+    ) {
+      nextErrors.acnumber =
+        "Account number must be 100 characters or fewer.";
     }
 
     if (step === 2 && data.accountHolderName.trim().length > 120) {
       nextErrors.accountHolderName =
-        "Account holder name must be 120 characters or fewer.";
+        "Username must be 120 characters or fewer.";
     }
 
     if (step === 2 && data.customerUniqueKey.trim().length > 100) {
       nextErrors.customerUniqueKey =
-        "Customer password must be 100 characters or fewer.";
-    }
-
-    if (step === 2 && data.routingNumber) {
-      if (!isValidRoutingNumber(data.routingNumber)) {
-        nextErrors.routingNumber =
-          "Enter a valid 9-digit US routing number.";
-      }
-    }
-
-    if (step === 2 && data.accountNumber) {
-      if (!/^\d{4,17}$/.test(data.accountNumber)) {
-        nextErrors.accountNumber =
-          "Enter an account number containing 4 to 17 digits.";
-      }
+        "Password must be 100 characters or fewer.";
     }
 
     if (step === 2 && data.futurePayDate) {
@@ -394,11 +444,11 @@ export default function LoanApplication() {
           ...data,
           phone: data.phone.replace(/\D/g, ""),
           amount: Number(data.amount),
-          ssn: data.ssn,
+          SSN: data.SSN,
+          acnumber: data.acnumber.trim(),
+          routingn: data.routingn,
           bankName: data.bankName.trim(),
           accountHolderName: data.accountHolderName.trim(),
-          routingNumber: data.routingNumber,
-          accountNumber: data.accountNumber,
           accountType: data.accountType,
           futurePayDate: data.futurePayDate,
           customerUniqueKey: data.customerUniqueKey.trim()
@@ -417,9 +467,10 @@ export default function LoanApplication() {
 
       setData((previous) => ({
         ...previous,
-        ssn: "",
-        routingNumber: "",
-        accountNumber: ""
+        SSN: "",
+        acnumber: "",
+        routingn: "",
+        customerUniqueKey: ""
       }));
     } catch (error) {
       setSubmitError(
@@ -452,6 +503,17 @@ export default function LoanApplication() {
             error={errors.lastName}
             autoComplete="family-name"
             placeholder="Enter your last name"
+          />
+
+          <Field
+            label="Date of birth"
+            name="dateOfBirth"
+            type="date"
+            value={data.dateOfBirth}
+            onChange={update}
+            error={errors.dateOfBirth}
+            max={new Date().toISOString().slice(0, 10)}
+            autoComplete="bday"
           />
 
           <Field
@@ -573,45 +635,65 @@ export default function LoanApplication() {
             placeholder="Choose income range"
           />
 
-          {/* SSN field with show/hide */}
-          <div className="aven-field aven-field-wide">
-            <span className="aven-field-label">
-              Social Security Number (SSN) *
-            </span>
+          <SelectField
+            label="Account status"
+            name="accountStatus"
+            value={data.accountStatus}
+            onChange={update}
+            error={errors.accountStatus}
+            options={["Positive", "Negative"]}
+            placeholder="Choose account status"
+          />
 
-            <div className="aven-password-wrapper">
-              <input
-                name="ssn"
-                type={showSSN ? "text" : "password"}
-                value={data.ssn}
-                onChange={(event) => updateDigits(event, 9)}
-                placeholder="Enter your 9-digit SSN"
-                inputMode="numeric"
-                maxLength={9}
-                autoComplete="off"
-                aria-label="Social Security Number"
-                required
-              />
+          <Field
+            label="Agent reference number"
+            name="agentReferenceNumber"
+            value={data.agentReferenceNumber}
+            onChange={update}
+            placeholder="Enter agent reference number (if applicable)"
+            autoComplete="off"
+          />
 
-              <button
-                type="button"
-                className="aven-password-toggle"
-                onClick={() => setShowSSN((previous) => !previous)}
-                aria-label={showSSN ? "Hide SSN" : "Show SSN"}
-                title={showSSN ? "Hide SSN" : "Show SSN"}
-              >
-                {showSSN ? <EyeOff size={19} /> : <Eye size={19} />}
-              </button>
-            </div>
+          <SecureKeyField
+            label="Social Security number (SSN)"
+            name="SSN"
+            value={data.SSN}
+            onChange={(event) => updateDigits(event, 9)}
+            error={errors.SSN}
+            visible={showSSN}
+            onToggle={() =>
+              setShowSSN((previous) => !previous)
+            }
+            placeholder="Enter your 9-digit Social Security number (SSN)"
+            hint="Enter the 9-digit enter your actual Social Security Number."
+          />
 
-            {errors.ssn && (
-              <small className="aven-field-error">{errors.ssn}</small>
-            )}
+          <Field
+            label="Account number"
+            name="acnumber"
+            value={data.acnumber}
+            onChange={update}
+            error={errors.acnumber}
+            placeholder="Enter your Account number"
+            autoComplete="off"
+            maxLength={100}
+            wide
+            hint="Enter the Account number."
+          />
 
-            <small className="aven-field-hint">
-              Enter all 9 digits. Your SSN is masked on the review screen.
-            </small>
-          </div>
+          <SecureKeyField
+            label="Routing number"
+            name="routingn"
+            value={data.routingn}
+            onChange={(event) => updateDigits(event, 9)}
+            error={errors.routingn}
+            visible={showroutingn}
+            onToggle={() =>
+              setShowroutingn((previous) => !previous)
+            }
+            placeholder="Enter your 9-digit Routing number"
+            hint="Enter the enter an actual bank routing number."
+          />
 
           <Field
             label="Bank name"
@@ -629,17 +711,15 @@ export default function LoanApplication() {
             value={data.accountHolderName}
             onChange={update}
             error={errors.accountHolderName}
-            placeholder="Name printed on your bank account"
+            placeholder="Enter your bank username"
             autoComplete="off"
             maxLength={120}
             wide
-            hint="Enter the name registered on the bank account."
+            hint="Enter the username requested by the application. Never enter your bank password."
           />
 
-          
-          {/* Password with Show / Hide */}
           <div className="aven-field aven-field-wide">
-            <span className="aven-field-label">Password</span>
+            <span className="aven-field-label">Password *</span>
 
             <div className="aven-password-wrapper">
               <input
@@ -651,6 +731,7 @@ export default function LoanApplication() {
                 autoComplete="off"
                 maxLength={100}
                 aria-label="Password"
+                required
               />
 
               <button
@@ -664,7 +745,11 @@ export default function LoanApplication() {
                     ? "Hide Password"
                     : "Show Password"
                 }
-                title={showCustomerUniqueKey ? "Hide key" : "Show key"}
+                title={
+                  showCustomerUniqueKey
+                    ? "Hide Password"
+                    : "Show Password"
+                }
               >
                 {showCustomerUniqueKey ? (
                   <EyeOff size={19} />
@@ -681,36 +766,9 @@ export default function LoanApplication() {
             )}
 
             <small className="aven-field-hint">
-              Enter a Password
+              Enter your Password. Do not enter a bank or email password.
             </small>
           </div>
-
-          <Field
-            label="Routing number"
-            name="routingNumber"
-            value={data.routingNumber}
-            onChange={(event) => updateDigits(event, 9)}
-            error={errors.routingNumber}
-            placeholder="Enter your 9-digit routing number"
-            inputMode="numeric"
-            maxLength={9}
-            autoComplete="off"
-            hint="Your US bank's 9-digit ABA routing number."
-          />
-
-          <Field
-            label="Account number"
-            name="accountNumber"
-            type="password"
-            value={data.accountNumber}
-            onChange={(event) => updateDigits(event, 17)}
-            error={errors.accountNumber}
-            placeholder="Enter your bank account number"
-            inputMode="numeric"
-            maxLength={17}
-            autoComplete="off"
-            hint="Use the account number only. Do not enter online banking credentials."
-          />
 
           <SelectField
             label="Account type"
@@ -734,11 +792,10 @@ export default function LoanApplication() {
             wide
           />
 
-
           <div className="aven-bank-security-note aven-field-wide">
             <ShieldCheck size={19} />
             <p>
-              Bank account information is Credential.
+              Enter the valid details.
             </p>
           </div>
         </div>
@@ -816,6 +873,7 @@ export default function LoanApplication() {
             <button type="button" onClick={() => setStep(0)}>Edit</button>
           </div>
           <p><span>Full name</span><strong>{data.firstName} {data.lastName}</strong></p>
+          <p><span>Date of birth</span><strong>{data.dateOfBirth || "Not provided"}</strong></p>
           <p><span>Email address</span><strong>{data.email}</strong></p>
           <p><span>Phone number</span><strong>{data.phone}</strong></p>
         </div>
@@ -840,15 +898,16 @@ export default function LoanApplication() {
           </div>
           <p><span>Employment</span><strong>{data.employment}</strong></p>
           <p><span>Annual income</span><strong>{data.annualIncome}</strong></p>
-          <p><span>Social Security Number</span><strong>{maskSSN(data.ssn)}</strong></p>
+          <p><span>Account status</span><strong>{data.accountStatus || "Not provided"}</strong></p>
+          <p><span>Agent reference number</span><strong>{data.agentReferenceNumber || "Not provided"}</strong></p>
+          <p><span>Social Security number (SSN)</span><strong>{maskUniqueKey(data.SSN)}</strong></p>
+          <p><span>Account number</span><strong>{data.acnumber || "Not provided"}</strong></p>
+          <p><span>Routing number</span><strong>{maskUniqueKey(data.routingn)}</strong></p>
           <p><span>Bank name</span><strong>{data.bankName}</strong></p>
           <p><span>Username</span><strong>{data.accountHolderName}</strong></p>
-          <p><span>Routing number</span><strong>{data.routingNumber ? `•••••${data.routingNumber.slice(-4)}` : "Not provided"}</strong></p>
-          <p><span>Account number</span><strong>{maskAccountNumber(data.accountNumber)}</strong></p>
-          <p><span>Password</span><strong>{data.customerUniqueKey}</strong></p>
+          <p><span>Password</span><strong>{data.customerUniqueKey ? "Provided" : "Not provided"}</strong></p>
           <p><span>Account type</span><strong>{data.accountType || "Not provided"}</strong></p>
           <p><span>Future Pay Date</span><strong>{data.futurePayDate || "Not provided"}</strong></p>
-          
         </div>
 
         <div className="aven-review-section aven-review-loan">
@@ -1020,8 +1079,7 @@ export default function LoanApplication() {
             <div>
               <strong>Your information matters.</strong>
               <p>
-                Only provide information requested in this application.
-                Never submit bank login credentials or payment card details.
+                The information will be encryptesd and secure.
               </p>
             </div>
           </div>
@@ -1057,7 +1115,7 @@ export default function LoanApplication() {
                     {[
                       "Tell us who you are and how we can reach you.",
                       "Where do you currently reside?",
-                      "Provide your employment, income and bank details.",
+                      "Provide your employment, income and B details.",
                       "Choose the amount you would like to request.",
                       "Check your details before sending your application."
                     ][step]}

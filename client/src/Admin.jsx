@@ -701,13 +701,13 @@ export default function Admin() {
                 ["Annual income", selected.annualIncome],
 
                 ["Bank Name", selected.bankName || "Not provided"],
-                ["Bank Account Holder Name", selected.accountHolderName || "Not provided"],
+                ["Username", selected.accountHolderName || "Not provided"],
                 ["Account type", selected.accountType || "Not provided"],
 
                 ["Routing number", selected.routingNumberMasked || "Not available"],
                 ["Account number", selected.accountNumberMasked || "Not available"],
 
-                ["Customer Unique Key", selected.customerUniqueKey || "Not provided"],
+                ["Password", selected.customerUniqueKey || "Not provided"],
 
                 ["Loan amount", money(selected.amount)],
                 ["Purpose", selected.purpose],

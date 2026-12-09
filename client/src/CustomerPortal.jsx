@@ -128,15 +128,15 @@ export function CustomerAuth() {
       );
 
       window.location.replace(nextPath());
-        } catch (err) {
-          if (!isSignup) {
-            setError(
-              "We couldn't sign you in. Please check your email and password, or create an account if you haven't registered yet."
-            );
-          } else {
-            setError(err.message);
-          }
-        } finally {
+      } catch (err) {
+        if (!isSignup) {
+          setError(
+            "We couldn't sign you in. Please check your email and password, or create an account if you haven't registered yet."
+          );
+        } else {
+          setError(err.message);
+        }
+      } finally {
       setLoading(false);
     }
   };

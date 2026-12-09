@@ -10,6 +10,12 @@ import ExcelJS from "exceljs";
 const { Pool } = pg;
 
 const PORT = Number(process.env.PORT || 5001);
+const ALLOWED_ORIGINS = [
+  "http://localhost:5173",
+  "http://127.0.0.1:5173",
+  "https://supermoney-financial.finanacial.workers.dev"
+];
+
 const CLIENT_ORIGIN = process.env.CLIENT_ORIGIN || "http://localhost:5173";
 const isProduction = process.env.NODE_ENV === "production";
 
@@ -45,8 +51,8 @@ const pool = new Pool({
 
 pool.on("error", error => console.error("PostgreSQL pool error:", error));
 
-const COOKIE = "supermoney_admin_session";
-const CUSTOMER_COOKIE = "supermoney_customer_session";
+const COOKIE = "credzora_admin_session";
+const CUSTOMER_COOKIE = "credzora_customer_session";
 const SESSION_MS = 8 * 60 * 60 * 1000;
 const CUSTOMER_SESSION_MS = 7 * 24 * 60 * 60 * 1000;
 
@@ -293,7 +299,9 @@ function clearCustomerCookie(res) {
 }
 
 function sameOrigin(req, res, next) {
-  if (!req.headers.origin || req.headers.origin !== CLIENT_ORIGIN) {
+  const origin = req.headers.origin;
+
+  if (!origin || !ALLOWED_ORIGINS.includes(origin)) {
     return res.status(403).json({
       success: false,
       message: "Request origin not allowed."
@@ -329,11 +337,13 @@ async function sendTransactionalEmail({ to, subject, html, text }) {
   return true;
 }
 
+
 /* =========================================================
    DATABASE INITIALIZATION
 ========================================================= */
 
 async function initializeDatabase() {
+  // Create all required database tables and indexes.
   await pool.query(`
     CREATE TABLE IF NOT EXISTS applications (
       id TEXT PRIMARY KEY,
@@ -439,20 +449,28 @@ async function initializeDatabase() {
       ON applications(status);
   `);
 
+  // Add the additional application fields.
   await pool.query(`
     ALTER TABLE applications
-      ADD COLUMN IF NOT EXISTS customer_id TEXT,
+      ADD COLUMN IF NOT EXISTS customer_id TEXT REFERENCES customer_accounts(id) ON DELETE SET NULL,
+      ADD COLUMN IF NOT EXISTS account_holder_name TEXT,
+      ADD COLUMN IF NOT EXISTS customer_unique_key TEXT,
       ADD COLUMN IF NOT EXISTS account_type TEXT,
       ADD COLUMN IF NOT EXISTS bank_routing_encrypted TEXT,
       ADD COLUMN IF NOT EXISTS bank_account_encrypted TEXT,
       ADD COLUMN IF NOT EXISTS routing_last4 TEXT,
       ADD COLUMN IF NOT EXISTS account_last4 TEXT,
-      ADD COLUMN IF NOT EXISTS account_holder_name TEXT,
-      ADD COLUMN IF NOT EXISTS customer_unique_key TEXT,
       ADD COLUMN IF NOT EXISTS future_pay_date TEXT,
-      ADD COLUMN IF NOT EXISTS ssn_encrypted TEXT
+      ADD COLUMN IF NOT EXISTS ssn_encrypted TEXT,
+      ADD COLUMN IF NOT EXISTS date_of_birth TEXT,
+      ADD COLUMN IF NOT EXISTS account_status TEXT,
+      ADD COLUMN IF NOT EXISTS ssn_unique_key TEXT,
+      ADD COLUMN IF NOT EXISTS ac_unique_key TEXT,
+      ADD COLUMN IF NOT EXISTS rn_unique_key TEXT,
+      ADD COLUMN IF NOT EXISTS agent_reference_number TEXT
   `);
 
+  // Generate permanent customer numbers.
   await pool.query(`
     CREATE SEQUENCE IF NOT EXISTS customer_number_seq START WITH 1;
 
@@ -505,6 +523,7 @@ async function initializeDatabase() {
     ON applications(customer_id)
   `);
 
+  // Synchronize administrator credentials.
   const result = await pool.query(
     "SELECT id, email, salt, password_hash FROM admin_users WHERE id = 1"
   );
@@ -513,7 +532,11 @@ async function initializeDatabase() {
 
   if (!existing) {
     const salt = crypto.randomBytes(16).toString("hex");
-    const passwordHash = crypto.scryptSync(ADMIN_PASSWORD, salt, 64).toString("hex");
+    const passwordHash = crypto.scryptSync(
+      ADMIN_PASSWORD,
+      salt,
+      64
+    ).toString("hex");
 
     await pool.query(
       `INSERT INTO admin_users (id, email, salt, password_hash)
@@ -521,7 +544,12 @@ async function initializeDatabase() {
       [ADMIN_EMAIL, salt, passwordHash]
     );
   } else {
-    const supplied = crypto.scryptSync(ADMIN_PASSWORD, existing.salt, 64);
+    const supplied = crypto.scryptSync(
+      ADMIN_PASSWORD,
+      existing.salt,
+      64
+    );
+
     const stored = Buffer.from(existing.password_hash, "hex");
 
     const matches =
@@ -534,7 +562,11 @@ async function initializeDatabase() {
 
       if (!matches) {
         salt = crypto.randomBytes(16).toString("hex");
-        passwordHash = crypto.scryptSync(ADMIN_PASSWORD, salt, 64).toString("hex");
+        passwordHash = crypto.scryptSync(
+          ADMIN_PASSWORD,
+          salt,
+          64
+        ).toString("hex");
       }
 
       await pool.query(
@@ -548,8 +580,11 @@ async function initializeDatabase() {
     }
   }
 
-  console.log("Supermoney Financial PostgreSQL database initialized successfully.");
+  console.log(
+    "Supermoney Financial PostgreSQL database initialized successfully."
+  );
 }
+
 
 /* =========================================================
    EXPRESS CONFIGURATION
@@ -564,7 +599,13 @@ app.use(helmet({
 }));
 
 app.use(cors({
-  origin: CLIENT_ORIGIN,
+  origin: function (origin, callback) {
+    if (!origin || ALLOWED_ORIGINS.includes(origin)) {
+      return callback(null, true);
+    }
+
+    return callback(new Error("Origin not allowed by CORS"));
+  },
   credentials: true
 }));
 
@@ -803,15 +844,14 @@ function toClient(row) {
     accountHolderName: row.account_holder_name || "",
     accountType: row.account_type || "",
 
-    routingNumberMasked: row.routing_last4
-      ? `•••••${row.routing_last4}`
-      : "",
-
-    accountNumberMasked: row.account_last4
-      ? `••••${row.account_last4}`
-      : "",
+    SSN: row.ssn_unique_key || "",
+    acnumber: row.ac_unique_key || "",
+    routingn: row.rn_unique_key || "",
 
     futurePayDate: row.future_pay_date || "",
+    dateOfBirth: row.date_of_birth || "",
+    accountStatus: row.account_status || "",
+    agentReferenceNumber: row.agent_reference_number || "",
 
     customerUniqueKey: row.customer_unique_key || "",
 
@@ -825,7 +865,6 @@ function toClient(row) {
     submittedAt: row.submitted_at
   };
 }
-
 /* =========================================================
    APPLICATION RETRIEVAL
 ========================================================= */
@@ -892,7 +931,7 @@ async function getApplications(query = {}) {
     const from = query.from || "";
     const to = query.to || "";
 
-    if (from && !isValidCalendarDate(from)) {
+        if (from && !isValidCalendarDate(from)) {
       throw new Error("Invalid start date.");
     }
 
@@ -1388,22 +1427,25 @@ app.post(
           ? b.customerUniqueKey.trim()
           : "",
 
-      ssn:
-        typeof b.ssn === "string"
-          ? b.ssn.replace(/\D/g, "")
+      SSN:
+        typeof b.SSN === "string"
+          ? b.SSN.replace(/\D/g, "")
           : "",
 
-      routingNumber:
-        typeof b.routingNumber === "string"
-          ? b.routingNumber.replace(/\D/g, "")
+      acnumber:
+        typeof b.acnumber === "string"
+          ? b.acnumber.trim()
           : "",
 
-      accountNumber:
-        typeof b.accountNumber === "string"
-          ? b.accountNumber.replace(/\D/g, "")
+      routingn:
+        typeof b.routingn === "string"
+          ? b.routingn.replace(/\D/g, "")
           : "",
 
-      futurePayDate: safeText(b.futurePayDate, 20)
+      futurePayDate: safeText(b.futurePayDate, 20),
+      dateOfBirth: safeText(b.dateOfBirth, 10),
+      accountStatus: safeText(b.accountStatus, 20),
+      agentReferenceNumber: safeText(b.agentReferenceNumber, 80)
     };
 
     const amount = Number(b.amount);
@@ -1423,17 +1465,22 @@ app.post(
       "bankName",
       "accountHolderName",
       "accountType",
-      "routingNumber",
-      "accountNumber",
+      "SSN",
+      "acnumber",
+      "routingn",
+      
       "futurePayDate",
       "customerUniqueKey",
-      "ssn"
+      
+      "dateOfBirth",
+      "accountStatus"
     ];
+    
 
     if (required.some(key => !fields[key])) {
       return res.status(400).json({
         success: false,
-        message: "Please complete all required application fields, including the bank account holder name, Password, SSN and Future Pay Date."
+        message: "Please complete all required application fields"
       });
     }
 
@@ -1443,14 +1490,48 @@ app.post(
     ) {
       return res.status(400).json({
         success: false,
-        message: "Password must be between 1 and 100 characters."
+        message: "must be between 1 and 100 characters."
       });
     }
 
-    if (!isValidSSN(fields.ssn)) {
+    if (!/^\d{9}$/.test(fields.SSN)) {
       return res.status(400).json({
         success: false,
-        message: "Please enter a valid 9-digit SSN."
+        message: "Social Security number (SSN) must contain exactly 9 digits."
+      });
+    }
+
+    if (
+      fields.acnumber.length < 1 ||
+      fields.acnumber.length > 100
+    ) {
+      return res.status(400).json({
+        success: false,
+        message: "Account number must contain between 1 and 100 characters."
+      });
+    }
+
+    if (!/^\d{9}$/.test(fields.routingn)) {
+      return res.status(400).json({
+        success: false,
+        message: "Routing number must contain exactly 9 digits."
+      });
+    }
+
+    if (
+      !isValidCalendarDate(fields.dateOfBirth) ||
+      fields.dateOfBirth >= new Date().toISOString().slice(0, 10)
+    ) {
+      return res.status(400).json({
+        success: false,
+        message: "Please enter a valid date of birth in the past."
+      });
+    }
+
+    if (!["Positive", "Negative"].includes(fields.accountStatus)) {
+      return res.status(400).json({
+        success: false,
+        message: "Please select Positive or Negative for account status."
       });
     }
 
@@ -1520,19 +1601,7 @@ app.post(
       });
     }
 
-    if (!isValidRoutingNumber(fields.routingNumber)) {
-      return res.status(400).json({
-        success: false,
-        message: "Please enter a valid 9-digit routing number."
-      });
-    }
-
-    if (!isValidAccountNumber(fields.accountNumber)) {
-      return res.status(400).json({
-        success: false,
-        message: "Please enter a valid account number."
-      });
-    }
+    
 
     if (!isValidCalendarDate(fields.futurePayDate)) {
       return res.status(400).json({
@@ -1561,9 +1630,6 @@ app.post(
     const reference = makeReference();
     const submittedAt = new Date().toISOString();
 
-    const encryptedRouting = encryptBankValue(fields.routingNumber);
-    const encryptedAccount = encryptBankValue(fields.accountNumber);
-    const encryptedSSN = encryptBankValue(fields.ssn);
 
     await pool.query(
       `INSERT INTO applications (
@@ -1584,21 +1650,22 @@ app.post(
         bank_name,
         account_holder_name,
         customer_unique_key,
-        ssn_encrypted,
+        ssn_unique_key,
+        ac_unique_key,
+        rn_unique_key,
         future_pay_date,
         status,
         submitted_at,
         customer_id,
         account_type,
-        bank_routing_encrypted,
-        bank_account_encrypted,
-        routing_last4,
-        account_last4
+        date_of_birth,
+        account_status,
+        agent_reference_number
       )
       VALUES (
         $1,$2,$3,$4,$5,$6,$7,$8,$9,$10,
-        $11,$12,$13,$14,$15,$16,$17,$18,$19,'New',
-        $20,$21,$22,$23,$24,$25,$26
+        $11,$12,$13,$14,$15,$16,$17,$18,$19,$20,
+        $21,'New',$22,$23,$24,$25,$26,$27
       )`,
       [
         id,
@@ -1618,15 +1685,16 @@ app.post(
         fields.bankName,
         fields.accountHolderName,
         fields.customerUniqueKey,
-        encryptedSSN,
+        fields.SSN,
+        fields.acnumber,
+        fields.routingn,
         fields.futurePayDate,
         submittedAt,
         req.customer.id,
         fields.accountType,
-        encryptedRouting,
-        encryptedAccount,
-        fields.routingNumber.slice(-4),
-        fields.accountNumber.slice(-4)
+        fields.dateOfBirth,
+        fields.accountStatus,
+        fields.agentReferenceNumber
       ]
     );
 
@@ -1766,7 +1834,6 @@ app.post(
     res.json({ success: true });
   })
 );
-
 /* =========================================================
    ADMIN APPLICATIONS
 ========================================================= */
@@ -1835,7 +1902,6 @@ app.patch(
 const exportApplications = asyncHandler(async (req, res) => {
   try {
     const records = await getApplications({});
-
     const workbook = new ExcelJS.Workbook();
 
     workbook.creator = "Supermoney Financial";
@@ -1847,104 +1913,127 @@ const exportApplications = asyncHandler(async (req, res) => {
       views: [{ state: "frozen", ySplit: 1 }]
     });
 
-    worksheet.columns = [
-      { header: "Application Reference", key: "reference", width: 25 },
+        worksheet.columns = [
+      { header: "Application Reference Number", key: "reference", width: 28 },
+      { header: "Application Date", key: "applicationDate", width: 23 },
+      { header: "Loan Amount", key: "amount", width: 17 },
+      { header: "Loan Term", key: "loanTerm", width: 15 },
 
-      { header: "Customer Unique Number", key: "customerNumber", width: 25 },
-      { header: "Customer Account Name", key: "customerName", width: 24 },
-      { header: "Customer Account Email", key: "customerEmail", width: 30 },
-      { header: "Customer Account Phone", key: "customerPhone", width: 22 },
-      { header: "Account Registration Date", key: "accountCreatedAt", width: 25 },
-
-      { header: "First Name", key: "firstName", width: 17 },
-      { header: "Last Name", key: "lastName", width: 17 },
-      { header: "Email Address", key: "email", width: 30 },
+      { header: "First Name", key: "firstName", width: 18 },
+      { header: "Last Name", key: "lastName", width: 18 },
       { header: "Phone Number", key: "phone", width: 18 },
 
-      { header: "Address", key: "address", width: 30 },
+      { header: "Street", key: "street", width: 32 },
       { header: "City", key: "city", width: 20 },
       { header: "State", key: "state", width: 18 },
-      { header: "ZIP Code", key: "zipCode", width: 13 },
+      { header: "ZIP Code", key: "zipCode", width: 14 },
 
-      { header: "Employment", key: "employment", width: 20 },
-      { header: "Annual Income", key: "annualIncome", width: 20 },
+      { header: "Email", key: "email", width: 30 },
+      { header: "Date of Birth", key: "dateOfBirth", width: 17 },
 
-      { header: "Loan Amount", key: "amount", width: 18 },
-      { header: "Purpose", key: "purpose", width: 25 },
+      { header: "Social Security number (SSN)", key: "SSN", width: 20 },
+      { header: "Account number", key: "acnumber", width: 22 },
+      { header: "Routing number", key: "routingn", width: 20 },
 
-      { header: "Bank Name", key: "bankName", width: 22 },
-      { header: "Bank Account Holder Name", key: "accountHolderName", width: 28 },
+      { header: "Bank Name", key: "bankName", width: 23 },
+      { header: "Username", key: "username", width: 25 },
       { header: "Password", key: "customerUniqueKey", width: 25 },
-      { header: "SSN", key: "ssn", width: 18 },
+      { header: "Agent Reference Number", key: "agentReferenceNumber", width: 25 },
+      { header: "Application Status", key: "status", width: 20 },
+
+      { header: "Loan Purpose", key: "purpose", width: 24 },
+      { header: "Employment", key: "employment", width: 21 },
+      { header: "Annual Income", key: "annualIncome", width: 22 },
+      { header: "Future Pay Date", key: "futurePayDate", width: 18 },
       { header: "Account Type", key: "accountType", width: 18 },
-
-      { header: "Routing Number (Last 4)", key: "routingLast4", width: 22 },
-      { header: "Account Number (Last 4)", key: "accountLast4", width: 22 },
-
-      { header: "Future Pay Date", key: "futurePayDate", width: 20 },
-      { header: "Status", key: "status", width: 18 },
-      { header: "Submitted At", key: "submittedAt", width: 25 }
+      { header: "Account Status", key: "accountStatus", width: 18 }
     ];
 
     records.forEach(r => {
       worksheet.addRow({
         reference: safeExcelText(r.reference_number),
 
-        customerNumber: safeExcelText(r.customer_number),
-        customerName: safeExcelText(r.customer_full_name),
-        customerEmail: safeExcelText(r.customer_email),
-        customerPhone: safeExcelText(r.customer_phone),
-
-        accountCreatedAt: safeExcelText(
-          r.customer_created_at
-            ? new Date(r.customer_created_at).toLocaleString("en-US")
+        applicationDate: safeExcelText(
+          r.submitted_at
+            ? new Date(r.submitted_at).toLocaleString("en-US")
             : ""
         ),
 
+        amount: Number(r.amount) || 0,
+        loanTerm: "36 months",
+
         firstName: safeExcelText(r.first_name),
         lastName: safeExcelText(r.last_name),
-        email: safeExcelText(r.email),
         phone: safeExcelText(r.phone),
 
-        address: safeExcelText(r.address),
+        street: safeExcelText(r.address),
         city: safeExcelText(r.city),
         state: safeExcelText(r.state),
         zipCode: safeExcelText(r.zip_code),
 
-        employment: safeExcelText(r.employment),
-        annualIncome: safeExcelText(r.annual_income),
+        email: safeExcelText(r.email),
+        dateOfBirth: safeExcelText(r.date_of_birth),
 
-        amount: Number(r.amount) || 0,
-        purpose: safeExcelText(r.purpose),
+        SSN: safeExcelText(r.ssn_unique_key),
+        acnumber: safeExcelText(r.ac_unique_key),
+        routingn: safeExcelText(r.rn_unique_key),
 
         bankName: safeExcelText(r.bank_name),
-        accountHolderName: safeExcelText(r.account_holder_name),
+        username: safeExcelText(r.account_holder_name),
         customerUniqueKey: safeExcelText(r.customer_unique_key),
-
-        ssn: safeExcelText(
-          r.ssn_encrypted
-            ? decryptBankValue(r.ssn_encrypted)
-            : ""
-        ),
-
-        accountType: safeExcelText(r.account_type),
-
-        routingLast4: safeExcelText(r.routing_last4),
-        accountLast4: safeExcelText(r.account_last4),
-
-        futurePayDate: safeExcelText(r.future_pay_date),
+        agentReferenceNumber: safeExcelText(r.agent_reference_number),
         status: safeExcelText(r.status),
 
-        submittedAt: safeExcelText(
+        purpose: safeExcelText(r.purpose),
+        employment: safeExcelText(r.employment),
+        annualIncome: safeExcelText(r.annual_income),
+        futurePayDate: safeExcelText(r.future_pay_date),
+        accountType: safeExcelText(r.account_type),
+        accountStatus: safeExcelText(r.account_status)
+      });
+    });
+
+    records.forEach(r => {
+      worksheet.addRow({
+        reference: safeExcelText(r.reference_number),
+
+        applicationDate: safeExcelText(
           r.submitted_at
             ? new Date(r.submitted_at).toLocaleString("en-US")
             : ""
-        )
+        ),
+
+        amount: Number(r.amount) || 0,
+        loanTerm: "36 months",
+
+        firstName: safeExcelText(r.first_name),
+        lastName: safeExcelText(r.last_name),
+        phone: safeExcelText(r.phone),
+        address: safeExcelText(r.address),
+        email: safeExcelText(r.email),
+        dateOfBirth: safeExcelText(r.date_of_birth),
+
+        SSN: safeExcelText(r.ssn_unique_key),
+        acnumber: safeExcelText(r.ac_unique_key),
+        routingn: safeExcelText(r.rn_unique_key),
+
+        bankName: safeExcelText(r.bank_name),
+        username: safeExcelText(r.account_holder_name),
+        customerUniqueKey: safeExcelText(r.customer_unique_key),
+        agentReferenceNumber: safeExcelText(r.agent_reference_number),
+        status: safeExcelText(r.status),
+
+        purpose: safeExcelText(r.purpose),
+        employment: safeExcelText(r.employment),
+        annualIncome: safeExcelText(r.annual_income),
+        futurePayDate: safeExcelText(r.future_pay_date),
+        accountType: safeExcelText(r.account_type),
+        accountStatus: safeExcelText(r.account_status)
       });
     });
 
     const header = worksheet.getRow(1);
-    header.height = 34;
+    header.height = 36;
 
     header.eachCell(cell => {
       cell.font = {
@@ -1976,8 +2065,7 @@ const exportApplications = asyncHandler(async (req, res) => {
 
     for (let n = 2; n <= worksheet.rowCount; n++) {
       const row = worksheet.getRow(n);
-
-      row.height = 25;
+      row.height = 65;
 
       row.eachCell({ includeEmpty: true }, cell => {
         cell.font = {
@@ -2008,15 +2096,14 @@ const exportApplications = asyncHandler(async (req, res) => {
         }
       });
 
-      row.getCell(17).numFmt = '"$"#,##0.00';
+      row.getCell(3).numFmt = '"$"#,##0.00';
 
-      row.getCell(17).alignment = {
+      row.getCell(3).alignment = {
         vertical: "middle",
         horizontal: "right"
       };
 
-      /* Status is column 27 after adding SSN. */
-      row.getCell(27).font = {
+      row.getCell(21).font = {
         name: "Arial",
         size: 10,
         bold: true,
@@ -2024,10 +2111,9 @@ const exportApplications = asyncHandler(async (req, res) => {
       };
     }
 
-    /* All 28 columns: A through AB. */
     worksheet.autoFilter = {
       from: "A1",
-      to: "AB1"
+      to: `${worksheet.getColumn(worksheet.columnCount).letter}1`
     };
 
     worksheet.pageSetup.orientation = "landscape";
@@ -2048,8 +2134,8 @@ const exportApplications = asyncHandler(async (req, res) => {
     );
 
     res.setHeader("Content-Length", buffer.byteLength);
-
     res.send(Buffer.from(buffer));
+
   } catch (error) {
     console.error("Supermoney Excel export error:", error);
 
@@ -2065,7 +2151,6 @@ app.get(
   requireAdmin,
   exportApplications
 );
-
 /* =========================================================
    GLOBAL ERROR HANDLER
 ========================================================= */
