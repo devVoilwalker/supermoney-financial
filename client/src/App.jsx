@@ -266,14 +266,7 @@ function Home({ customer, onLogout }) {
                       <span className="aven-preview-status">FEATURE</span>
                     </div>
 
-                    <div className="aven-preview-brand">
-                      <img
-                        src="/images/supermoney-logo.png"
-                        alt="Supermoney Finance logo"
-                        className="smf-feature-logo"
-                      />
-                      <Brand />
-                    </div>
+                    
 
                     <div className="aven-interest-feature">
                       <span>ILLUSTRATIVE CALCULATOR FEATURE</span>
