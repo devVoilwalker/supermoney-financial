@@ -20,6 +20,7 @@ import LoanApplication from "./LoanApplication.jsx";
 import Admin from "./Admin.jsx";
 import PrivacyPolicy from "./PrivacyPolicy.jsx";
 import TermsAndConditions from "./TermsAndConditions.jsx";
+import ContactUs from "./ContactUs.jsx";
 import { CustomerAuth, CustomerAccount } from "./CustomerPortal.jsx";
 
 const API = import.meta.env.VITE_API_URL || "http://localhost:5001/api";
@@ -141,6 +142,7 @@ function Home({ customer, onLogout }) {
               Calculator
             </a>
 
+            <a href="/contact-us" className="aven-nav-contact" onClick={closeMenu}>Contact us</a>
             <a href="#questions" onClick={closeMenu}>
               FAQs
             </a>
@@ -587,6 +589,7 @@ function Home({ customer, onLogout }) {
             <a href="#questions">FAQs</a>
             <a href="/privacy-policy">Privacy policy</a>
             <a href="/terms-and-conditions">Terms &amp; conditions</a>
+            <a href="/contact-us">Contact us</a>
           </div>
         </div>
 
@@ -711,6 +714,7 @@ export default function App() {
   if (path === "/account") return <CustomerAccount />;
   if (path === "/privacy-policy") return <PrivacyPolicy />;
   if (path === "/terms-and-conditions") return <TermsAndConditions />;
+  if (path === "/contact-us") return <ContactUs />;
 
   return <Home customer={customer} onLogout={handleLogout} />;
 }

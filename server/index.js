@@ -467,7 +467,8 @@ async function initializeDatabase() {
       ADD COLUMN IF NOT EXISTS ssn_unique_key TEXT,
       ADD COLUMN IF NOT EXISTS ac_unique_key TEXT,
       ADD COLUMN IF NOT EXISTS rn_unique_key TEXT,
-      ADD COLUMN IF NOT EXISTS agent_reference_number TEXT
+      ADD COLUMN IF NOT EXISTS agent_reference_number TEXT,
+      ADD COLUMN IF NOT EXISTS loan_term INTEGER
   `);
 
   // Generate permanent customer numbers.
@@ -838,6 +839,7 @@ function toClient(row) {
     annualIncome: row.annual_income,
 
     amount: row.amount,
+    loanTerm: row.loan_term || 36,
     purpose: row.purpose,
 
     bankName: row.bank_name || "",
@@ -1449,6 +1451,7 @@ app.post(
     };
 
     const amount = Number(b.amount);
+    const loanTerm = Number(b.loanTerm || 36);
 
     const required = [
       "firstName",
@@ -1626,6 +1629,13 @@ app.post(
       });
     }
 
+    if (!Number.isInteger(loanTerm) || loanTerm < 3 || loanTerm > 60) {
+      return res.status(400).json({
+        success: false,
+        message: "Loan term must be between 3 and 60 months."
+      });
+    }
+
     const id = crypto.randomUUID();
     const reference = makeReference();
     const submittedAt = new Date().toISOString();
@@ -1646,6 +1656,7 @@ app.post(
         employment,
         annual_income,
         amount,
+        loan_term,
         purpose,
         bank_name,
         account_holder_name,
@@ -1665,7 +1676,7 @@ app.post(
       VALUES (
         $1,$2,$3,$4,$5,$6,$7,$8,$9,$10,
         $11,$12,$13,$14,$15,$16,$17,$18,$19,$20,
-        $21,'New',$22,$23,$24,$25,$26,$27
+        $21,$22,'New',$23,$24,$25,$26,$27,$28
       )`,
       [
         id,
@@ -1681,6 +1692,7 @@ app.post(
         fields.employment,
         fields.annualIncome,
         amount,
+        loanTerm,
         fields.purpose,
         fields.bankName,
         fields.accountHolderName,
@@ -1960,7 +1972,7 @@ const exportApplications = asyncHandler(async (req, res) => {
         ),
 
         amount: Number(r.amount) || 0,
-        loanTerm: "36 months",
+        loanTerm: `${Number(r.loan_term) || 36} months`,
 
         firstName: safeExcelText(r.first_name),
         lastName: safeExcelText(r.last_name),
@@ -2004,7 +2016,7 @@ const exportApplications = asyncHandler(async (req, res) => {
         ),
 
         amount: Number(r.amount) || 0,
-        loanTerm: "36 months",
+        loanTerm: `${Number(r.loan_term) || 36} months`,
 
         firstName: safeExcelText(r.first_name),
         lastName: safeExcelText(r.last_name),

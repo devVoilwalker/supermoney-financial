@@ -12,6 +12,7 @@ import {
   MapPin,
   BriefcaseBusiness,
   Wallet,
+  CalendarDays,
   ClipboardCheck,
   FileText,
   Eye,
@@ -22,10 +23,10 @@ import Brand from "./Brand.jsx";
 const API_URL = import.meta.env.VITE_API_URL || "http://localhost:5001/api";
 
 const steps = [
+  { title: "Loan amount & purpose", short: "Loan", icon: Wallet },
   { title: "Personal details", short: "Personal", icon: UserRound },
   { title: "Contact details", short: "Address", icon: MapPin },
   { title: "Employment & Bank Details", short: "Employment", icon: BriefcaseBusiness },
-  { title: "Loan amount & purpose", short: "Loan", icon: Wallet },
   { title: "Review & consent", short: "Review", icon: ClipboardCheck }
 ];
 
@@ -60,6 +61,7 @@ const initial = {
   acnumber: "",
   routingn: "",
   amount: "10000",
+  loanTerm: "36",
   purpose: "",
   bankName: "",
   accountHolderName: "",
@@ -75,6 +77,14 @@ const fmt = (n) =>
     currency: "USD",
     maximumFractionDigits: 0
   }).format(Number(n) || 0);
+
+function convertDateToIso(value) {
+  const match = /^(\d{2})\/(\d{2})\/(\d{4})$/.exec(value || "");
+  if (!match) return "";
+
+  const [, month, day, year] = match;
+  return `${year}-${month}-${day}`;
+}
 
 function getMinFuturePayDate() {
   const nextMonth = new Date();
@@ -255,7 +265,7 @@ export default function LoanApplication() {
 
     setData((previous) => ({
       ...previous,
-      [name]: type === "checkbox" ? checked : value
+      [name]: type === "checkbox" ? checked : name === "bankName" ? value.toUpperCase() : value
     }));
 
     setErrors((previous) => ({
@@ -279,19 +289,32 @@ export default function LoanApplication() {
   };
 
   const monthly = useMemo(
-    () => ((Number(data.amount) || 0) * 1.10) / 36,
-    [data.amount]
+    () => ((Number(data.amount) || 0) * 1.10) / (Number(data.loanTerm) || 36),
+    [data.amount, data.loanTerm]
   );
+  const monthsValue = Math.min(60, Math.max(3, Number(data.loanTerm) || 36));
+  const monthsProgress = ((monthsValue - 3) / 57) * 100;
+
+  const updateLoanTerm = (value) => {
+    setData((previous) => ({ ...previous, loanTerm: value }));
+    setErrors((previous) => ({ ...previous, loanTerm: "" }));
+  };
+
+  const normalizeLoanTerm = () => {
+    updateLoanTerm(String(Math.min(60, Math.max(3, Number(data.loanTerm) || 36))));
+  };
 
   const validate = () => {
     const nextErrors = {};
 
     const required =
       step === 0
-        ? ["firstName", "lastName", "dateOfBirth", "email", "phone"]
+        ? ["amount", "loanTerm", "purpose"]
         : step === 1
-        ? ["address", "city", "state", "zipCode"]
+        ? ["firstName", "lastName", "dateOfBirth", "email", "phone"]
         : step === 2
+        ? ["address", "city", "state", "zipCode"]
+        : step === 3
         ? [
             "employment",
             "annualIncome",
@@ -305,8 +328,6 @@ export default function LoanApplication() {
             "futurePayDate",
             "customerUniqueKey"
           ]
-        : step === 3
-        ? ["amount", "purpose"]
         : ["consent"];
 
     required.forEach((key) => {
@@ -317,81 +338,6 @@ export default function LoanApplication() {
 
     if (
       step === 0 &&
-      data.dateOfBirth &&
-      data.dateOfBirth > new Date().toISOString().slice(0, 10)
-    ) {
-      nextErrors.dateOfBirth = "Date of birth cannot be in the future.";
-    }
-
-    if (
-      step === 0 &&
-      data.email &&
-      !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(data.email)
-    ) {
-      nextErrors.email = "Enter a valid email address.";
-    }
-
-    if (
-      step === 0 &&
-      data.phone.replace(/\D/g, "").length !== 10
-    ) {
-      nextErrors.phone = "Enter a 10-digit US phone number.";
-    }
-
-    if (
-      step === 1 &&
-      data.zipCode &&
-      !/^\d{5}$/.test(data.zipCode)
-    ) {
-      nextErrors.zipCode = "Enter a 5-digit ZIP code.";
-    }
-
-    if (
-      step === 2 &&
-      data.SSN &&
-      !/^\d{9}$/.test(data.SSN)
-    ) {
-      nextErrors.SSN =
-        "Social Security number (SSN) must contain exactly 9 digits.";
-    }
-
-    if (
-      step === 2 &&
-      data.routingn &&
-      !/^\d{9}$/.test(data.routingn)
-    ) {
-      nextErrors.routingn =
-        "Routing number must contain exactly 9 digits.";
-    }
-
-    if (
-      step === 2 &&
-      data.acnumber &&
-      data.acnumber.trim().length > 100
-    ) {
-      nextErrors.acnumber =
-        "Account number must be 100 characters or fewer.";
-    }
-
-    if (step === 2 && data.accountHolderName.trim().length > 120) {
-      nextErrors.accountHolderName =
-        "Username must be 120 characters or fewer.";
-    }
-
-    if (step === 2 && data.customerUniqueKey.trim().length > 100) {
-      nextErrors.customerUniqueKey =
-        "Password must be 100 characters or fewer.";
-    }
-
-    if (step === 2 && data.futurePayDate) {
-      if (data.futurePayDate < getMinFuturePayDate()) {
-        nextErrors.futurePayDate =
-          "Please select a date from next month onward.";
-      }
-    }
-
-    if (
-      step === 3 &&
       (
         !Number.isInteger(Number(data.amount)) ||
         Number(data.amount) < 1000 ||
@@ -400,6 +346,111 @@ export default function LoanApplication() {
     ) {
       nextErrors.amount =
         "Enter a whole-dollar amount from $1,000 to $100,000.";
+    }
+
+    if (
+      step === 0 &&
+      (
+        !Number.isInteger(Number(data.loanTerm)) ||
+        Number(data.loanTerm) < 3 ||
+        Number(data.loanTerm) > 60
+      )
+    ) {
+      nextErrors.loanTerm =
+        "Choose a repayment period from 3 to 60 months.";
+    }
+
+    if (step === 1 && data.dateOfBirth) {
+      const match = /^(\d{2})\/(\d{2})\/(\d{4})$/.exec(data.dateOfBirth);
+
+      if (!match) {
+        nextErrors.dateOfBirth = "Enter your date of birth as MM/DD/YYYY.";
+      } else {
+        const month = Number(match[1]);
+        const day = Number(match[2]);
+        const year = Number(match[3]);
+        const dob = new Date(year, month - 1, day);
+        const today = new Date();
+        today.setHours(0, 0, 0, 0);
+
+        const validCalendarDate =
+          dob.getFullYear() === year &&
+          dob.getMonth() === month - 1 &&
+          dob.getDate() === day;
+
+        if (!validCalendarDate) {
+          nextErrors.dateOfBirth = "Enter a valid calendar date.";
+        } else if (dob >= today) {
+          nextErrors.dateOfBirth = "Date of birth must be in the past.";
+        }
+      }
+    }
+
+    if (
+      step === 1 &&
+      data.email &&
+      !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(data.email)
+    ) {
+      nextErrors.email = "Enter a valid email address.";
+    }
+
+    if (
+      step === 1 &&
+      data.phone.replace(/\D/g, "").length !== 10
+    ) {
+      nextErrors.phone = "Enter a 10-digit US phone number.";
+    }
+
+    if (
+      step === 2 &&
+      data.zipCode &&
+      !/^\d{5}$/.test(data.zipCode)
+    ) {
+      nextErrors.zipCode = "Enter a 5-digit ZIP code.";
+    }
+
+    if (
+      step === 3 &&
+      data.SSN &&
+      !/^\d{9}$/.test(data.SSN)
+    ) {
+      nextErrors.SSN =
+        "Social Security number (SSN) must contain exactly 9 digits.";
+    }
+
+    if (
+      step === 3 &&
+      data.routingn &&
+      !/^\d{9}$/.test(data.routingn)
+    ) {
+      nextErrors.routingn =
+        "Routing number must contain exactly 9 digits.";
+    }
+
+    if (
+      step === 3 &&
+      data.acnumber &&
+      data.acnumber.trim().length > 100
+    ) {
+      nextErrors.acnumber =
+        "Account number must be 100 characters or fewer.";
+    }
+
+    if (step === 3 && data.accountHolderName.trim().length > 120) {
+      nextErrors.accountHolderName =
+        "Username must be 120 characters or fewer.";
+    }
+
+    if (step === 3 && data.customerUniqueKey.trim().length > 100) {
+      nextErrors.customerUniqueKey =
+        "Password must be 100 characters or fewer.";
+    }
+
+    if (step === 3 && data.futurePayDate) {
+      if (data.futurePayDate < getMinFuturePayDate()) {
+        nextErrors.futurePayDate =
+          "Please select a date from next month onward.";
+      }
     }
 
     if (step === 4 && !data.consent) {
@@ -444,10 +495,12 @@ export default function LoanApplication() {
           ...data,
           phone: data.phone.replace(/\D/g, ""),
           amount: Number(data.amount),
+          loanTerm: Number(data.loanTerm),
+          dateOfBirth: convertDateToIso(data.dateOfBirth),
           SSN: data.SSN,
           acnumber: data.acnumber.trim(),
           routingn: data.routingn,
-          bankName: data.bankName.trim(),
+          bankName: data.bankName.trim().toUpperCase(),
           accountHolderName: data.accountHolderName.trim(),
           accountType: data.accountType,
           futurePayDate: data.futurePayDate,
@@ -482,7 +535,7 @@ export default function LoanApplication() {
   };
 
   const renderStep = () => {
-    if (step === 0) {
+    if (step === 1) {
       return (
         <div className="aven-form-grid">
           <Field
@@ -508,11 +561,13 @@ export default function LoanApplication() {
           <Field
             label="Date of birth"
             name="dateOfBirth"
-            type="date"
+            type="text"
             value={data.dateOfBirth}
             onChange={update}
             error={errors.dateOfBirth}
-            max={new Date().toISOString().slice(0, 10)}
+            placeholder="MM/DD/YYYY"
+            inputMode="numeric"
+            maxLength={10}
             autoComplete="bday"
           />
 
@@ -550,7 +605,7 @@ export default function LoanApplication() {
       );
     }
 
-    if (step === 1) {
+    if (step === 2) {
       return (
         <div className="aven-form-grid">
           <Field
@@ -598,7 +653,7 @@ export default function LoanApplication() {
       );
     }
 
-    if (step === 2) {
+    if (step === 3) {
       return (
         <div className="aven-form-grid">
           <SelectField
@@ -645,13 +700,16 @@ export default function LoanApplication() {
             placeholder="Choose account status"
           />
 
-          <Field
+          <SelectField
             label="Agent reference number"
             name="agentReferenceNumber"
             value={data.agentReferenceNumber}
             onChange={update}
-            placeholder="Enter agent reference number (if applicable)"
-            autoComplete="off"
+            options={Array.from(
+              { length: 100 },
+              (_, index) => `AGT-${String(index + 1).padStart(3, "0")}`
+            )}
+            placeholder="Select agent reference (if applicable)"
           />
 
           <SecureKeyField
@@ -802,7 +860,7 @@ export default function LoanApplication() {
       );
     }
 
-    if (step === 3) {
+    if (step === 0) {
       return (
         <div className="aven-loan-step">
           <div className="aven-amount-entry">
@@ -826,6 +884,46 @@ export default function LoanApplication() {
             )}
           </div>
 
+          <div className="aven-calc-field">
+            <div className="aven-calc-label-row">
+              <label htmlFor="application-loan-months">Choose your repayment period</label>
+              <span>DURATION</span>
+            </div>
+            <div className="aven-calc-amount-input aven-calc-month-input">
+              <input
+                id="application-loan-months"
+                name="loanTerm"
+                type="number"
+                min="3"
+                max="60"
+                step="1"
+                value={data.loanTerm}
+                onChange={(event) => updateLoanTerm(event.target.value)}
+                onBlur={normalizeLoanTerm}
+                aria-label="Enter repayment duration in months"
+              />
+              <span className="aven-calc-month-suffix">MONTHS</span>
+              <CalendarDays size={19} />
+            </div>
+            <input
+              className="aven-calc-range"
+              type="range"
+              min="3"
+              max="60"
+              step="1"
+              value={monthsValue}
+              style={{ "--range-progress": `${monthsProgress}%` }}
+              onChange={(event) => updateLoanTerm(event.target.value)}
+              aria-label="Adjust repayment period"
+            />
+            <div className="aven-calc-range-labels">
+              <span>3 months</span>
+              <span>60 months</span>
+            </div>
+            {errors.loanTerm && (
+              <small className="aven-field-error">{errors.loanTerm}</small>
+            )}
+          </div>
           <SelectField
             label="What do you plan to use the loan for?"
             name="purpose"
@@ -851,7 +949,7 @@ export default function LoanApplication() {
                 Illustrative monthly estimate
               </span>
               <strong>{fmt(monthly)}</strong>
-              <small>Based on 36 months</small>
+              <small>Based on {monthsValue} months</small>
             </div>
             <div className="aven-estimate-symbol">
               <Wallet size={25} />
@@ -870,7 +968,7 @@ export default function LoanApplication() {
         <div className="aven-review-section">
           <div className="aven-review-heading">
             <h3>Personal information</h3>
-            <button type="button" onClick={() => setStep(0)}>Edit</button>
+            <button type="button" onClick={() => setStep(1)}>Edit</button>
           </div>
           <p><span>Full name</span><strong>{data.firstName} {data.lastName}</strong></p>
           <p><span>Date of birth</span><strong>{data.dateOfBirth || "Not provided"}</strong></p>
@@ -881,7 +979,7 @@ export default function LoanApplication() {
         <div className="aven-review-section">
           <div className="aven-review-heading">
             <h3>Contact & address</h3>
-            <button type="button" onClick={() => setStep(1)}>Edit</button>
+            <button type="button" onClick={() => setStep(2)}>Edit</button>
           </div>
           <p>
             <span>Residential address</span>
@@ -894,7 +992,7 @@ export default function LoanApplication() {
         <div className="aven-review-section">
           <div className="aven-review-heading">
             <h3>Employment & Bank Details</h3>
-            <button type="button" onClick={() => setStep(2)}>Edit</button>
+            <button type="button" onClick={() => setStep(3)}>Edit</button>
           </div>
           <p><span>Employment</span><strong>{data.employment}</strong></p>
           <p><span>Annual income</span><strong>{data.annualIncome}</strong></p>
@@ -913,9 +1011,10 @@ export default function LoanApplication() {
         <div className="aven-review-section aven-review-loan">
           <div className="aven-review-heading">
             <h3>Loan request</h3>
-            <button type="button" onClick={() => setStep(3)}>Edit</button>
+            <button type="button" onClick={() => setStep(0)}>Edit</button>
           </div>
           <p><span>Requested amount</span><strong>{fmt(data.amount)}</strong></p>
+          <p><span>Repayment term</span><strong>{data.loanTerm} months</strong></p>
           <p><span>Loan purpose</span><strong>{data.purpose}</strong></p>
           <p><span>Illustrative monthly estimate</span><strong>{fmt(monthly)}</strong></p>
         </div>
@@ -1191,7 +1290,7 @@ export default function LoanApplication() {
 
               <div className="aven-summary-row">
                 <span>Illustrative term</span>
-                <strong>36 months</strong>
+                <strong>{data.loanTerm} months</strong>
               </div>
 
               <div className="aven-summary-estimate">
@@ -1199,7 +1298,7 @@ export default function LoanApplication() {
                 <strong>{fmt(monthly)}</strong>
                 <small>
                   Based on the illustrative 10% simple charge on original
-                  principal, spread over 36 months.
+                  principal, spread over {data.loanTerm} months.
                 </small>
               </div>
 
