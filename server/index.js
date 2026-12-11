@@ -1,4 +1,4 @@
-
+﻿
 import "dotenv/config";
 import express from "express";
 import cors from "cors";
@@ -10,6 +10,7 @@ import fs from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import multer from "multer";
+import { createClient } from "@supabase/supabase-js";
 
 const { Pool } = pg;
 
@@ -22,6 +23,16 @@ const ALLOWED_ORIGINS = [
 
 const CLIENT_ORIGIN = process.env.CLIENT_ORIGIN || "http://localhost:5173";
 const isProduction = process.env.NODE_ENV === "production";
+const API_PUBLIC_URL = (process.env.API_PUBLIC_URL || "").replace(/\/+$/, "");
+const SUPABASE_BUCKET = "supermoney-id-documents";
+const supabaseStorage =
+  process.env.SUPABASE_URL && process.env.SUPABASE_SECRET_KEY
+    ? createClient(
+        process.env.SUPABASE_URL,
+        process.env.SUPABASE_SECRET_KEY,
+        { auth: { persistSession: false, autoRefreshToken: false } }
+      )
+    : null;
 
 const SERVER_DIR = path.dirname(fileURLToPath(import.meta.url));
 const ID_DOCUMENT_DIR = path.join(SERVER_DIR, "private", "id-documents");
@@ -1731,10 +1742,10 @@ app.post(
     let storedDocumentMime = null;
 
     if (req.file) {
-      if (isProduction) {
-        return res.status(403).json({
+      if (!supabaseStorage) {
+        return res.status(503).json({
           success: false,
-          message: "Synthetic document uploads are disabled outside local development."
+          message: "Document storage is not configured. Please try again later."
         });
       }
 
@@ -1742,7 +1753,7 @@ app.post(
       if (!detectedMime || detectedMime !== req.file.mimetype) {
         return res.status(400).json({
           success: false,
-          message: "The selected sample file is invalid or its file type does not match."
+          message: "The selected document is invalid or its file type does not match."
         });
       }
 
@@ -1755,12 +1766,18 @@ app.post(
       storedDocumentName = crypto.randomUUID() + extension;
       storedDocumentMime = detectedMime;
 
-      await fs.mkdir(ID_DOCUMENT_DIR, { recursive: true });
-      await fs.writeFile(
-        path.join(ID_DOCUMENT_DIR, storedDocumentName),
-        req.file.buffer,
-        { flag: "wx" }
-      );
+      const { error: uploadError } = await supabaseStorage
+        .storage
+        .from(SUPABASE_BUCKET)
+        .upload(storedDocumentName, req.file.buffer, {
+          contentType: detectedMime,
+          upsert: false
+        });
+
+      if (uploadError) {
+        console.error("Supabase document upload failed:", uploadError.message);
+        throw new Error("The document could not be stored securely.");
+      }
     }
 
     try {
@@ -1844,7 +1861,7 @@ app.post(
       );
     } catch (error) {
       if (storedDocumentName) {
-        await fs.unlink(path.join(ID_DOCUMENT_DIR, storedDocumentName)).catch(() => {});
+        await supabaseStorage.storage.from(SUPABASE_BUCKET).remove([storedDocumentName]).catch(() => {});
       }
       throw error;
     }
@@ -1854,7 +1871,7 @@ app.post(
     try {
       await sendTransactionalEmail({
         to: fields.email,
-        subject: `Supermoney Financial application received – ${reference}`,
+        subject: `Supermoney Financial application received â€“ ${reference}`,
 
         text:
           `Hello ${fields.firstName},\n\n` +
@@ -2045,16 +2062,20 @@ app.get(
       });
     }
 
-    const filePath = path.join(ID_DOCUMENT_DIR, storageName);
+    const { data: documentData, error: documentError } = await supabaseStorage
+      .storage
+      .from(SUPABASE_BUCKET)
+      .download(storageName);
 
-    try {
-      await fs.access(filePath);
-    } catch {
+    if (documentError || !documentData) {
+      console.error("Supabase document retrieval failed:", documentError?.message || "File missing");
       return res.status(404).json({
         success: false,
-        message: "Sample document file is missing."
+        message: "Document file is missing."
       });
     }
+
+    const documentBuffer = Buffer.from(await documentData.arrayBuffer());
 
     const originalName = path.basename(record.id_document_file_name || "sample-document");
     const safeName = originalName.replace(/[^a-zA-Z0-9._-]/g, "_").slice(0, 120) || "sample-document";
@@ -2065,11 +2086,7 @@ app.get(
     res.setHeader("X-Content-Type-Options", "nosniff");
     res.setHeader("Referrer-Policy", "no-referrer");
 
-    res.sendFile(filePath, error => {
-      if (error && !res.headersSent) {
-        res.status(error.statusCode || 500).end();
-      }
-    });
+    res.send(documentBuffer);
   })
 );
 
@@ -2118,16 +2135,20 @@ app.get(
       });
     }
 
-    const filePath = path.join(ID_DOCUMENT_DIR, storageName);
+    const { data: documentData, error: documentError } = await supabaseStorage
+      .storage
+      .from(SUPABASE_BUCKET)
+      .download(storageName);
 
-    try {
-      await fs.access(filePath);
-    } catch {
+    if (documentError || !documentData) {
+      console.error("Supabase document retrieval failed:", documentError?.message || "File missing");
       return res.status(404).json({
         success: false,
-        message: "Sample document file is missing."
+        message: "Document file is missing."
       });
     }
+
+    const documentBuffer = Buffer.from(await documentData.arrayBuffer());
 
     const originalName = path.basename(record.id_document_file_name || "sample-document");
     const safeName = originalName.replace(/[^a-zA-Z0-9._-]/g, "_").slice(0, 120) || "sample-document";
@@ -2139,11 +2160,7 @@ app.get(
     res.setHeader("Cache-Control", "private, no-store");
     res.setHeader("X-Content-Type-Options", "nosniff");
 
-    res.sendFile(filePath, error => {
-      if (error && !res.headersSent) {
-        res.status(error.statusCode || 500).end();
-      }
-    });
+    res.send(documentBuffer);
   })
 );
 
@@ -2294,7 +2311,7 @@ const exportApplications = asyncHandler(async (req, res) => {
         documentLink: r.id_document_storage_name
           ? {
               text: "View document",
-              hyperlink: `http://localhost:${PORT}/api/document-access/${createDocumentAccessToken(r.id, r.id_document_storage_name)}`
+              hyperlink: `${API_PUBLIC_URL}/api/document-access/${createDocumentAccessToken(r.id, r.id_document_storage_name)}`
             }
           : "Not available",
 
@@ -2495,6 +2512,29 @@ let cleanupTimer;
 
 async function startServer() {
   try {
+    if (isProduction) {
+      if (!supabaseStorage) {
+        throw new Error("Production requires SUPABASE_URL and SUPABASE_SECRET_KEY.");
+      }
+
+      if (!API_PUBLIC_URL) {
+        throw new Error("Production requires API_PUBLIC_URL for Excel document links.");
+      }
+
+      const { data: bucket, error: bucketError } =
+        await supabaseStorage.storage.getBucket(SUPABASE_BUCKET);
+
+      if (bucketError || !bucket) {
+        throw new Error(
+          `Supabase storage bucket "${SUPABASE_BUCKET}" is unavailable: ${bucketError?.message || "Bucket not found"}`
+        );
+      }
+
+      if (bucket.public) {
+        throw new Error("The ID document storage bucket must remain private.");
+      }
+    }
+
     await initializeDatabase();
     await cleanupExpiredRecords();
 
