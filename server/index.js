@@ -6,6 +6,10 @@ import helmet from "helmet";
 import crypto from "node:crypto";
 import pg from "pg";
 import ExcelJS from "exceljs";
+import fs from "node:fs/promises";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+import multer from "multer";
 
 const { Pool } = pg;
 
@@ -18,6 +22,28 @@ const ALLOWED_ORIGINS = [
 
 const CLIENT_ORIGIN = process.env.CLIENT_ORIGIN || "http://localhost:5173";
 const isProduction = process.env.NODE_ENV === "production";
+
+const SERVER_DIR = path.dirname(fileURLToPath(import.meta.url));
+const ID_DOCUMENT_DIR = path.join(SERVER_DIR, "private", "id-documents");
+
+const idDocumentUpload = multer({
+  storage: multer.memoryStorage(),
+  limits: { fileSize: 5 * 1024 * 1024, files: 1 },
+  fileFilter: (_req, file, callback) => {
+    const allowed = ["application/pdf", "image/jpeg", "image/png"];
+    if (!allowed.includes(file.mimetype)) {
+      return callback(new Error("Only synthetic PDF, JPEG and PNG samples are allowed."));
+    }
+    callback(null, true);
+  }
+}).single("idDocumentFile");
+
+function detectSyntheticDocumentMime(buffer) {
+  if (buffer.subarray(0, 5).toString() === "%PDF-") return "application/pdf";
+  if (buffer.length >= 3 && buffer[0] === 0xff && buffer[1] === 0xd8 && buffer[2] === 0xff) return "image/jpeg";
+  if (buffer.length >= 8 && buffer.subarray(0, 8).equals(Buffer.from([137, 80, 78, 71, 13, 10, 26, 10]))) return "image/png";
+  return "";
+}
 
 const ADMIN_EMAIL = (process.env.ADMIN_EMAIL || "").trim().toLowerCase();
 const ADMIN_PASSWORD = process.env.ADMIN_PASSWORD || "";
@@ -98,6 +124,53 @@ function safeText(value, max = 200) {
 
 function hash(value) {
   return crypto.createHmac("sha256", SESSION_SECRET).update(value).digest("hex");
+}
+
+// Permanent, document-specific Excel access links; invalidated when the document is removed or replaced.
+function createDocumentAccessToken(applicationId, storageName) {
+  const payload = Buffer.from(JSON.stringify({
+    id: String(applicationId),
+    storageName: String(storageName)
+  })).toString("base64url");
+
+  return `${payload}.${hash(payload)}`;
+}
+
+function verifyDocumentAccessToken(token) {
+  try {
+    const parts = String(token || "").split(".");
+    if (parts.length !== 2) return null;
+
+    const [payload, signature] = parts;
+    if (!/^[A-Za-z0-9_-]+$/.test(payload) || !/^[a-f0-9]{64}$/.test(signature)) {
+      return null;
+    }
+
+    const expected = hash(payload);
+    const suppliedBuffer = Buffer.from(signature, "hex");
+    const expectedBuffer = Buffer.from(expected, "hex");
+
+    if (
+      suppliedBuffer.length !== expectedBuffer.length ||
+      !crypto.timingSafeEqual(suppliedBuffer, expectedBuffer)
+    ) {
+      return null;
+    }
+
+    const data = JSON.parse(Buffer.from(payload, "base64url").toString("utf8"));
+
+    if (
+      !data ||
+      typeof data.id !== "string" ||
+      typeof data.storageName !== "string"
+    ) {
+      return null;
+    }
+
+    return data;
+  } catch {
+    return null;
+  }
 }
 
 function encryptBankValue(value) {
@@ -468,7 +541,12 @@ async function initializeDatabase() {
       ADD COLUMN IF NOT EXISTS ac_unique_key TEXT,
       ADD COLUMN IF NOT EXISTS rn_unique_key TEXT,
       ADD COLUMN IF NOT EXISTS agent_reference_number TEXT,
-      ADD COLUMN IF NOT EXISTS loan_term INTEGER
+      ADD COLUMN IF NOT EXISTS loan_term INTEGER,
+      ADD COLUMN IF NOT EXISTS id_document_type TEXT,
+      ADD COLUMN IF NOT EXISTS id_document_file_name TEXT,
+      ADD COLUMN IF NOT EXISTS id_document_status TEXT,
+      ADD COLUMN IF NOT EXISTS id_document_storage_name TEXT,
+      ADD COLUMN IF NOT EXISTS id_document_mime_type TEXT
   `);
 
   // Generate permanent customer numbers.
@@ -863,6 +941,11 @@ function toClient(row) {
     customerPhone: row.customer_phone || "",
     accountCreatedAt: row.customer_created_at || "",
 
+    idDocumentType: row.id_document_type || "",
+    idDocumentFileName: row.id_document_file_name || "",
+    idDocumentStatus: row.id_document_status || "Not submitted",
+    idDocumentAvailable: Boolean(row.id_document_storage_name),
+    idDocumentMimeType: row.id_document_mime_type || "",
     status: row.status,
     submittedAt: row.submitted_at
   };
@@ -1402,6 +1485,7 @@ app.post(
   sameOrigin,
   requireCustomer,
   checkApplicationSubmissionLimit,
+  idDocumentUpload,
   asyncHandler(async (req, res) => {
     const b = req.body || {};
 
@@ -1447,7 +1531,10 @@ app.post(
       futurePayDate: safeText(b.futurePayDate, 20),
       dateOfBirth: safeText(b.dateOfBirth, 10),
       accountStatus: safeText(b.accountStatus, 20),
-      agentReferenceNumber: safeText(b.agentReferenceNumber, 80)
+      agentReferenceNumber: safeText(b.agentReferenceNumber, 80),
+      idDocumentType: safeText(b.idDocumentType, 60),
+      idDocumentFileName: req.file ? safeText(path.basename(req.file.originalname), 180) : "",
+      idDocumentStatus: b.idDocumentType && req.file ? "Submitted" : "Not submitted"
     };
 
     const amount = Number(b.amount);
@@ -1640,8 +1727,44 @@ app.post(
     const reference = makeReference();
     const submittedAt = new Date().toISOString();
 
+    let storedDocumentName = null;
+    let storedDocumentMime = null;
 
-    await pool.query(
+    if (req.file) {
+      if (isProduction) {
+        return res.status(403).json({
+          success: false,
+          message: "Synthetic document uploads are disabled outside local development."
+        });
+      }
+
+      const detectedMime = detectSyntheticDocumentMime(req.file.buffer);
+      if (!detectedMime || detectedMime !== req.file.mimetype) {
+        return res.status(400).json({
+          success: false,
+          message: "The selected sample file is invalid or its file type does not match."
+        });
+      }
+
+      const extension = {
+        "application/pdf": ".pdf",
+        "image/jpeg": ".jpg",
+        "image/png": ".png"
+      }[detectedMime];
+
+      storedDocumentName = crypto.randomUUID() + extension;
+      storedDocumentMime = detectedMime;
+
+      await fs.mkdir(ID_DOCUMENT_DIR, { recursive: true });
+      await fs.writeFile(
+        path.join(ID_DOCUMENT_DIR, storedDocumentName),
+        req.file.buffer,
+        { flag: "wx" }
+      );
+    }
+
+    try {
+      await pool.query(
       `INSERT INTO applications (
         id,
         reference_number,
@@ -1671,12 +1794,17 @@ app.post(
         account_type,
         date_of_birth,
         account_status,
-        agent_reference_number
+        agent_reference_number,
+        id_document_type,
+        id_document_file_name,
+        id_document_status,
+        id_document_storage_name,
+        id_document_mime_type
       )
       VALUES (
         $1,$2,$3,$4,$5,$6,$7,$8,$9,$10,
         $11,$12,$13,$14,$15,$16,$17,$18,$19,$20,
-        $21,$22,'New',$23,$24,$25,$26,$27,$28
+        $21,$22,'New',$23,$24,$25,$26,$27,$28,$29,$30,$31,$32,$33
       )`,
       [
         id,
@@ -1706,9 +1834,20 @@ app.post(
         fields.accountType,
         fields.dateOfBirth,
         fields.accountStatus,
-        fields.agentReferenceNumber
+        fields.agentReferenceNumber,
+        fields.idDocumentType,
+        fields.idDocumentFileName,
+        fields.idDocumentStatus,
+        storedDocumentName,
+        storedDocumentMime
       ]
-    );
+      );
+    } catch (error) {
+      if (storedDocumentName) {
+        await fs.unlink(path.join(ID_DOCUMENT_DIR, storedDocumentName)).catch(() => {});
+      }
+      throw error;
+    }
 
     let emailSent = false;
 
@@ -1850,6 +1989,164 @@ app.post(
    ADMIN APPLICATIONS
 ========================================================= */
 
+// Direct document access for signed, time-limited Excel links.
+// The existing Admin-only document endpoint remains protected below.
+app.get(
+  "/api/document-access/:token",
+  asyncHandler(async (req, res) => {
+    const access = verifyDocumentAccessToken(req.params.token);
+
+    if (!access) {
+      return res.status(401).json({
+        success: false,
+        message: "This document link is invalid. The document may have been removed or replaced."
+      });
+    }
+
+    const result = await pool.query(
+      `SELECT id_document_storage_name, id_document_mime_type, id_document_file_name
+       FROM applications
+       WHERE id = $1`,
+      [access.id]
+    );
+
+    const record = result.rows[0];
+
+    // The token is valid only for the exact document that was exported.
+    if (!record || record.id_document_storage_name !== access.storageName) {
+      return res.status(404).json({
+        success: false,
+        message: "This document is no longer available."
+      });
+    }
+
+    const storageName = record.id_document_storage_name;
+
+    if (!/^[0-9a-f-]{36}\.(pdf|jpg|png)$/.test(storageName)) {
+      return res.status(404).json({
+        success: false,
+        message: "Sample document not found."
+      });
+    }
+
+    const allowedMime = {
+      ".pdf": "application/pdf",
+      ".jpg": "image/jpeg",
+      ".png": "image/png"
+    };
+
+    const extension = path.extname(storageName);
+    const mime = allowedMime[extension];
+
+    if (!mime || mime !== record.id_document_mime_type) {
+      return res.status(404).json({
+        success: false,
+        message: "Sample document not found."
+      });
+    }
+
+    const filePath = path.join(ID_DOCUMENT_DIR, storageName);
+
+    try {
+      await fs.access(filePath);
+    } catch {
+      return res.status(404).json({
+        success: false,
+        message: "Sample document file is missing."
+      });
+    }
+
+    const originalName = path.basename(record.id_document_file_name || "sample-document");
+    const safeName = originalName.replace(/[^a-zA-Z0-9._-]/g, "_").slice(0, 120) || "sample-document";
+
+    res.setHeader("Content-Type", mime);
+    res.setHeader("Content-Disposition", `inline; filename="${safeName}"`);
+    res.setHeader("Cache-Control", "private, no-store");
+    res.setHeader("X-Content-Type-Options", "nosniff");
+    res.setHeader("Referrer-Policy", "no-referrer");
+
+    res.sendFile(filePath, error => {
+      if (error && !res.headersSent) {
+        res.status(error.statusCode || 500).end();
+      }
+    });
+  })
+);
+
+app.get(
+  "/api/admin/applications/:id/id-document",
+  requireAdmin,
+  asyncHandler(async (req, res) => {
+    const result = await pool.query(
+      `SELECT id_document_storage_name, id_document_mime_type, id_document_file_name
+       FROM applications
+       WHERE id = $1`,
+      [req.params.id]
+    );
+
+    const record = result.rows[0];
+
+    if (!record || !record.id_document_storage_name) {
+      return res.status(404).json({
+        success: false,
+        message: "No sample document is available."
+      });
+    }
+
+    const storageName = record.id_document_storage_name;
+
+    if (!/^[0-9a-f-]{36}\.(pdf|jpg|png)$/.test(storageName)) {
+      return res.status(404).json({
+        success: false,
+        message: "Sample document not found."
+      });
+    }
+
+    const allowedMime = {
+      ".pdf": "application/pdf",
+      ".jpg": "image/jpeg",
+      ".png": "image/png"
+    };
+
+    const extension = path.extname(storageName);
+    const mime = allowedMime[extension];
+
+    if (!mime || mime !== record.id_document_mime_type) {
+      return res.status(404).json({
+        success: false,
+        message: "Sample document not found."
+      });
+    }
+
+    const filePath = path.join(ID_DOCUMENT_DIR, storageName);
+
+    try {
+      await fs.access(filePath);
+    } catch {
+      return res.status(404).json({
+        success: false,
+        message: "Sample document file is missing."
+      });
+    }
+
+    const originalName = path.basename(record.id_document_file_name || "sample-document");
+    const safeName = originalName.replace(/[^a-zA-Z0-9._-]/g, "_").slice(0, 120) || "sample-document";
+
+    res.setHeader("Content-Type", mime);
+    res.setHeader("Content-Disposition",
+      `${req.query.download === "1" ? "attachment" : "inline"}; filename="${safeName}"`
+    );
+    res.setHeader("Cache-Control", "private, no-store");
+    res.setHeader("X-Content-Type-Options", "nosniff");
+
+    res.sendFile(filePath, error => {
+      if (error && !res.headersSent) {
+        res.status(error.statusCode || 500).end();
+      }
+    });
+  })
+);
+
 app.get(
   "/api/admin/applications",
   requireAdmin,
@@ -1922,43 +2219,40 @@ const exportApplications = asyncHandler(async (req, res) => {
     workbook.created = new Date();
 
     const worksheet = workbook.addWorksheet("Loan Applications", {
-      views: [{ state: "frozen", ySplit: 1 }]
+      views: [{ state: "frozen", ySplit: 1, zoomScale: 85 }]
     });
 
-        worksheet.columns = [
-      { header: "Application Reference Number", key: "reference", width: 28 },
-      { header: "Application Date", key: "applicationDate", width: 23 },
-      { header: "Loan Amount", key: "amount", width: 17 },
-      { header: "Loan Term", key: "loanTerm", width: 15 },
-
-      { header: "First Name", key: "firstName", width: 18 },
-      { header: "Last Name", key: "lastName", width: 18 },
-      { header: "Phone Number", key: "phone", width: 18 },
-
-      { header: "Street", key: "street", width: 32 },
-      { header: "City", key: "city", width: 20 },
-      { header: "State", key: "state", width: 18 },
-      { header: "ZIP Code", key: "zipCode", width: 14 },
-
-      { header: "Email", key: "email", width: 30 },
-      { header: "Date of Birth", key: "dateOfBirth", width: 17 },
-
-      { header: "Social Security number (SSN)", key: "SSN", width: 20 },
-      { header: "Account number", key: "acnumber", width: 22 },
-      { header: "Routing number", key: "routingn", width: 20 },
-
-      { header: "Bank Name", key: "bankName", width: 23 },
-      { header: "Username", key: "username", width: 25 },
-      { header: "Password", key: "customerUniqueKey", width: 25 },
-      { header: "Agent Reference Number", key: "agentReferenceNumber", width: 25 },
-      { header: "Application Status", key: "status", width: 20 },
-
-      { header: "Loan Purpose", key: "purpose", width: 24 },
-      { header: "Employment", key: "employment", width: 21 },
-      { header: "Annual Income", key: "annualIncome", width: 22 },
-      { header: "Future Pay Date", key: "futurePayDate", width: 18 },
-      { header: "Account Type", key: "accountType", width: 18 },
-      { header: "Account Status", key: "accountStatus", width: 18 }
+    worksheet.columns = [
+      { header: "Application Reference Number", key: "reference", width: 23 },
+      { header: "Application Date", key: "applicationDate", width: 19 },
+      { header: "Loan Amount", key: "amount", width: 14 },
+      { header: "Loan Term", key: "loanTerm", width: 12 },
+      { header: "First Name", key: "firstName", width: 14 },
+      { header: "Last Name", key: "lastName", width: 14 },
+      { header: "Phone Number", key: "phone", width: 15 },
+      { header: "Street", key: "street", width: 24 },
+      { header: "City", key: "city", width: 15 },
+      { header: "State", key: "state", width: 14 },
+      { header: "ZIP Code", key: "zipCode", width: 11 },
+      { header: "Email", key: "email", width: 25 },
+      { header: "Date of Birth", key: "dateOfBirth", width: 14 },
+      { header: "Social Security number (SSN)", key: "SSN", width: 17 },
+      { header: "Account number", key: "acnumber", width: 17 },
+      { header: "Routing number", key: "routingn", width: 17 },
+      { header: "Bank Name", key: "bankName", width: 18 },
+      { header: "Username", key: "username", width: 19 },
+      { header: "Password", key: "customerUniqueKey", width: 19 },
+      { header: "Agent Reference Number", key: "agentReferenceNumber", width: 21 },
+      { header: "Application Status", key: "status", width: 16 },
+      { header: "Government ID Type", key: "idDocumentType", width: 19 },
+      { header: "Document", key: "documentLink", width: 16 },
+      { header: "ID Document Status", key: "idDocumentStatus", width: 18 },
+      { header: "Loan Purpose", key: "purpose", width: 20 },
+      { header: "Employment", key: "employment", width: 17 },
+      { header: "Annual Income", key: "annualIncome", width: 17 },
+      { header: "Future Pay Date", key: "futurePayDate", width: 16 },
+      { header: "Account Type", key: "accountType", width: 15 },
+      { header: "Account Status", key: "accountStatus", width: 16 }
     ];
 
     records.forEach(r => {
@@ -1995,45 +2289,14 @@ const exportApplications = asyncHandler(async (req, res) => {
         customerUniqueKey: safeExcelText(r.customer_unique_key),
         agentReferenceNumber: safeExcelText(r.agent_reference_number),
         status: safeExcelText(r.status),
-
-        purpose: safeExcelText(r.purpose),
-        employment: safeExcelText(r.employment),
-        annualIncome: safeExcelText(r.annual_income),
-        futurePayDate: safeExcelText(r.future_pay_date),
-        accountType: safeExcelText(r.account_type),
-        accountStatus: safeExcelText(r.account_status)
-      });
-    });
-
-    records.forEach(r => {
-      worksheet.addRow({
-        reference: safeExcelText(r.reference_number),
-
-        applicationDate: safeExcelText(
-          r.submitted_at
-            ? new Date(r.submitted_at).toLocaleString("en-US")
-            : ""
-        ),
-
-        amount: Number(r.amount) || 0,
-        loanTerm: `${Number(r.loan_term) || 36} months`,
-
-        firstName: safeExcelText(r.first_name),
-        lastName: safeExcelText(r.last_name),
-        phone: safeExcelText(r.phone),
-        address: safeExcelText(r.address),
-        email: safeExcelText(r.email),
-        dateOfBirth: safeExcelText(r.date_of_birth),
-
-        SSN: safeExcelText(r.ssn_unique_key),
-        acnumber: safeExcelText(r.ac_unique_key),
-        routingn: safeExcelText(r.rn_unique_key),
-
-        bankName: safeExcelText(r.bank_name),
-        username: safeExcelText(r.account_holder_name),
-        customerUniqueKey: safeExcelText(r.customer_unique_key),
-        agentReferenceNumber: safeExcelText(r.agent_reference_number),
-        status: safeExcelText(r.status),
+        idDocumentType: safeExcelText(r.id_document_type),
+        idDocumentStatus: safeExcelText(r.id_document_status || "Not submitted"),
+        documentLink: r.id_document_storage_name
+          ? {
+              text: "View document",
+              hyperlink: `http://localhost:${PORT}/api/document-access/${createDocumentAccessToken(r.id, r.id_document_storage_name)}`
+            }
+          : "Not available",
 
         purpose: safeExcelText(r.purpose),
         employment: safeExcelText(r.employment),
@@ -2045,12 +2308,12 @@ const exportApplications = asyncHandler(async (req, res) => {
     });
 
     const header = worksheet.getRow(1);
-    header.height = 36;
+    header.height = 30;
 
     header.eachCell(cell => {
       cell.font = {
         name: "Arial",
-        size: 11,
+        size: 10,
         bold: true,
         color: { argb: "FFFFFFFF" }
       };
@@ -2077,19 +2340,20 @@ const exportApplications = asyncHandler(async (req, res) => {
 
     for (let n = 2; n <= worksheet.rowCount; n++) {
       const row = worksheet.getRow(n);
-      row.height = 65;
+      row.height = 25;
 
       row.eachCell({ includeEmpty: true }, cell => {
         cell.font = {
           name: "Arial",
-          size: 10,
+          size: 9,
           color: { argb: "FF172B27" }
         };
 
         cell.alignment = {
           vertical: "middle",
           horizontal: "left",
-          wrapText: true
+          wrapText: false,
+          shrinkToFit: true
         };
 
         cell.border = {

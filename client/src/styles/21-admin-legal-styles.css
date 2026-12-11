@@ -1291,3 +1291,79 @@
     font-size: 30px;
   }
 }
+
+/* Government ID metadata status */
+.id-document-submitted { color: #16803c !important; font-weight: 700; }
+.id-document-not-submitted { color: #c62828 !important; font-weight: 700; }
+
+
+/* Private synthetic sample document preview */
+.id-document-tools {
+  display: flex;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin: 18px 0 22px;
+}
+
+.id-document-preview-trigger {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  min-height: 42px;
+  padding: 10px 14px;
+  border: 1px solid #d8cbb9;
+  border-radius: 8px;
+  color: #492431;
+  background: #fffefa;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.id-document-hover-preview {
+  display: none;
+  position: absolute;
+  z-index: 30;
+  top: calc(100% + 8px);
+  left: 0;
+  width: min(420px, 80vw);
+  height: 300px;
+  padding: 8px;
+  border: 1px solid #d8cbb9;
+  border-radius: 10px;
+  background: #fffefa;
+  box-shadow: 0 12px 35px rgba(35, 22, 18, 0.2);
+}
+
+.id-document-preview-trigger:hover .id-document-hover-preview,
+.id-document-preview-trigger:focus .id-document-hover-preview,
+.id-document-preview-trigger:focus-within .id-document-hover-preview {
+  display: block;
+}
+
+.id-document-hover-preview img,
+.id-document-hover-preview iframe {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  object-fit: contain;
+}
+
+.id-document-download {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 42px;
+  padding: 10px 14px;
+  border-radius: 8px;
+  color: #fff;
+  background: #492431;
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.id-document-download:hover {
+  background: #2d1720;
+}

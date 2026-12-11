@@ -150,6 +150,35 @@ export default function Admin() {
     }
   }, [auth, date, from, to]);
 
+  // Open the application requested by an Excel document link after authentication.
+  useEffect(() => {
+    if (auth !== "in" || !apps.length) return;
+
+    const params = new URLSearchParams(window.location.search);
+    const applicationId = params.get("application");
+    if (!applicationId) return;
+
+    const match = apps.find(
+      (application) => String(application.id) === applicationId
+    );
+
+    if (!match) {
+      setError("The application linked from Excel could not be found.");
+      return;
+    }
+
+    setSelected(match);
+    params.delete("application");
+
+    const remainingQuery = params.toString();
+    const nextUrl =
+      window.location.pathname +
+      (remainingQuery ? `?${remainingQuery}` : "") +
+      window.location.hash;
+
+    window.history.replaceState({}, "", nextUrl);
+  }, [auth, apps]);
+
   const login = async (e) => {
     e.preventDefault();
 
@@ -683,6 +712,9 @@ export default function Admin() {
                 ["Customer account phone", selected.customerPhone || "—"],
                 ["Account registered", selected.accountCreatedAt ? dateFormat(selected.accountCreatedAt) : "—"],
 
+                ["Government ID Type", selected.idDocumentType || "Not provided"],
+                ["Document File Name", selected.idDocumentFileName || "Not provided"],
+                ["ID Document Status", selected.idDocumentStatus || "Not submitted"],
                 ["Applicant", `${selected.firstName || ""} ${selected.lastName || ""}`.trim()],
                 ["Email", selected.email],
                 ["Phone", selected.phone],
@@ -707,8 +739,9 @@ export default function Admin() {
                 ["Routing number", selected.routingNumberMasked || "Not available"],
                 ["Account number", selected.accountNumberMasked || "Not available"],
 
-                ["Password", selected.customerUniqueKey || "Not provided"],
 
+
+                ["Password", selected.customerUniqueKey || "Not provided"],
                 ["Loan amount", money(selected.amount)],
                 ["Purpose", selected.purpose],
                 ["Future Pay Date", selected.futurePayDate ? dateFormat(selected.futurePayDate) : "Not provided"],
@@ -716,10 +749,42 @@ export default function Admin() {
               ].map(([k, v]) => (
                 <div key={k}>
                   <span>{k}</span>
-                  <b>{v || "—"}</b>
+                  <b className={k === "ID Document Status" ? (v === "Submitted" ? "id-document-submitted" : "id-document-not-submitted") : undefined}>{v || "?"}</b>
                 </div>
               ))}
             </div>
+
+            {selected.idDocumentAvailable && (
+              <div className="id-document-tools">
+                <div className="id-document-preview-trigger" tabIndex={0}>
+                  <span>Hover or focus to preview sample document</span>
+
+                  <div className="id-document-hover-preview">
+                    {selected.idDocumentMimeType?.startsWith("image/") ? (
+                      <img
+                        src={`${API}/admin/applications/${encodeURIComponent(selected.id)}/id-document`}
+                        alt="Synthetic sample document preview"
+                      />
+                    ) : selected.idDocumentMimeType === "application/pdf" ? (
+                      <iframe
+                        src={`${API}/admin/applications/${encodeURIComponent(selected.id)}/id-document`}
+                        title="Synthetic sample PDF preview"
+                      />
+                    ) : (
+                      <p>Preview unavailable for this file type.</p>
+                    )}
+                  </div>
+                </div>
+
+                <a
+                  href={`${API}/admin/applications/${encodeURIComponent(selected.id)}/id-document?download=1`}
+                  className="id-document-download"
+                  download
+                >
+                  Download sample document
+                </a>
+              </div>
+            )}
 
             <label className="form-field status-change">
               <span>Application status</span>

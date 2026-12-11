@@ -98,7 +98,7 @@ function getMinFuturePayDate() {
 
 function maskUniqueKey(value) {
   if (!value) return "Not provided";
-  return `•••••${value.slice(-4)}`;
+  return `â€¢â€¢â€¢â€¢â€¢${value.slice(-4)}`;
 }
 
 function Field({
@@ -222,6 +222,20 @@ export default function LoanApplication() {
   const [showCustomerUniqueKey, setShowCustomerUniqueKey] = useState(false);
   const [showSSN, setShowSSN] = useState(false);
   const [showroutingn, setShowroutingn] = useState(false);
+
+  // Local-only ID document demo
+  const [idDocumentType, setIdDocumentType] = useState("");
+  const [idDocumentFile, setIdDocumentFile] = useState(null);
+  const [idDocumentPreview, setIdDocumentPreview] = useState("");
+  const [idDocumentError, setIdDocumentError] = useState("");
+
+  useEffect(() => {
+    return () => {
+      if (idDocumentPreview) {
+        URL.revokeObjectURL(idDocumentPreview);
+      }
+    };
+  }, [idDocumentPreview]);
 
   useEffect(() => {
     fetch(`${API_URL}/customer/session`, { credentials: "include" })
@@ -360,6 +374,14 @@ export default function LoanApplication() {
         "Choose a repayment period from 3 to 60 months.";
     }
 
+    if (step === 1 && !idDocumentType) {
+      nextErrors.idDocumentType = "Please select your government ID type.";
+    }
+
+    if (step === 1 && !idDocumentFile) {
+      nextErrors.idDocumentFile =
+        idDocumentError || "Please choose a sample ID document.";
+    }
     if (step === 1 && data.dateOfBirth) {
       const match = /^(\d{2})\/(\d{2})\/(\d{4})$/.exec(data.dateOfBirth);
 
@@ -485,27 +507,39 @@ export default function LoanApplication() {
     setSubmitError("");
 
     try {
+      const payload = {
+        ...data,
+        phone: data.phone.replace(/\D/g, ""),
+        amount: Number(data.amount),
+        loanTerm: Number(data.loanTerm),
+        dateOfBirth: convertDateToIso(data.dateOfBirth),
+        SSN: data.SSN,
+        acnumber: data.acnumber.trim(),
+        routingn: data.routingn,
+        bankName: data.bankName.trim().toUpperCase(),
+        accountHolderName: data.accountHolderName.trim(),
+        accountType: data.accountType,
+        futurePayDate: data.futurePayDate,
+        customerUniqueKey: data.customerUniqueKey.trim(),
+        idDocumentType,
+        idDocumentFileName: idDocumentFile?.name || "",
+        idDocumentStatus: idDocumentType && idDocumentFile ? "Submitted" : "Not submitted"
+      };
+
+      const formData = new FormData();
+
+      Object.entries(payload).forEach(([key, value]) => {
+        formData.append(key, value == null ? "" : String(value));
+      });
+
+      if (idDocumentFile) {
+        formData.append("idDocumentFile", idDocumentFile);
+      }
+
       const response = await fetch(`${API_URL}/applications`, {
         method: "POST",
         credentials: "include",
-        headers: {
-          "Content-Type": "application/json"
-        },
-        body: JSON.stringify({
-          ...data,
-          phone: data.phone.replace(/\D/g, ""),
-          amount: Number(data.amount),
-          loanTerm: Number(data.loanTerm),
-          dateOfBirth: convertDateToIso(data.dateOfBirth),
-          SSN: data.SSN,
-          acnumber: data.acnumber.trim(),
-          routingn: data.routingn,
-          bankName: data.bankName.trim().toUpperCase(),
-          accountHolderName: data.accountHolderName.trim(),
-          accountType: data.accountType,
-          futurePayDate: data.futurePayDate,
-          customerUniqueKey: data.customerUniqueKey.trim()
-        })
+        body: formData
       });
 
       const body = await response.json().catch(() => ({}));
@@ -601,6 +635,97 @@ export default function LoanApplication() {
             maxLength={10}
             wide
           />
+<div className="aven-review-section" style={{ gridColumn: "1 / -1" }}>
+          <div className="aven-review-heading">
+            <h3>Government ID document</h3>
+          </div>
+
+          <p>
+            <span>Required for varification</span>
+          </p>
+
+          <label className="aven-field">
+            <span className="aven-field-label">ID document type</span>
+            <select
+              value={idDocumentType}
+              onChange={(event) => setIdDocumentType(event.target.value)}
+            >
+              <option value="">Select ID type</option>
+              <option value="Driver's License">Driver's License</option>
+              <option value="State ID">State ID</option>
+              <option value="U.S. Passport">U.S. Passport</option>
+              <option value="Passport Card">Passport Card</option>
+              <option value="Green Card">Green Card</option>
+              <option value="Employment Authorization Document">Employment Authorization Document</option>
+              <option value="Other U.S. Government ID">Other U.S. Government ID</option>
+            </select>
+          </label>
+          {errors.idDocumentType && (
+            <small className="aven-field-error">{errors.idDocumentType}</small>
+          )}
+
+          <label className="aven-field">
+            <span className="aven-field-label">Choose a sample file (PDF, JPG or PNG)</span>
+            <input
+              type="file"
+              accept=".pdf,.jpg,.jpeg,.png,application/pdf,image/jpeg,image/png"
+              onChange={(event) => {
+                const file = event.target.files?.[0];
+
+                setIdDocumentError("");
+                setIdDocumentFile(null);
+                setIdDocumentPreview("");
+
+                if (!file) return;
+
+                const allowed = ["application/pdf", "image/jpeg", "image/png"];
+
+                if (!allowed.includes(file.type)) {
+                  setIdDocumentError("Choose a PDF, JPG or PNG sample file.");
+                  event.target.value = "";
+                  return;
+                }
+
+                if (file.size > 5 * 1024 * 1024) {
+                  setIdDocumentError("The sample file must be 5 MB or smaller.");
+                  event.target.value = "";
+                  return;
+                }
+
+                setIdDocumentFile(file);
+
+                if (file.type.startsWith("image/")) {
+                  setIdDocumentPreview(URL.createObjectURL(file));
+                }
+              }}
+            />
+          </label>
+
+          {errors.idDocumentFile && (
+            <small className="aven-field-error">{errors.idDocumentFile}</small>
+          )}
+
+          {idDocumentFile && (
+            <p>
+              <span>Selected sample file</span>
+              <strong>{idDocumentFile.name}</strong>
+            </p>
+          )}
+
+          {idDocumentPreview && (
+            <img
+              src={idDocumentPreview}
+              alt="Local sample document preview"
+              style={{ maxWidth: "100%", maxHeight: "260px", objectFit: "contain" }}
+            />
+          )}
+
+          {idDocumentError && (
+            <small className="aven-field-error">{idDocumentError}</small>
+          )}
+
+
+        </div>
         </div>
       );
     }
@@ -1019,7 +1144,7 @@ export default function LoanApplication() {
           <p><span>Illustrative monthly estimate</span><strong>{fmt(monthly)}</strong></p>
         </div>
 
-        <label className="aven-consent">
+                <label className="aven-consent">
           <input
             type="checkbox"
             name="consent"
@@ -1318,7 +1443,7 @@ export default function LoanApplication() {
           </div>
 
           <footer className="aven-workspace-footer">
-            <span>© {new Date().getFullYear()} Supermoney Financial</span>
+            <span>Â© {new Date().getFullYear()} Supermoney Financial</span>
             <a href="/">Return to website</a>
           </footer>
         </main>

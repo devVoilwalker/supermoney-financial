@@ -43,3 +43,6 @@ client/.vite/
 # Vite cache
 .vite/
 client/.vite/
+
+# Private synthetic document uploads
+server/private/
