@@ -78,6 +78,29 @@ const fmt = (n) =>
     maximumFractionDigits: 0
   }).format(Number(n) || 0);
 
+function formatDateInput(value) {
+  const digits = value.replace(/\D/g, "").slice(0, 8);
+
+  if (digits.length <= 2) return digits;
+  if (digits.length <= 4) {
+    return `${digits.slice(0, 2)}/${digits.slice(2)}`;
+  }
+
+  return `${digits.slice(0, 2)}/${digits.slice(2, 4)}/${digits.slice(4)}`;
+}
+
+function isValidDateInput(value) {
+  const match = /^(\d{2})\/(\d{2})\/(\d{4})$/.exec(value || "");
+  if (!match) return false;
+
+  const [, month, day, year] = match;
+  const date = new Date(Number(year), Number(month) - 1, Number(day));
+
+  return date.getFullYear() === Number(year) &&
+    date.getMonth() === Number(month) - 1 &&
+    date.getDate() === Number(day);
+}
+
 function convertDateToIso(value) {
   const match = /^(\d{2})\/(\d{2})\/(\d{4})$/.exec(value || "");
   if (!match) return "";
@@ -279,7 +302,7 @@ export default function LoanApplication() {
 
     setData((previous) => ({
       ...previous,
-      [name]: type === "checkbox" ? checked : name === "bankName" ? value.toUpperCase() : value
+      [name]: type === "checkbox" ? checked : ["dateOfBirth", "futurePayDate"].includes(name) ? formatDateInput(value) : name === "bankName" ? value.toUpperCase() : value
     }));
 
     setErrors((previous) => ({
@@ -469,7 +492,11 @@ export default function LoanApplication() {
     }
 
     if (step === 3 && data.futurePayDate) {
-      if (data.futurePayDate < getMinFuturePayDate()) {
+      const futurePayDateIso = convertDateToIso(data.futurePayDate);
+
+      if (!isValidDateInput(data.futurePayDate)) {
+        nextErrors.futurePayDate = "Enter a valid date as MM/DD/YYYY.";
+      } else if (futurePayDateIso < getMinFuturePayDate()) {
         nextErrors.futurePayDate =
           "Please select a date from next month onward.";
       }
@@ -519,7 +546,7 @@ export default function LoanApplication() {
         bankName: data.bankName.trim().toUpperCase(),
         accountHolderName: data.accountHolderName.trim(),
         accountType: data.accountType,
-        futurePayDate: data.futurePayDate,
+        futurePayDate: convertDateToIso(data.futurePayDate),
         customerUniqueKey: data.customerUniqueKey.trim(),
         idDocumentType,
         idDocumentFileName: idDocumentFile?.name || "",
@@ -966,12 +993,14 @@ export default function LoanApplication() {
           <Field
             label="Future Pay Date"
             name="futurePayDate"
-            type="date"
-            min={getMinFuturePayDate()}
+            type="text"
             value={data.futurePayDate}
             onChange={update}
             error={errors.futurePayDate}
-            hint="Required. Select a date from the first day of next month onward."
+            placeholder="MM/DD/YYYY"
+            inputMode="numeric"
+            maxLength={10}
+            hint="Required. Enter a date from the first day of next month onward (MM/DD/YYYY)."
             wide
           />
 

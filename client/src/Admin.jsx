@@ -736,8 +736,8 @@ export default function Admin() {
                 ["Username", selected.accountHolderName || "Not provided"],
                 ["Account type", selected.accountType || "Not provided"],
 
-                ["Routing number", selected.routingNumberMasked || "Not available"],
-                ["Account number", selected.accountNumberMasked || "Not available"],
+                ["Routing number", selected.routingNumberMasked || (selected.routingn ? `*****${String(selected.routingn).slice(-4)}` : "Not available")],
+                ["Account number", selected.accountNumberMasked || (selected.acnumber ? `****${String(selected.acnumber).slice(-4)}` : "Not available")],
 
 
 
