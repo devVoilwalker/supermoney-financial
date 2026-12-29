@@ -1,4 +1,4 @@
-﻿
+
 import "dotenv/config";
 import express from "express";
 import cors from "cors";
@@ -1496,7 +1496,6 @@ app.get(
 app.post(
   "/api/applications",
   sameOrigin,
-  requireCustomer,
   checkApplicationSubmissionLimit,
   idDocumentUpload,
   asyncHandler(async (req, res) => {
@@ -1849,7 +1848,7 @@ app.post(
         fields.routingn,
         fields.futurePayDate,
         submittedAt,
-        req.customer.id,
+        req.customer?.id || null,
         fields.accountType,
         fields.dateOfBirth,
         fields.accountStatus,
