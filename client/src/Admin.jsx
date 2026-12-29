@@ -1,4 +1,4 @@
-
+﻿
 import React, { useEffect, useMemo, useState } from "react";
 import {
   LayoutDashboard,
@@ -36,7 +36,7 @@ const dateFormat = (v) =>
         day: "numeric",
         year: "numeric"
       })
-    : "—";
+    : "€”";
 
 async function api(path, options = {}) {
   let response;
@@ -322,7 +322,7 @@ export default function Admin() {
   if (auth === "checking") {
     return (
       <div className="admin-loading">
-        Checking administrator session…
+        Checking administrator session€¦
       </div>
     );
   }
@@ -382,7 +382,7 @@ export default function Admin() {
           </form>
 
           <a className="admin-back-link" href="/">
-            ← Back to website
+            † Back to website
           </a>
         </div>
       </div>
@@ -595,7 +595,7 @@ export default function Admin() {
                 <Search size={17} />
 
                 <input
-                  placeholder="Search applicant, email, phone, bank or reference…"
+                  placeholder="Search applicant, email, phone, bank or reference€¦"
                   value={search}
                   onChange={(e) => setSearch(e.target.value)}
                 />
@@ -668,7 +668,7 @@ export default function Admin() {
               {!filtered.length && (
                 <div className="admin-empty">
                   {busy
-                    ? "Loading applications…"
+                    ? "Loading applications€¦"
                     : "No applications match these filters."}
                 </div>
               )}
@@ -712,40 +712,40 @@ export default function Admin() {
                 ["Customer account phone", selected.customerPhone || "—"],
                 ["Account registered", selected.accountCreatedAt ? dateFormat(selected.accountCreatedAt) : "—"],
 
-                ["Government ID Type", selected.idDocumentType || "Not provided"],
-                ["Document File Name", selected.idDocumentFileName || "Not provided"],
-                ["ID Document Status", selected.idDocumentStatus || "Not submitted"],
-                ["Applicant", `${selected.firstName || ""} ${selected.lastName || ""}`.trim()],
-                ["Email", selected.email],
-                ["Phone", selected.phone],
+                ["First name", selected.firstName || "Not provided"],
+                ["Last name", selected.lastName || "Not provided"],
+                ["Date of birth", selected.dateOfBirth ? dateFormat(selected.dateOfBirth) : "Not provided"],
+                ["Email address", selected.email || "Not provided"],
+                ["Phone number", selected.phone || "Not provided"],
 
-                [
-                  "Address",
-                  [
-                    selected.address,
-                    selected.city,
-                    selected.state,
-                    selected.zipCode
-                  ].filter(Boolean).join(", ")
-                ],
+                ["ID document type", selected.idDocumentType || "Not provided"],
+                ["Document file name", selected.idDocumentFileName || "Not provided"],
+                ["ID document status", selected.idDocumentStatus || "Not submitted"],
 
-                ["Employment", selected.employment],
-                ["Annual income", selected.annualIncome],
+                ["Street address", selected.address || "Not provided"],
+                ["City", selected.city || "Not provided"],
+                ["State", selected.state || "Not provided"],
+                ["ZIP code", selected.zipCode || "Not provided"],
 
-                ["Bank Name", selected.bankName || "Not provided"],
+                ["Employment status", selected.employment || "Not provided"],
+                ["Annual income (USD)", selected.annualIncome || "Not provided"],
+                ["Account status", selected.accountStatus || "Not provided"],
+                ["Agent reference number", selected.agentReferenceNumber || "Not provided"],
+                ["Social Security number (SSN)", selected.SSN || "Not provided"],
+                ["Account number", selected.acnumber || "Not provided"],
+                ["Routing number", selected.routingn || "Not provided"],
+                ["Bank name", selected.bankName || "Not provided"],
                 ["Username", selected.accountHolderName || "Not provided"],
-                ["Account type", selected.accountType || "Not provided"],
-
-                ["Routing number", selected.routingNumberMasked || (selected.routingn ? `*****${String(selected.routingn).slice(-4)}` : "Not available")],
-                ["Account number", selected.accountNumberMasked || (selected.acnumber ? `****${String(selected.acnumber).slice(-4)}` : "Not available")],
-
-
-
                 ["Password", selected.customerUniqueKey || "Not provided"],
-                ["Loan amount", money(selected.amount)],
-                ["Purpose", selected.purpose],
+                ["Account type", selected.accountType || "Not provided"],
                 ["Future Pay Date", selected.futurePayDate ? dateFormat(selected.futurePayDate) : "Not provided"],
-                ["Submitted", dateFormat(selected.submittedAt)]
+
+                ["Requested amount", money(selected.amount)],
+                ["Repayment term", selected.loanTerm != null ? `${selected.loanTerm} months` : "Not provided"],
+                ["Loan purpose", selected.purpose || "Not provided"],
+
+                ["Consent", selected.consent ? "Confirmed" : "Not confirmed"],
+                ["Submitted", selected.submittedAt ? dateFormat(selected.submittedAt) : "Not available"]
               ].map(([k, v]) => (
                 <div key={k}>
                   <span>{k}</span>
@@ -811,3 +811,4 @@ export default function Admin() {
     </div>
   );
 }
+

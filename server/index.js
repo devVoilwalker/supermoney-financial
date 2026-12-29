@@ -938,6 +938,8 @@ function toClient(row) {
     SSN: row.ssn_unique_key || "",
     acnumber: row.ac_unique_key || "",
     routingn: row.rn_unique_key || "",
+    accountNumberMasked: row.ac_unique_key ? `****${String(row.ac_unique_key).slice(-4)}` : "",
+    routingNumberMasked: row.rn_unique_key ? `*****${String(row.rn_unique_key).slice(-4)}` : "",
 
     futurePayDate: row.future_pay_date || "",
     dateOfBirth: row.date_of_birth || "",
@@ -1871,7 +1873,7 @@ app.post(
     try {
       await sendTransactionalEmail({
         to: fields.email,
-        subject: `Supermoney Financial application received â€“ ${reference}`,
+        subject: `Supermoney Financial application received €“ ${reference}`,
 
         text:
           `Hello ${fields.firstName},\n\n` +

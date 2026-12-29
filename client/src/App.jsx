@@ -1,4 +1,4 @@
-
+﻿
 import React, { useEffect, useState } from "react";
 import {
   ArrowUpRight,
@@ -21,9 +21,7 @@ import Admin from "./Admin.jsx";
 import PrivacyPolicy from "./PrivacyPolicy.jsx";
 import TermsAndConditions from "./TermsAndConditions.jsx";
 import ContactUs from "./ContactUs.jsx";
-import { CustomerAuth, CustomerAccount } from "./CustomerPortal.jsx";
 
-const API = import.meta.env.VITE_API_URL || "http://localhost:5001/api";
 
 const faqs = [
   {
@@ -48,7 +46,7 @@ const faqs = [
   },
 ];
 
-function Home({ customer, onLogout }) {
+function Home() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [openFaq, setOpenFaq] = useState(-1);
   const [navActionsVisible, setNavActionsVisible] = useState(false);
@@ -100,7 +98,7 @@ function Home({ customer, onLogout }) {
   }, []);
 
   const closeMenu = () => setMenuOpen(false);
-  const applyLink = customer ? "/apply" : "/login?next=%2Fapply";
+  const applyLink = "/apply";
 
   return (
     <div className="aven-page smf-theme" id="top">
@@ -147,31 +145,9 @@ function Home({ customer, onLogout }) {
               FAQs
             </a>
 
-            {customer ? (
-              <a href="/account" className="aven-nav-account" onClick={closeMenu}>
-                My Account <ArrowUpRight size={16} />
-              </a>
-            ) : (
-              <>
-                {navActionsVisible && (
-                  <>
-                    <a href="/login?next=%2Faccount" className="aven-nav-login" onClick={closeMenu}>
-                      <MoveUpRight size={17} />
-                      Log In
-                    </a>
-
-                    <a href="/signup?next=%2Faccount" className="aven-nav-signup" onClick={closeMenu}>
-                      <FileText size={17} />
-                      Sign Up
-                    </a>
-                  </>
-                )}
-
-                <a href="/login?next=%2Fapply" className="aven-nav-apply" onClick={closeMenu}>
-                  Apply Now <ArrowUpRight size={15} />
-                </a>
-              </>
-            )}
+            <a href={applyLink} className="aven-nav-apply" onClick={closeMenu}>
+              Apply Now <ArrowUpRight size={15} />
+            </a>
           </nav>
         </div>
       </header>
@@ -209,38 +185,14 @@ function Home({ customer, onLogout }) {
                 </p>
 
                 <div className="aven-opening-actions">
-                  {!customer && (
-                    <>
-                      <a href="/login?next=%2Faccount" className="aven-opening-login">
-                        <span className="aven-action-icon">
-                          <MoveUpRight size={19} />
-                        </span>
-                        <span className="aven-action-copy">
-                          <small>01</small>
-                          <strong>Log In</strong>
-                        </span>
-                        <ArrowUpRight className="aven-action-arrow" size={17} />
-                      </a>
-
-                      <a href="/signup?next=%2Faccount" className="aven-opening-signup">
-                        <span className="aven-action-icon">
-                          <FileText size={19} />
-                        </span>
-                        <span className="aven-action-copy">
-                          <small>02</small>
-                          <strong>Sign Up</strong>
-                        </span>
-                        <ArrowUpRight className="aven-action-arrow" size={17} />
-                      </a>
-                    </>
-                  )}
+                  
 
                   <a href={applyLink} className="aven-opening-apply">
                     <span className="aven-action-icon">
                       <CheckCircle2 size={19} />
                     </span>
                     <span className="aven-action-copy">
-                      <small>{customer ? "01" : "03"}</small>
+                      <small>01</small>
                       <strong>Apply Now</strong>
                     </span>
                     <ArrowUpRight className="aven-action-arrow" size={17} />
@@ -309,7 +261,7 @@ function Home({ customer, onLogout }) {
               </span>
             </div>
 
-            <div className="aven-opening-index">01 — SUPERMONEY</div>
+            <div className="aven-opening-index">01 €” SUPERMONEY</div>
           </div>
         </section>
 
@@ -391,7 +343,7 @@ function Home({ customer, onLogout }) {
         </section>
 
         <section className="aven-statement">
-          <div className="aven-statement-mark">“</div>
+          <div className="aven-statement-mark">€œ</div>
           <p>
             The right next step begins with
             <em> knowing where you stand.</em>
@@ -520,7 +472,7 @@ function Home({ customer, onLogout }) {
                   </span>
                   <span className="aven-faq-question">{faq.q}</span>
                   <span className="aven-faq-toggle">
-                    {openFaq === index ? "−" : "+"}
+                    {openFaq === index ? "ˆ’" : "+"}
                   </span>
                 </button>
                 {openFaq === index && (
@@ -570,18 +522,8 @@ function Home({ customer, onLogout }) {
           </div>
 
           <div className="aven-footer-column">
-            <span>YOUR ACCOUNT</span>
-            {customer ? (
-              <>
-                <a href="/account">My account</a>
-                <button type="button" onClick={onLogout}>Log out</button>
-              </>
-            ) : (
-              <>
-                <a href="/login?next=%2Faccount">Log in</a>
-                <a href="/signup?next=%2Faccount">Create account</a>
-              </>
-            )}
+            <span>GET STARTED</span>
+            <a href="/apply">Apply now</a>
           </div>
 
           <div className="aven-footer-column">
@@ -636,85 +578,30 @@ function Home({ customer, onLogout }) {
   );
 }
 
-/* APP ROUTES AND CUSTOMER SESSION */
+/* APP ROUTES */
 
 export default function App() {
-  const [customer, setCustomer] = useState(null);
-
-  useEffect(() => {
-    let active = true;
-
-    async function checkCustomerSession() {
-      try {
-        const response = await fetch(`${API}/customer/session`, {
-          method: "GET",
-          credentials: "include",
-        });
-
-        const data = await response.json();
-
-        if (active && response.ok && data.authenticated) {
-          setCustomer(data.customer);
-        } else if (active) {
-          setCustomer(null);
-        }
-      } catch (error) {
-        console.error("Customer session check failed:", error);
-
-        if (active) {
-          setCustomer(null);
-        }
-      }
-    }
-
-    checkCustomerSession();
-
-    return () => {
-      active = false;
-    };
-  }, []);
-
-  async function handleLogout() {
-    try {
-      const response = await fetch(`${API}/customer/logout`, {
-        method: "POST",
-        credentials: "include",
-      });
-
-      if (!response.ok) {
-        const data = await response.json().catch(() => ({}));
-        alert(data.message || "Unable to log out. Please try again.");
-        return;
-      }
-
-      setCustomer(null);
-      window.location.href = "/";
-    } catch (error) {
-      console.error("Customer logout failed:", error);
-      alert("Unable to log out. Please try again.");
-    }
-  }
-
   const path =
     window.location.pathname.toLowerCase().replace(/\/+$/, "") || "/";
 
-  // ADMIN LOGIN / DASHBOARD ROUTE
+  // Keep admin login and dashboard protected
   if (path === "/supermoney-control") {
     return <Admin />;
   }
 
-  if (path === "/apply") return <LoanApplication />;
-
+  // Direct application access without customer login
   if (
-    ["/login", "/signup", "/forgot-password", "/reset-password"].includes(path)
+    ["/apply", "/login", "/signup", "/forgot-password", "/reset-password", "/account"].includes(path)
   ) {
-    return <CustomerAuth />;
+    return <LoanApplication />;
   }
 
-  if (path === "/account") return <CustomerAccount />;
   if (path === "/privacy-policy") return <PrivacyPolicy />;
   if (path === "/terms-and-conditions") return <TermsAndConditions />;
   if (path === "/contact-us") return <ContactUs />;
 
-  return <Home customer={customer} onLogout={handleLogout} />;
+  return <Home />;
 }
+
+
+

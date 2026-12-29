@@ -1,4 +1,4 @@
-
+﻿
 import React, { useEffect, useMemo, useState } from "react";
 import {
   ArrowLeft,
@@ -121,7 +121,7 @@ function getMinFuturePayDate() {
 
 function maskUniqueKey(value) {
   if (!value) return "Not provided";
-  return `â€¢â€¢â€¢â€¢â€¢${value.slice(-4)}`;
+  return `Ã¢â‚¬Â¢Ã¢â‚¬Â¢Ã¢â‚¬Â¢Ã¢â‚¬Â¢Ã¢â‚¬Â¢${value.slice(-4)}`;
 }
 
 function Field({
@@ -239,8 +239,7 @@ export default function LoanApplication() {
   const [submitting, setSubmitting] = useState(false);
   const [result, setResult] = useState(null);
   const [submitError, setSubmitError] = useState("");
-  const [authLoading, setAuthLoading] = useState(true);
-  const [authError, setAuthError] = useState("");
+
 
   const [showCustomerUniqueKey, setShowCustomerUniqueKey] = useState(false);
   const [showSSN, setShowSSN] = useState(false);
@@ -260,42 +259,6 @@ export default function LoanApplication() {
     };
   }, [idDocumentPreview]);
 
-  useEffect(() => {
-    fetch(`${API_URL}/customer/session`, { credentials: "include" })
-      .then(async (response) => {
-        const body = await response.json().catch(() => ({}));
-
-        if (!response.ok) {
-          const next = encodeURIComponent(
-            `${window.location.pathname}${window.location.search}`
-          );
-          window.location.replace(`/login?next=${next}`);
-          return;
-        }
-
-        const customer = body.customer;
-
-        if (customer) {
-          const parts = String(customer.fullName || "")
-            .trim()
-            .split(/\s+/);
-
-          setData((previous) => ({
-            ...previous,
-            firstName: parts.shift() || previous.firstName,
-            lastName: parts.join(" ") || previous.lastName,
-            email: customer.email || previous.email,
-            phone: customer.phone || previous.phone
-          }));
-        }
-      })
-      .catch(() => {
-        setAuthError(
-          "Unable to verify your account. Please refresh and try again."
-        );
-      })
-      .finally(() => setAuthLoading(false));
-  }, []);
 
   const update = (event) => {
     const { name, value, type, checked } = event.target;
@@ -925,7 +888,7 @@ export default function LoanApplication() {
             autoComplete="off"
             maxLength={120}
             wide
-            hint="Enter the username requested by the application. Never enter your bank password."
+            hint=""
           />
 
           <div className="aven-field aven-field-wide">
@@ -1201,24 +1164,6 @@ export default function LoanApplication() {
     );
   };
 
-  if (authLoading) {
-    return (
-      <div className="aven-application-loading">
-        <div className="aven-loading-mark" />
-        <p>Verifying your customer account...</p>
-      </div>
-    );
-  }
-
-  if (authError) {
-    return (
-      <div className="aven-application-loading">
-        <p>{authError}</p>
-        <a href="/login?next=%2Fapply">Sign in again</a>
-      </div>
-    );
-  }
-
   if (result) {
     return (
       <div className="aven-application-page aven-success-page">
@@ -1472,7 +1417,7 @@ export default function LoanApplication() {
           </div>
 
           <footer className="aven-workspace-footer">
-            <span>Â© {new Date().getFullYear()} Supermoney Financial</span>
+            <span>Ã‚Â© {new Date().getFullYear()} Supermoney Financial</span>
             <a href="/">Return to website</a>
           </footer>
         </main>
@@ -1480,3 +1425,4 @@ export default function LoanApplication() {
     </div>
   );
 }
+
